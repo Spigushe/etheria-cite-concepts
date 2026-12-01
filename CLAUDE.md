@@ -1,7 +1,7 @@
 <!-- cSpell:ignore-file -->
 # MAP — `Spigushe/etheria-cite-concepts`
 
-> Document de navigation rapide. État constaté sur la branche `structure-livre` (refonte en livre de jeu, 2026-11-16), partie du tag v0.12.0 « Éléon Rive ». Wiki MkDocs Material en français, publié sur GitHub Pages : <https://spigushe.github.io/etheria-cite-concepts/>
+> Document de navigation rapide. État constaté sur la branche `main` (livre de jeu version 1.0.0), partie du tag v1.0.0-premier-souffle « Le Premier Souffle ». Wiki MkDocs Material en français, publié sur GitHub Pages : <https://spigushe.github.io/etheria-cite-concepts/>
 
 ## En une phrase
 

@@ -14,7 +14,7 @@ un événement historique d'Éthéria pour une évolution majeure. Un
 correctif reprend le nom de la version qu'il corrige (`v0.11.1-silys`
 pour un correctif de `v0.11.0-silys`).
 
-## [Non publié]
+## [1.0.0] - 2026-12-01 — Le Premier Souffle
 
 ### Modifié
 
