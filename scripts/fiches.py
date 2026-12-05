@@ -1,7 +1,7 @@
 """
-Hook MkDocs : remplit la fiche de personnage de chaque prétiré au
-moment du build (mkdocs build ou mkdocs serve), sans rien committer
-dans le dépôt.
+Pré-build : remplit la fiche de personnage de chaque prétiré avant le
+build du site, sans rien committer dans le dépôt. Appelé par
+scripts/prebuild.py.
 
 Les prétirés sont décrits dans docs/annexes/pretires.json, rangés
 par « jeu » (un scénario ou une campagne). Ajouter un prétiré, ou un
@@ -28,7 +28,6 @@ import re
 from pathlib import Path
 
 from fontTools.ttLib import TTFont as FichierPolice
-from mkdocs.structure.files import File
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.pdfmetrics import stringWidth
@@ -463,22 +462,21 @@ def render_fiches_pdf(jeu, pretires=None):
     return tampon.getvalue()
 
 
-def on_files(files, config):
+# Fichiers dont dépend generer_fichiers(), en plus de ce module : si
+# aucun n'a changé, scripts/prebuild.py réutilise les fiches déjà
+# générées.
+ENTREES = [PRETIRES_JSON_PATH, DOSSIER_POLICES]
+
+
+def generer_fichiers() -> dict[str, bytes]:
+    """Fiches à publier, indexées par chemin relatif au dossier docs."""
+    fichiers = {}
     for jeu, data in JEUX.items():
-        files.append(
-            File.generated(
-                config, f"assets/fiches/{jeu}.pdf", content=render_fiches_pdf(jeu)
-            )
-        )
+        fichiers[f"assets/fiches/{jeu}.pdf"] = render_fiches_pdf(jeu)
         for p in data["pretires"]:
-            files.append(
-                File.generated(
-                    config,
-                    f"assets/fiches/{jeu}/{p['slug']}.pdf",
-                    content=render_fiches_pdf(jeu, [p]),
-                )
-            )
-    return files
+            chemin = f"assets/fiches/{jeu}/{p['slug']}.pdf"
+            fichiers[chemin] = render_fiches_pdf(jeu, [p])
+    return fichiers
 
 
 # ============================================================
@@ -493,15 +491,15 @@ _PRETIRES_MARKER_RE = re.compile(r"\{\{\s*pretires:\s*([a-z0-9-]+)\s*\}\}")
 _FICHES_PDF_MARKER_RE = re.compile(r"\{\{\s*fiches_pdf:\s*([a-z0-9-]+)\s*\}\}")
 
 
-def _url(config, chemin):
-    base = config["site_url"] or "/"
+def _url(site_url, chemin):
+    base = site_url or "/"
     if not base.endswith("/"):
         base += "/"
     return base + chemin
 
 
-def _section_pretire(config, jeu, p):
-    url = _url(config, f"assets/fiches/{jeu}/{p['slug']}.pdf")
+def _section_pretire(site_url, jeu, p):
+    url = _url(site_url, f"assets/fiches/{jeu}/{p['slug']}.pdf")
     approches = sorted(p["approches"].items(), key=lambda a: -a[1])
     reputation = ", ".join(
         f"{CRANS[crans]} vers {pole}" for pole, crans in p["reputation"].items()
@@ -524,14 +522,14 @@ def _section_pretire(config, jeu, p):
     return "\n".join(lignes)
 
 
-def _liens_fiches(config, jeu):
+def _liens_fiches(site_url, jeu):
     data = JEUX[jeu]
     items = "\n".join(
-        f'<li><a href="{_url(config, f"assets/fiches/{jeu}/{p['slug']}.pdf")}">'
+        f'<li><a href="{_url(site_url, f"assets/fiches/{jeu}/{p['slug']}.pdf")}">'
         f"{p['nom']}</a></li>"
         for p in data["pretires"]
     )
-    toutes = _url(config, f"assets/fiches/{jeu}.pdf")
+    toutes = _url(site_url, f"assets/fiches/{jeu}.pdf")
     return (
         '<div class="masque-en-pdf">\n'
         "<p>Fiches des prétirés, une page A4 chacune, prêtes à imprimer "
@@ -540,13 +538,13 @@ def _liens_fiches(config, jeu):
     )
 
 
-def on_page_markdown(markdown, page, config, files):
+def remplacer_balises(markdown: str, src_uri: str, site_url: str) -> str:
     def _jeu(match, balise):
         jeu = match.group(1)
         if jeu not in JEUX:
             connus = ", ".join(sorted(JEUX))
             raise RuntimeError(
-                f"{page.file.src_uri} : jeu de prétirés inconnu « {jeu} » dans "
+                f"{src_uri} : jeu de prétirés inconnu « {jeu} » dans "
                 f"{{{{ {balise}: {jeu} }}}} (jeux connus : {connus})."
             )
         return jeu
@@ -554,11 +552,11 @@ def on_page_markdown(markdown, page, config, files):
     def _remplacer_pretires(match):
         jeu = _jeu(match, "pretires")
         return "\n\n".join(
-            _section_pretire(config, jeu, p) for p in JEUX[jeu]["pretires"]
+            _section_pretire(site_url, jeu, p) for p in JEUX[jeu]["pretires"]
         )
 
     def _remplacer_fiches(match):
-        return _liens_fiches(config, _jeu(match, "fiches_pdf"))
+        return _liens_fiches(site_url, _jeu(match, "fiches_pdf"))
 
     markdown = _PRETIRES_MARKER_RE.sub(_remplacer_pretires, markdown)
     return _FICHES_PDF_MARKER_RE.sub(_remplacer_fiches, markdown)

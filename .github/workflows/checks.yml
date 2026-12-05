@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - main
+      # Branches de travail : un chantier (proj-...) ou un correctif
+      # (fix-...) est vérifié à chaque push, avant même sa pull request.
+      - "proj-*"
+      - "fix-*"
   pull_request:
   workflow_call:
 

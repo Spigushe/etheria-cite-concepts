@@ -23,12 +23,14 @@
     "**/.venv": true,
     "**/.mypy_cache": true,
     "**/.ruff_cache": true,
-    "site": true
+    "site": true,
+    "build": true
   },
   "search.exclude": {
     "**/.venv": true,
     "**/.mypy_cache": true,
     "**/.ruff_cache": true,
-    "site": true
+    "site": true,
+    "build": true
   },
 }

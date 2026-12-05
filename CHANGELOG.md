@@ -14,6 +14,30 @@ un événement historique d'Éthéria pour une évolution majeure. Un
 correctif reprend le nom de la version qu'il corrige (`v0.11.1-silys`
 pour un correctif de `v0.11.0-silys`).
 
+## [Non publié]
+
+### Sécurité
+
+- Material for MkDocs passe de 9.7.7 à 9.8.2 (version minimale
+  désormais exigée), et PyMdown Extensions de 13.1 à 13.1.2 : la 9.8
+  relève les versions minimales de ses dépendances pour corriger des
+  failles connues.
+
+### Modifié
+
+- `mkdocs-to-pdf` n'est plus installé avec son extra `[all]`, qui
+  bloquait Material en 9.7.7 et tirait une quarantaine d'outils de
+  développement du plugin dont le site n'a pas besoin.
+- Les hooks MkDocs (changelog, cartes, fiches des prétirés) laissent
+  place à un pré-build, `scripts/prebuild.py`, qui prépare le dossier
+  `build/docs/` dont le site est construit. Le site produit ne change
+  pas, mais il ne dépend plus de l'API de plugins de MkDocs : c'est le
+  préalable au passage à Zensical, Material for MkDocs arrivant en fin
+  de vie en mai 2027.
+- Les cartes et les fiches ne sont plus régénérées à chaque
+  rechargement du serveur de dev, seulement quand leurs données ou
+  leur script changent.
+
 ## [1.0.0] - 2026-12-01 — Le Premier Souffle
 
 ### Modifié

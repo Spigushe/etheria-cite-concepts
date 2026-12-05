@@ -1,6 +1,6 @@
 """
-Hook MkDocs : génère les cartes de chaque quartier au moment du build
-(mkdocs build ou mkdocs serve), sans rien committer dans le dépôt.
+Pré-build : génère les cartes de chaque quartier avant le build du
+site, sans rien committer dans le dépôt. Appelé par scripts/prebuild.py.
 
 Produit, par quartier :
 - assets/cartes/<slug>.pdf : jeu complet recto-verso, prêt à imprimer
@@ -22,7 +22,6 @@ from pathlib import Path
 from typing import TypedDict
 
 import pypdfium2 as pdfium  # type: ignore[import-untyped]
-from mkdocs.structure.files import File
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.lib.utils import ImageReader
@@ -341,31 +340,30 @@ def render_card_back_png(deck, family, title, text, dpi=150):
     return out.getvalue()
 
 
-def on_files(files, config):
-    all_bytes = render_all_decks_pdf()
-    all_uri = "assets/cartes/toutes-les-cartes.pdf"
-    files.append(File.generated(config, all_uri, content=all_bytes))
+# Fichiers dont dépend generer_fichiers(), en plus de ce module : si
+# aucun n'a changé, scripts/prebuild.py réutilise les cartes déjà
+# générées.
+ENTREES = [DECKS_JSON_PATH, ASSETS_DIR / "blasons"]
+
+
+def generer_fichiers() -> dict[str, bytes]:
+    """Cartes à publier, indexées par chemin relatif au dossier docs."""
+    fichiers = {"assets/cartes/toutes-les-cartes.pdf": render_all_decks_pdf()}
 
     for slug, deck in DECKS.items():
-        pdf_bytes = render_deck_pdf(deck)
-        files.append(
-            File.generated(config, f"assets/cartes/{slug}.pdf", content=pdf_bytes)
-        )
+        fichiers[f"assets/cartes/{slug}.pdf"] = render_deck_pdf(deck)
 
         counters = {}
         for family, title, text in deck["cards"]:
             counters[family] = counters.get(family, 0) + 1
             n = counters[family]
+            base = f"assets/cartes/{slug}/{family}-{n:02d}"
+            fichiers[f"{base}.png"] = render_card_back_png(deck, family, title, text)
+            fichiers[f"{base}@2x.png"] = render_card_back_png(
+                deck, family, title, text, dpi=300
+            )
 
-            thumb_bytes = render_card_back_png(deck, family, title, text)
-            thumb_uri = f"assets/cartes/{slug}/{family}-{n:02d}.png"
-            files.append(File.generated(config, thumb_uri, content=thumb_bytes))
-
-            zoom_bytes = render_card_back_png(deck, family, title, text, dpi=300)
-            zoom_uri = f"assets/cartes/{slug}/{family}-{n:02d}@2x.png"
-            files.append(File.generated(config, zoom_uri, content=zoom_bytes))
-
-    return files
+    return fichiers
 
 
 # ============================================================
@@ -406,8 +404,8 @@ def _escape_cell(text):
     return text.replace("|", "\\|")
 
 
-def _absolute_url(config, path):
-    base = config["site_url"] or "/"
+def _absolute_url(site_url, path):
+    base = site_url or "/"
     if not base.endswith("/"):
         base += "/"
     return base + path
@@ -444,20 +442,20 @@ def _render_family_section(slug, family):
     return "\n".join(lines)
 
 
-def on_page_markdown(markdown, page, config, files):
+def remplacer_balises(markdown: str, src_uri: str, site_url: str) -> str:
     def _replace_famille(match):
         slug, family = match.group(1), match.group(2)
         if slug not in DECKS:
             connus = ", ".join(sorted(DECKS))
             raise RuntimeError(
-                f"{page.file.src_uri} : quartier inconnu « {slug} » dans "
+                f"{src_uri} : quartier inconnu « {slug} » dans "
                 f"{{{{ cartes: {slug} / {family} }}}} (quartiers connus : "
                 f"{connus})."
             )
         if family not in COLORS:
             connues = ", ".join(sorted(COLORS))
             raise RuntimeError(
-                f"{page.file.src_uri} : famille inconnue « {family} » dans "
+                f"{src_uri} : famille inconnue « {family} » dans "
                 f"{{{{ cartes: {slug} / {family} }}}} (familles connues : "
                 f"{connues})."
             )
@@ -468,10 +466,10 @@ def on_page_markdown(markdown, page, config, files):
         if slug not in DECKS:
             connus = ", ".join(sorted(DECKS))
             raise RuntimeError(
-                f"{page.file.src_uri} : quartier inconnu « {slug} » dans "
+                f"{src_uri} : quartier inconnu « {slug} » dans "
                 f"{{{{ cartes_pdf: {slug} }}}} (quartiers connus : {connus})."
             )
-        url = _absolute_url(config, f"assets/cartes/{slug}.pdf")
+        url = _absolute_url(site_url, f"assets/cartes/{slug}.pdf")
         texte = "Télécharger le jeu complet en PDF, prêt à imprimer recto-verso"
         return f'<p class="masque-en-pdf"><a href="{url}">{texte}</a></p>'
 
@@ -479,7 +477,7 @@ def on_page_markdown(markdown, page, config, files):
     markdown = _CARTES_PDF_MARKER_RE.sub(_replace_pdf, markdown)
 
     if _CARTES_PDF_GLOBAL_MARKER in markdown:
-        url = _absolute_url(config, "assets/cartes/toutes-les-cartes.pdf")
+        url = _absolute_url(site_url, "assets/cartes/toutes-les-cartes.pdf")
         texte = (
             "Télécharger les sept jeux de cartes en un seul PDF, prêt à "
             "imprimer recto-verso"
