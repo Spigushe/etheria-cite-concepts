@@ -14,7 +14,7 @@ Wiki de campagne JdR perso : **Ethéria, Cité des Concepts** — un univers où
 | Générateur | MkDocs + Material (fr), 3 palettes (épuré / parchemin / nocturne), polices auto-hébergées (`font: false`) |
 | Config prod | `mkdocs.yml` (référence CI, inclut plugin `to-pdf` → `pdf/etheria-jdr.pdf`) |
 | Config dev | `mkdocs.dev.yml` (hérite de prod **sans** `to-pdf` — WeasyPrint/GTK absent sous Windows). Lancer avec `uv run python -m mkdocs serve -f mkdocs.dev.yml` (le `python -m` est requis pour importer `scripts/obsidian_callouts.py`) |
-| Hooks MkDocs | `scripts/changelog.py` (injecte `{{ changelog }}` depuis `CHANGELOG.md` dans `docs/changelog.md`) · `scripts/cards.py` (génère PNG recto + PDF recto-verso des cartes au build, rien de committé) · `scripts/fiches.py` (remplit les fiches PDF A4 des prétirés au build depuis `pretires.json`, rien de committé ; balises `{{ pretires: <jeu> }}` et `{{ fiches_pdf: <jeu> }}`) |
+| Pré-build | `scripts/prebuild.py` (lancé par `make.py dev`, `build`, `build-pdf`) recopie `docs/` dans `build/docs/` (non commité, `docs_dir` de `mkdocs.yml`), en remplaçant les balises `{{ … }}` et en ajoutant les fichiers générés ; plus aucun `hooks:` MkDocs. Modules appelés, chacun avec `generer_fichiers()` et `remplacer_balises()` : `scripts/changelog.py` (injecte `{{ changelog }}` depuis `CHANGELOG.md` dans `docs/changelog.md`) · `scripts/cards.py` (génère PNG recto + PDF recto-verso des cartes au build, rien de committé) · `scripts/fiches.py` (remplit les fiches PDF A4 des prétirés au build depuis `pretires.json`, rien de committé ; balises `{{ pretires: <jeu> }}` et `{{ fiches_pdf: <jeu> }}`) |
 | Extension MD locale | `scripts/obsidian_callouts.py` : syntaxe `> [!TYPE] Titre`. Types : VILLE, PNJ, FACTION, REGLE, NOUVELLES, DANGER, SECRET, INTRIGUE, TRESOR, **MJ** (hors-fiction meneur). CSS : `docs/assets/stylesheets/callouts.css` |
 | Dépendances | **uv** : `pyproject.toml` (+ groupe `dev` : ruff, ty, stubs), `uv.lock`. Python 3.13 imposé par `requires-python = "==3.13.*"`. `uv sync` pour installer, `uv add` pour ajouter |
 | CI/CD | `.github/workflows/checks.yml` (push `main`, PR, et appelé par deploy) : ruff, ty, cspell, markdownlint, build strict avec export PDF (même build qu'au déploiement). `.github/workflows/deploy.yml` — déclenché sur push de **tag `v*`**, après `checks`, `setup-uv` + `uv sync --locked --no-dev`, `ENABLE_PDF_EXPORT=1`, déploie sur Pages |
@@ -27,7 +27,8 @@ Wiki de campagne JdR perso : **Ethéria, Cité des Concepts** — un univers où
 CHANGELOG.md                  ← source de vérité version (injecté dans le site)
 mkdocs.yml / mkdocs.dev.yml   ← nav complète dans mkdocs.yml (clé `nav:`), en sept parties
 pyproject.toml / uv.lock      ← dépendances (uv)
-scripts/                      ← hooks + extension markdown (voir tableau ci-dessus)
+scripts/                      ← pré-build + extension markdown (voir tableau ci-dessus)
+build/docs/                   ← généré par scripts/prebuild.py, non commité : ne jamais l'éditer
 templates/                    ← back_cover.html.j2 + styles.scss (export PDF)
 docs/
 ├── index.md                  ← OUVERTURE : le jeu en bref, matériel, comment lire le livre
@@ -126,7 +127,7 @@ Auteurs restants dans `annexes/auteurs/` sans quartier attitré dans les fiches 
 1. `mkdocs serve` seul échoue : utiliser `uv run python make.py dev` (PYTHONPATH + pas de WeasyPrint en local).
 2. Le build CI est en `--strict` : tout lien interne cassé fait échouer le déploiement (cause du hotfix 0.10.3 : lien mort vers `monde/pitch.md` après renommage Pitch → Présentation en 0.10.2).
 3. `docs/changelog.md` ne se modifie jamais à la main : c'est `CHANGELOG.md` racine qui fait foi.
-4. Les cartes ne sont pas committées : elles sont régénérées à chaque build par le hook.
+4. Les cartes et les fiches ne sont pas committées : le pré-build les régénère quand leur JSON, leurs entrées (`ENTREES`) ou leur script changent (empreintes dans `build/empreintes.json`). Le site se construit depuis `build/docs/` : éditer `docs/`, jamais `build/docs/` (écrasé au pré-build suivant).
 5. Un lien relatif vers un fichier à télécharger (PDF, etc.) passe le build strict local (sans PDF), mais fait échouer l'export PDF en CI (`checks.yml` et déploiement) : `mkdocs-to-pdf` le prend pour une ancre interne. Utiliser une URL absolue (`site_url`), comme le font `cards.py` et `fiches.py` (cause du correctif 0.11.1).
 6. Une liste imbriquée s'indente de **quatre** espaces (règle `MD007`) : avec deux, Python-Markdown l'affiche à plat, au niveau de la liste parente.
 7. `scripts/cards.py` écrit en dur le chemin relatif des images de cartes (`../assets/cartes/…`), valable pour une page à un seul niveau sous `docs/` (aujourd'hui `docs/annexes/cartes.md`). Si les balises `{{ cartes: … }}` changent de page ou de profondeur, adapter ce chemin, sinon le build strict échoue.

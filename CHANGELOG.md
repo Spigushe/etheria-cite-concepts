@@ -28,6 +28,15 @@ pour un correctif de `v0.11.0-silys`).
 - `mkdocs-to-pdf` n'est plus installé avec son extra `[all]`, qui
   bloquait Material en 9.7.7 et tirait une quarantaine d'outils de
   développement du plugin dont le site n'a pas besoin.
+- Les hooks MkDocs (changelog, cartes, fiches des prétirés) laissent
+  place à un pré-build, `scripts/prebuild.py`, qui prépare le dossier
+  `build/docs/` dont le site est construit. Le site produit ne change
+  pas, mais il ne dépend plus de l'API de plugins de MkDocs : c'est le
+  préalable au passage à Zensical, Material for MkDocs arrivant en fin
+  de vie en mai 2027.
+- Les cartes et les fiches ne sont plus régénérées à chaque
+  rechargement du serveur de dev, seulement quand leurs données ou
+  leur script changent.
 
 ## [1.0.0] - 2026-12-01 — Le Premier Souffle
 

@@ -24,7 +24,7 @@ machine.
   `> [!SECRET]`, `> [!INTRIGUE]`, `> [!TRESOR]`, `> [!MJ]` (informations
   hors-fiction réservées au meneur) — voir `docs/index.md` pour la liste et
   `docs/assets/stylesheets/callouts.css` pour en ajouter.
-- Page Changelog générée depuis `CHANGELOG.md` par un hook MkDocs
+- Page Changelog générée depuis `CHANGELOG.md` au pré-build
   (`scripts/changelog.py`, qui remplace `{{ changelog }}`).
 - Déploiement automatique via GitHub Actions à chaque push d'un tag
   (`v*`).
@@ -64,6 +64,15 @@ un petit script Python lance les mêmes commandes en local et en CI.
 > n'est utile qu'au build de Release (CI Linux, tag `v*`), donc `mkdocs.yml`
 > reste la config de référence utilisée par le CI (`make.py build-pdf`).
 
+<!-- -->
+
+> Le site ne se construit pas directement depuis `docs/`, mais depuis
+> `build/docs/` (`docs_dir` dans `mkdocs.yml`). Ce dossier, non commité, est
+> préparé par `scripts/prebuild.py` : copie de `docs/`, balises `{{ ... }}`
+> remplacées, cartes et fiches générées. `make.py dev`, `build` et `build-pdf`
+> le régénèrent d'abord ; `make.py dev` le tient ensuite à jour pendant que
+> le serveur tourne. On édite toujours `docs/`, jamais `build/docs/`.
+
 Le site est alors visible sur `http://127.0.0.1:8000`, avec rechargement
 automatique à chaque modification d'un fichier `.md`.
 
@@ -74,6 +83,7 @@ suite possibles : `make.py lint types`).
 
 | Tâche | Rôle |
 | --- | --- |
+| `prebuild` | prépare `build/docs/` (balises, cartes, fiches) |
 | `dev` | serveur de dev avec rechargement (config dev) |
 | `build` | build strict local, sans export PDF (config dev) |
 | `build-pdf` | build strict de prod avec export PDF (CI Linux) |
@@ -84,7 +94,7 @@ suite possibles : `make.py lint types`).
 | `mdlint` | `markdownlint-cli2` (version figée) |
 | `check` | `lint`, `types`, `spell`, `mdlint` |
 | `ci` | `check` puis `build-pdf` |
-| `clean` | supprime `site/` |
+| `clean` | supprime `site/` et `build/` |
 | `sync` | `uv sync --locked` |
 
 ## Vérifications
@@ -151,14 +161,15 @@ Chaque `{{ cartes: <quartier> / <famille> }}` dans
 `docs/annexes/cartes.md` est remplacé au build par le carrousel
 (recto) et le tableau (titre/détails) correspondants, lus depuis
 `docs/annexes/decks-cartes.json`. Les images et le PDF à imprimer ne sont
-pas stockés dans le dépôt : ils sont régénérés à chaque build par
-`scripts/cards.py`. Pour changer une carte, il suffit de modifier le JSON ;
+pas stockés dans le dépôt : ils sont régénérés au pré-build par
+`scripts/cards.py`, seulement quand le JSON, les blasons ou le script
+changent. Pour changer une carte, il suffit de modifier le JSON ;
 `cartes.md` n'a jamais besoin d'être touché pour ça.
 
 ## Fiches des prétirés
 
 Les prétirés sont décrits dans `docs/annexes/pretires.json`, rangés par
-« jeu » (un scénario ou une campagne). Au build, `scripts/fiches.py` remplit
+« jeu » (un scénario ou une campagne). Au pré-build, `scripts/fiches.py` remplit
 une fiche de personnage A4 par prétiré (`assets/fiches/<jeu>/<slug>.pdf`,
 plus `assets/fiches/<jeu>.pdf` qui les réunit), sans rien stocker dans le
 dépôt. Deux balises s'utilisent dans n'importe quelle page :
@@ -234,9 +245,10 @@ docs/
 make.py                         # tâches (dev, build, lint, check, ci...)
 scripts/
 ├── obsidian_callouts.py        # extension Markdown : syntaxe > [!TYPE]
-├── changelog.py                # hook MkDocs : injecte {{ changelog }}
-├── cards.py                    # hook MkDocs : génère les cartes (PNG + PDF)
-└── fiches.py                   # hook MkDocs : remplit les fiches PDF des prétirés
+├── prebuild.py                 # prépare build/docs/ avec les trois modules suivants
+├── changelog.py                # injecte {{ changelog }}
+├── cards.py                    # génère les cartes (PNG + PDF)
+└── fiches.py                   # remplit les fiches PDF des prétirés
 templates/                      # gabarits de l'export PDF
 mkdocs.yml                      # configuration du site (utilisée par le CI)
 mkdocs.dev.yml                  # config de dev local (hérite de mkdocs.yml,

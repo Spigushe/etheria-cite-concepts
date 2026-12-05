@@ -6,6 +6,8 @@
     ".venv/**",
     "node_modules/**",
     "site/**",
+    // Copie de docs/ préparée par scripts/prebuild.py.
+    "build/**",
     // Une seule ligne, `{{ changelog }}`, remplacée au build par
     // scripts/changelog.py : pas de titre à contrôler (MD041).
     "docs/changelog.md"

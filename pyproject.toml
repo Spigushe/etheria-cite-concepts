@@ -10,6 +10,7 @@ dependencies = [
     "mkdocs-material>=9.8.2,<10",
     "mkdocs-to-pdf>=0.12.1,<1",
     "pypdfium2>=4,<6",
+    "pyyaml>=6,<7",
     "reportlab>=5,<6",
 ]
 

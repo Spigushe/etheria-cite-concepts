@@ -1,6 +1,6 @@
 # Migration MkDocs : constats du 5 décembre 2026
 
-<!-- cspell:words Found found installed ProperDocs Jinja Pygments pytest mypy hatch pypdfium theme -->
+<!-- cspell:words Found found installed ProperDocs Jinja Pygments pytest mypy hatch pypdfium theme sitemap backticks -->
 
 Ce fichier consigne l'état de la chaîne de build du wiki face à la fin
 de vie de Material for MkDocs, ce qui a été vérifié, et le plan retenu.
@@ -45,6 +45,44 @@ projets le 5 décembre 2026.
   ty, cspell, markdownlint.
 - **Non vérifié en local** : l'export PDF (`make.py build-pdf`), qui
   demande WeasyPrint et GTK, absents sous Windows. La CI le vérifie.
+
+### Étape 2 : les hooks remplacés par un pré-build
+
+- `mkdocs.yml` n'a plus de `hooks:`. Il lit `docs_dir: build/docs`,
+  un dossier non commité que prépare `scripts/prebuild.py` : copie de
+  `docs/`, balises `{{ ... }}` remplacées, cartes et fiches générées.
+- `scripts/changelog.py`, `cards.py` et `fiches.py` n'importent plus
+  rien de MkDocs. Chacun expose `generer_fichiers()` (chemin relatif
+  vers contenu) et `remplacer_balises(markdown, src_uri, site_url)`.
+  `site_url` est lu dans `mkdocs.yml` (PyYAML, désormais déclaré).
+- Les cartes et les fiches ne sont régénérées que si leur script ou
+  leurs entrées changent (empreintes dans `build/empreintes.json`) :
+  premier pré-build en 46 s, suivants en moins d'une seconde.
+- `make.py prebuild` est une nouvelle tâche ; `dev`, `build` et
+  `build-pdf` la lancent d'abord. `make.py dev` surveille `docs/`,
+  `scripts/`, `CHANGELOG.md` et `mkdocs.yml`, et relance le pré-build
+  à chaque modification : la page servie se met à jour en une
+  quinzaine de secondes, contre une régénération complète des cartes
+  à chaque rechargement avec les hooks.
+- `checks.yml` se déclenche aussi sur les push de la branche
+  `migration-mkdocs`, le temps du chantier.
+
+Vérifications faites :
+
+- **Site MkDocs identique** à celui construit avec les hooks : même
+  liste de 462 fichiers, HTML, index de recherche, sitemap, PNG, CSS
+  et JS identiques à l'octet près. Les PDF des cartes ne diffèrent que
+  par leurs dates de création. Les 12 fiches de prétirés ont le même
+  texte et le même rendu page par page ; leurs octets diffèrent, mais
+  deux générations successives du même code diffèrent déjà (écart
+  antérieur à ce chantier).
+- **Zensical 0.1.5** construit le site depuis `build/docs/` en 3 s,
+  sans balise brute : carrousels de cartes, fiches des prétirés et
+  changelog sont rendus. Les seules accolades doubles restantes sont
+  des citations de balises dans le texte du changelog, entre
+  backticks, comme avec MkDocs.
+- Rechargement de `make.py dev` testé : `build/docs/` mis à jour en
+  4 s après la modification d'une page, page servie à jour en 13 s.
 
 ## Essai de Zensical sur une copie du dépôt
 
@@ -91,12 +129,9 @@ avec son futur moteur Markdown.
 
 1. **Maintenant** : fusionner cette branche et vérifier que l'export
    PDF passe en CI.
-2. **Avant mars 2027** : sortir les trois hooks de MkDocs. Ce qu'ils
-   produisent (changelog, cartes, fiches) serait écrit par un script
-   `make.py prebuild` dans un dossier non commité, lancé avant le
-   build. Seul `File.generated` est propre à MkDocs ; le reste du code
-   (ReportLab, pypdfium2) ne change pas. Le site reste identique avec
-   MkDocs, ce qui permet de valider l'étape sans changer d'outil.
+2. **Fait sur cette branche** : les trois hooks sont sortis de MkDocs
+   au profit d'un pré-build (voir plus haut). Le site reste identique
+   avec MkDocs, et Zensical n'a plus besoin de hooks.
 3. **Export PDF** : si Zensical n'a toujours pas d'export PDF au
    printemps 2027, deux options. Appeler WeasyPrint directement sur
    le site généré, ou garder un build MkDocs 1.6 réservé au PDF. La
@@ -104,7 +139,8 @@ avec son futur moteur Markdown.
    qui ne sont plus maintenus.
 4. **Bascule** : remplacer la commande de build dans `make.py` et
    dans la CI par `zensical build --strict`. Ajouter un contrôle qui
-   fait échouer le build si une balise `{{` reste dans `site/`.
+   fait échouer le build si une balise `{{` reste dans `site/`, hors
+   des blocs `<code>` (le changelog cite des balises dans son texte).
    Comparer le rendu page par page, en essayant `theme.variant:
    classic`, qui garde l'apparence de Material.
 5. **Avant le 5 mai 2027** : retirer `mkdocs`, `mkdocs-material` et

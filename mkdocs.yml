@@ -2,6 +2,12 @@ site_name: "Éthéria, Cité des Concepts"
 site_description: "Jeu de rôle philosophique sous Fate Accelerated : la cité, les règles, la campagne et les scénarios"
 site_url: "https://spigushe.github.io/etheria-cite-concepts/"
 
+# Le site est construit depuis build/docs/, que prépare
+# scripts/prebuild.py (copie de docs/ avec les balises {{ ... }}
+# remplacées, plus les cartes et les fiches générées). On édite docs/,
+# jamais build/docs/ : `make.py build` et `make.py dev` le régénèrent.
+docs_dir: build/docs
+
 # Thème Material pour MkDocs : https://squidfunk.github.io/mkdocs-material/
 # Personnalisation en trois palettes de couleurs, avec un toggle pour passer de l'une à l'autre.
 theme:
@@ -57,11 +63,6 @@ extra_css:
 
 extra_javascript:
   - assets/javascripts/carrousel.js
-
-hooks:
-  - scripts/changelog.py # injecte {{ changelog }} depuis CHANGELOG.md
-  - scripts/cards.py # génère les cartes (PNG recto + PDF recto-verso)
-  - scripts/fiches.py # remplit les fiches PDF des prétirés depuis pretires.json
 
 markdown_extensions:
   - scripts.obsidian_callouts # syntaxe > [!TYPE] Titre (fichier local du repo)

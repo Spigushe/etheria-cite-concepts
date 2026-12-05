@@ -9,6 +9,8 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
+import time
 from collections.abc import Callable
 from pathlib import Path
 
@@ -17,6 +19,9 @@ ROOT = Path(__file__).parent
 # En CI, l'environnement est déjà synchronisé (`uv sync --locked`).
 UV_RUN = ["uv", "run"] + (["--no-sync"] if os.environ.get("CI") else [])
 PY_SOURCES = ["scripts/", "make.py"]
+
+# Ce que lit le pré-build : une modification relance `prebuild` en dev.
+PREBUILD_INPUTS = ["docs", "scripts", "CHANGELOG.md", "mkdocs.yml"]
 
 
 def run(*cmd: str, env: dict[str, str] | None = None) -> None:
@@ -35,18 +40,58 @@ def sync() -> None:
     run("uv", "sync", "--locked")
 
 
+def prebuild() -> None:
+    """Prépare build/docs/ : copie de docs/, balises remplacées, cartes et fiches."""
+    run(*UV_RUN, "python", "-m", "scripts.prebuild")
+
+
+def _snapshot() -> dict[Path, tuple[int, int]]:
+    """Taille et date de chaque fichier lu par le pré-build."""
+    state = {}
+    for name in PREBUILD_INPUTS:
+        path = ROOT / name
+        files = path.rglob("*") if path.is_dir() else [path]
+        for f in files:
+            if f.is_file() and "__pycache__" not in f.parts:
+                st = f.stat()
+                state[f] = (st.st_mtime_ns, st.st_size)
+    return state
+
+
+def _watch_prebuild() -> None:
+    """Relance le pré-build quand docs/, scripts/, etc. changent.
+
+    `mkdocs serve` surveille build/docs/ : il recharge la page dès que
+    le pré-build l'a réécrite. Une erreur (balise inconnue, JSON
+    invalide) s'affiche sans arrêter le serveur.
+    """
+    before = _snapshot()
+    while True:
+        time.sleep(1)
+        after = _snapshot()
+        if after != before:
+            before = after
+            subprocess.run(
+                [sys.executable, "-m", "scripts.prebuild"], cwd=ROOT, check=False
+            )
+
+
 def dev() -> None:
     """Serveur de dev avec rechargement, sans export PDF."""
+    prebuild()
+    threading.Thread(target=_watch_prebuild, daemon=True).start()
     run(*UV_RUN, "python", "-m", "mkdocs", "serve", "-f", "mkdocs.dev.yml")
 
 
 def build() -> None:
     """Build strict local, sans export PDF (config dev)."""
+    prebuild()
     run(*UV_RUN, "python", "-m", "mkdocs", "build", "--strict", "-f", "mkdocs.dev.yml")
 
 
 def build_pdf() -> None:
     """Build strict de prod avec export PDF (CI Linux ; WeasyPrint requis)."""
+    prebuild()
     run(
         *UV_RUN, "python", "-m", "mkdocs", "build", "--strict",
         env={"ENABLE_PDF_EXPORT": "1"},
@@ -98,13 +143,15 @@ def ci() -> None:
 
 
 def clean() -> None:
-    """Supprime le dossier `site/` généré."""
-    shutil.rmtree(ROOT / "site", ignore_errors=True)
-    print("site/ supprimé")
+    """Supprime les dossiers générés `site/` et `build/`."""
+    for name in ("site", "build"):
+        shutil.rmtree(ROOT / name, ignore_errors=True)
+        print(f"{name}/ supprimé")
 
 
 TASKS: dict[str, Callable[[], None]] = {
     "sync": sync,
+    "prebuild": prebuild,
     "dev": dev,
     "build": build,
     "build-pdf": build_pdf,

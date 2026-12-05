@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+      # Chantier de sortie de MkDocs (voir MIGRATION-MKDOCS.md) : à
+      # retirer une fois la branche fusionnée.
+      - migration-mkdocs
   pull_request:
   workflow_call:
 

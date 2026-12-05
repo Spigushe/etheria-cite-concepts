@@ -194,6 +194,7 @@ dependencies = [
     { name = "mkdocs-material" },
     { name = "mkdocs-to-pdf" },
     { name = "pypdfium2" },
+    { name = "pyyaml" },
     { name = "reportlab" },
 ]
 
@@ -214,6 +215,7 @@ requires-dist = [
     { name = "mkdocs-material", specifier = ">=9.8.2,<10" },
     { name = "mkdocs-to-pdf", specifier = ">=0.12.1,<1" },
     { name = "pypdfium2", specifier = ">=4,<6" },
+    { name = "pyyaml", specifier = ">=6,<7" },
     { name = "reportlab", specifier = ">=5,<6" },
 ]
 
