@@ -87,9 +87,9 @@ Lire la [fiche du quartier](jardins-de-l-equite.md).
 ![Blason du quartier](../../assets/blasons/7-ethique-vertu.png){ width="120" }
 
 Un calme profond s'installe à mesure qu'on approche. On n'y court
-pas : on y marche avec détermination, observé non pour être jugé,
-mais pour être compris à l'aune de sa constance. Bâtie en terrasses,
-chaque palier abrite un lieu dédié à une qualité de caractère. Les
+pas : on y marche avec détermination, sous des regards qui cherchent
+à comprendre plus qu'à juger. La Citadelle est bâtie en terrasses,
+et chaque palier abrite un lieu dédié à une qualité de caractère. Les
 Pratiquants, qui y vivent, refusent les masques et cherchent la
 cohérence entre pensée, parole et action.
 

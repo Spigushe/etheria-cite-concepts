@@ -2,16 +2,14 @@
 
 ![Blason du quartier](../../assets/blasons/7-ethique-vertu.png){ width="120" }
 
-En s'approchant de la Citadelle de l'Arété, un calme profond
-s'installe. Le vent y est clair, les sons nets, et chaque élément du
-décor semble chargé de sens. La lumière est douce mais constante,
-comme filtrée par la sagesse elle-même. Ce quartier ne repose ni sur
-la norme, ni sur la logique, ni sur l'utilité : il vibre selon une
-autre forme de cohérence, celle du caractère.
+À mesure qu'on approche de la Citadelle de l'Arété, un calme profond
+s'installe. Le vent y est clair, les sons nets, la lumière douce mais
+constante. Le quartier ne se règle ni sur une norme ni sur un calcul,
+mais sur le caractère de ceux qui l'habitent.
 
 On ne court pas à la Citadelle, on y marche avec détermination.
-Chaque geste y est observé, non pour être jugé, mais pour être
-compris à l'aune de l'intention et de la constance. On s'y sent vu,
+Chaque geste y est observé par des regards qui cherchent à comprendre
+l'intention plus qu'à juger. On s'y sent vu,
 parfois mis à nu, mais rarement contraint.
 
 ## Architecture et géographie intérieure
@@ -32,11 +30,11 @@ vertu chez autrui sans l'envier.
 
 ## Habitants
 
-Les habitants de la Citadelle sont appelés les Pratiquants. Ce ne
-sont pas des sages retirés, mais des êtres en devenir, engagés dans
-un processus continu d'amélioration. Ils refusent les masques, les
-excuses, la perfection factice, cherchant avant tout la cohérence
-entre pensée, parole et action.
+Les habitants de la Citadelle sont appelés les Pratiquants. Loin de
+vivre en sages retirés, ils travaillent chaque jour à devenir
+meilleurs. Ils refusent les masques, les excuses, la perfection
+factice, et cherchent avant tout la cohérence entre pensée, parole et
+action.
 
 Eudémos ne corrige jamais ses élèves par la parole. Il agit devant
 eux, dans les situations les plus banales comme dans les plus
@@ -124,6 +122,5 @@ la Décision, la Citadelle se demande si l'on peut bien décider dans
 l'urgence, alors que la vertu ne se construit que lentement, par
 l'habitude.
 
-Une inscription au sommet de la Salle de l'Exemplarité résume
-l'esprit du lieu : *nul ne naît exemplaire, mais chacun peut le
+Au sommet de la Salle de l'Exemplarité, on lit : *nul ne naît exemplaire, mais chacun peut le
 devenir.*

@@ -42,9 +42,8 @@ Argos l'Indécis vit depuis quarante ans au même carrefour, un vieil
 homme qui refuse toujours de faire le choix qu'on attend de lui. Les
 visiteurs lui demandent parfois pourquoi il ne bouge pas, et il
 répond invariablement qu'il attend une meilleure raison de partir
-qu'une raison de rester, ce qui, quarante ans plus tard, en dit sans
-doute plus long sur lui que n'importe quel aiguillage qu'il aurait pu
-actionner.
+qu'une raison de rester. Personne n'a encore osé lui dire qu'en
+quarante ans, rester est devenu son choix.
 
 Juma-Kei conduit le Tramway Fantôme, qui n'emprunte que les rails nés
 de décisions non assumées. Elle ne parle jamais avant d'apparaître,
@@ -74,7 +73,7 @@ déterminer qui en porte la responsabilité.
 
 On entre dans les Rails par décision explicite : aucun portail ne
 s'ouvre tant que l'indécision persiste. La Rampe du Premier Choix est
-une descente irréversible, une fois engagée, on ne peut revenir sur
+une descente irréversible : une fois engagé, on ne peut revenir sur
 ses pas. D'autres passages, plus rares, apparaissent lors d'un choix
 moral réel accompli en dehors du quartier, comme si Éthéria
 reconnaissait qu'on était prêt.
@@ -126,5 +125,4 @@ Avec la Citadelle de l'Arété, enfin, la question est de savoir si
 bien décider suppose d'être déjà vertueux, alors que la vertu se
 construit lentement, par l'habitude.
 
-Une inscription gravée sur le panneau d'entrée du quartier résume son
-état d'esprit : *ne rien faire est aussi un aiguillage.*
+Le panneau d'entrée du quartier ne porte qu'une phrase : *ne rien faire est aussi un aiguillage.*
