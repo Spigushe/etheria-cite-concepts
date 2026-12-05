@@ -16,6 +16,17 @@ pour un correctif de `v0.11.0-silys`).
 
 ## [Non publié]
 
+### Ajouté
+
+- Les kits prêts à jouer des scénarios sont générés au build par
+  `scripts/kits.py`, et non plus committés. Chaque page de scénario
+  décrit son kit dans un front matter YAML (titre, quartier, prétirés,
+  cartes citées, scènes et durées) : ajouter un scénario ne demande
+  pas de toucher au script. Le kit reprend le wiki tel qu'il est au
+  moment du build, aide-mémoire compris, qui suit désormais la règle
+  des valeurs fixes. Sans WeasyPrint (Windows), le pré-build produit
+  un aperçu HTML du kit à la place du PDF.
+
 ### Sécurité
 
 - Material for MkDocs passe de 9.7.7 à 9.8.2 (version minimale

@@ -1,3 +1,36 @@
+---
+# Kit prêt à jouer, généré au pré-build : champs décrits dans scripts/kits.py.
+kit:
+  titre: Le Prix du Bonheur
+  sous_titre: Scénario en une séance
+  quartier: balance-d-orion
+  pretires: second-jeu
+  cartes:
+    - evenement: L'Offre de Zok
+    - evenement: La Consultation de l'Oracle Paradoxal
+    - evenement: Le Verdict du Point d'Inférence
+    - pacte: Le Serment du Point d'Inférence
+    - pacte: Le Pacte du Barème Partagé
+    - lieu: La Porte des Conséquences
+    - lieu: Le Point d'Inférence
+    - lieu: La Statue de Luhen
+    - idee: La Souffrance Évitée
+  scenes:
+    - titre: "Ouverture"
+      duree: 15
+    - titre: "Scène 1 : le conseil au Point d'Inférence"
+      duree: 25
+    - titre: "Scène 2 : un contre dix"
+      duree: 35
+    - titre: "Scène 3 : le barème d'Éléon Rive"
+      duree: 25
+    - titre: "Scène 4 : le vote"
+      duree: 30
+    - titre: "Sortie : la Statue de Luhen"
+      duree: 15
+    - titre: "Clôture"
+      duree: 10
+---
 # Le Prix du Bonheur, scénario en une séance
 
 Ce scénario se joue en une séance, à la Balance d'Orion. Il développe
