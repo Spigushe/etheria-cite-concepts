@@ -100,8 +100,9 @@ suite possibles : `make.py lint types`).
 ## Vérifications
 
 Le workflow `.github/workflows/checks.yml` appelle ces mêmes tâches à chaque
-push sur `main`, sur chaque pull request et avant chaque déploiement. Avant
-de commiter, je lance :
+push sur `main` et sur les branches de travail (`proj-*` pour un chantier,
+`fix-*` pour un correctif), sur chaque pull request et avant chaque
+déploiement. Avant de commiter, je lance :
 
 ```bash
 uv run python make.py check    # lint, types, orthographe, markdown

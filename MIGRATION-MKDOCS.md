@@ -43,8 +43,8 @@ projets le 5 décembre 2026.
   Aucun script du dépôt n'en dépendait.
 - Contrôles passés en local : build strict (`make.py build`), ruff,
   ty, cspell, markdownlint.
-- **Non vérifié en local** : l'export PDF (`make.py build-pdf`), qui
-  demande WeasyPrint et GTK, absents sous Windows. La CI le vérifie.
+- L'export PDF (`make.py build-pdf`) demande WeasyPrint et GTK,
+  absents sous Windows : il est vérifié en CI (voir l'étape 2).
 
 ### Étape 2 : les hooks remplacés par un pré-build
 
@@ -64,8 +64,9 @@ projets le 5 décembre 2026.
   à chaque modification : la page servie se met à jour en une
   quinzaine de secondes, contre une régénération complète des cartes
   à chaque rechargement avec les hooks.
-- `checks.yml` se déclenche aussi sur les push de la branche
-  `migration-mkdocs`, le temps du chantier.
+- `checks.yml` s'est déclenché sur les push de la branche
+  `migration-mkdocs` le temps du chantier ; il vise désormais les
+  branches `proj-*` et `fix-*`.
 
 Vérifications faites :
 
@@ -83,6 +84,11 @@ Vérifications faites :
   backticks, comme avec MkDocs.
 - Rechargement de `make.py dev` testé : `build/docs/` mis à jour en
   4 s après la modification d'une page, page servie à jour en 13 s.
+- **CI verte** sur la branche (commit `cd9e026`, workflow
+  « Vérifications ») : ruff, ty, cspell, markdownlint, puis build
+  strict avec export PDF. Le pré-build y prend 17,5 s (cartes et
+  fiches générées à neuf), et `site/pdf/etheria-jdr.pdf` est produit.
+  Le build complet prend 31 s.
 
 ## Essai de Zensical sur une copie du dépôt
 
@@ -127,8 +133,10 @@ avec son futur moteur Markdown.
 
 ## Plan de migration
 
-1. **Maintenant** : fusionner cette branche et vérifier que l'export
-   PDF passe en CI.
+1. **Fait** : Material 9.8.2 ; l'export PDF passe en CI. Les
+   déclencheurs de `checks.yml` ne visent plus `migration-mkdocs`,
+   mais toute branche `proj-*` ou `fix-*`. Reste à fusionner la
+   branche.
 2. **Fait sur cette branche** : les trois hooks sont sortis de MkDocs
    au profit d'un pré-build (voir plus haut). Le site reste identique
    avec MkDocs, et Zensical n'a plus besoin de hooks.
