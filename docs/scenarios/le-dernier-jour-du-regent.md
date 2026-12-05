@@ -115,9 +115,9 @@ laisse une trace dans la cité.
 
 **Sécurité de table.** Annonce les thèmes (disette évoquée, promesse
 sous pression, minorité qu'on presse de se rallier), présente la
-Carte-X et les trois signaux de
+Carte-X et les quatre signaux de
 la [sécurité de table](../jouer/securite-de-table.md) : passer sur les
-détails, ralentir, parler hors personnage. Demande si un sujet doit
+détails, ralentir, parler hors personnage, demander un silence. Demande si un sujet doit
 être évité.
 
 **Les personnages.** Distribue les prétirés. Chaque joueur lit à voix

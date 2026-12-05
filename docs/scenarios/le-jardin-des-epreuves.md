@@ -86,7 +86,7 @@ un coût, et un premier conflit.
 ## Ouverture (15 minutes)
 
 **Sécurité de table.** Annonce les thèmes, présente la Carte-X et
-les trois signaux de la [sécurité de table](../jouer/securite-de-table.md).
+les quatre signaux de la [sécurité de table](../jouer/securite-de-table.md).
 
 **Les personnages.** Chaque joueur lit son Concept central, puis
 remplit son Aspect libre s'il ne l'est pas déjà. Garde les Failles

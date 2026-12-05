@@ -3,8 +3,8 @@
 Une scène courte, jouée du début à la fin, avec les dés. Elle montre
 dans l'ordre : un moment sans jet, une complication proposée par le
 MJ, un avantage créé, une attaque encaissée, un obstacle surmonté, et
-ce qu'on note en fin de séance. Les règles citées sont celles du
-[Règles de base](regles-de-base.md).
+ce qu'on note en fin de séance. Les règles citées sont celles des
+[règles de base](regles-de-base.md).
 
 > [!MJ] Une scène écrite pour l'exemple
 > Elle n'a pas été jouée. Le MJ n'y lance aucun dé : les valeurs d'un

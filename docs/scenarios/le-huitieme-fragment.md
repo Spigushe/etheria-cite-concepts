@@ -82,9 +82,9 @@ choix laisse une trace dans la cité.
 ## Ouverture (15 minutes)
 
 **Sécurité de table.** Annonce les thèmes (perte de mémoire, doute
-sur soi, mensonge collectif), présente la Carte-X et les trois
+sur soi, mensonge collectif), présente la Carte-X et les quatre
 signaux de la [sécurité de table](../jouer/securite-de-table.md) : passer sur
-les détails, ralentir, parler hors personnage. Demande si un sujet
+les détails, ralentir, parler hors personnage, demander un silence. Demande si un sujet
 doit être évité.
 
 **Les personnages.** Distribue les prétirés. Chaque joueur lit à voix

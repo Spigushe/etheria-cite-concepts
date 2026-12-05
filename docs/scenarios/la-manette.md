@@ -87,7 +87,7 @@ invoquer un aspect préparé, et assumer un acte à voix haute.
 ## Ouverture (15 minutes)
 
 **Sécurité de table.** Annonce les thèmes, règle la question de
-l'enfant (voir plus haut), présente la Carte-X et les trois signaux
+l'enfant (voir plus haut), présente la Carte-X et les quatre signaux
 de la [sécurité de table](../jouer/securite-de-table.md).
 
 **Les personnages.** Chaque joueur lit son Concept central et son

@@ -76,7 +76,7 @@ créer puis invoquer un aspect, et s'engager sans preuve.
 ## Ouverture (15 minutes)
 
 **Sécurité de table.** Annonce les thèmes, présente la Carte-X et
-les trois signaux de la [sécurité de table](../jouer/securite-de-table.md).
+les quatre signaux de la [sécurité de table](../jouer/securite-de-table.md).
 Demande si un sujet doit être évité. Si le tri médical pose problème,
 le traitement devient une ressource rare sans lien avec la santé.
 
