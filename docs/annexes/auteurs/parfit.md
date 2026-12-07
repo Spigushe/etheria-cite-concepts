@@ -24,6 +24,5 @@ n'avait pas de réponse unique, parce que l'identité elle-même n'est
 pas la chose la plus importante à préserver ? Naüm, ce vieillard qui
 affirme être plusieurs personnes à la fois selon l'heure ou l'humeur
 du moment, vit presque littéralement l'hypothèse de Parfit : ce qui
-compte pour lui n'est jamais de rester rigoureusement le même, mais
-la continuité, aussi fragile soit-elle, qui relie chacune de ses
-voix aux autres.
+compte pour lui est la continuité, aussi fragile soit-elle, qui relie
+chacune de ses voix aux autres.

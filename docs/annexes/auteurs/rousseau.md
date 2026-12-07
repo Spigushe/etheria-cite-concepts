@@ -11,7 +11,7 @@ lui-même et reste aussi libre qu'auparavant.
 Au Labyrinthe des Identités, Rousseau pense la République comme un
 « corps moral et collectif », dont l'identité persiste dans le temps
 alors que les citoyens naissent et meurent. Ce qui la maintient, ce
-n'est pas les individus qui la composent, mais le pacte, les lois
+ne sont pas les individus qui la composent, mais le pacte, les lois
 générales, les mœurs civiques.
 
 À la Concorde du Pacte, c'est le cœur de sa pensée : le pacte social

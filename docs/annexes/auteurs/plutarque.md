@@ -3,8 +3,7 @@
 Plutarque naît vers 46 après J.-C. en Béotie et meurt vers 125. C'est
 l'un des grands moralistes de l'Antiquité. Son œuvre majeure, les
 *Vies parallèles*, confronte par paires un grand homme grec et un
-grand homme romain. Le projet n'a rien d'un simple exercice
-biographique : à travers les hauts faits et les échecs de ces
+grand homme romain. À travers les hauts faits et les échecs de ces
 figures, Plutarque cherche des exemples de vertu et des leçons de
 conduite.
 
@@ -47,7 +46,7 @@ répétition.
 
 ## À retenir pour la table
 
-Plutarque ne théorise pas, il montre. Ses figures ne sont jamais des
-modèles parfaits, mais des exemples travaillés par leurs propres
-contradictions. C'est une matière directement utilisable pour des
-PNJ ou des figures historiques d'Éthéria.
+Plutarque ne théorise pas, il montre. Ses figures sont des exemples
+travaillés par leurs propres contradictions. C'est une matière
+directement utilisable pour des PNJ ou des figures historiques
+d'Éthéria.

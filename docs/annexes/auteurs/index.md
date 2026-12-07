@@ -3,9 +3,9 @@
 Chaque quartier d'Éthéria s'appuie sur des sources philosophiques
 réelles. Certains auteurs n'éclairent qu'un seul quartier ; d'autres,
 comme Plutarque, Aristote et Rousseau, en traversent plusieurs à la
-fois, chacun sous un angle différent. C'est pour cette raison que ces
-pages existent à part des fiches de quartier : elles suivent un
-auteur, pas un lieu.
+fois, chacun sous un angle différent. C'est pourquoi ces pages sont
+séparées des fiches de quartier : elles suivent un auteur, pas un
+lieu.
 
 ## Auteurs couverts
 
@@ -37,17 +37,16 @@ Par ordre alphabétique :
 
 ## Qui éclaire quel quartier
 
-Le détail complet vit sur la page de chaque auteur plutôt qu'ici, pour
-éviter de répéter deux fois la même information. Un aperçu rapide :
-six auteurs traversent plusieurs quartiers à la fois. Plutarque,
-Aristote et Rousseau restent les plus transversaux : les trois
-couvrent les sept quartiers chacun. Hobbes touche à la fois le
-Labyrinthe des Identités (sa variante du bateau reconstruit) et la
-Concorde du Pacte (le Léviathan). Rawls touche à la fois la Concorde
-du Pacte (le contrat hypothétique) et les Jardins de l'Équité (la
-justice comme équité). Locke touche à la fois le Labyrinthe des
-Identités (la conscience comme critère de l'identité personnelle) et
-la Concorde du Pacte (le gouvernement par consentement).
+Le détail est sur la page de chaque auteur, pour ne pas écrire deux
+fois la même chose. En bref, six auteurs traversent plusieurs
+quartiers à la fois. Plutarque, Aristote et Rousseau couvrent chacun
+les sept quartiers. Hobbes touche le Labyrinthe des Identités (sa
+variante du bateau reconstruit) et la Concorde du Pacte (le
+Léviathan). Rawls est présent à la Concorde du Pacte (le contrat
+hypothétique) et aux Jardins de l'Équité (la justice comme équité).
+Locke relie le Labyrinthe des Identités (la conscience comme critère
+de l'identité personnelle) et la Concorde du Pacte (le gouvernement
+par consentement).
 
 Tous les autres auteurs sont plus spécialisés, chacun rattaché à un
 seul quartier : Ricœur et Parfit pour le Labyrinthe des Identités ;

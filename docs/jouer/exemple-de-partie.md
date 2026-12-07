@@ -19,7 +19,7 @@ médiateur. Ce sont deux des [prétirés](pretires.md) du premier jeu.
 | | Hespérie Vane | Odon Malègue |
 | --- | --- | --- |
 | Approches utiles ici | Rigoureux +3 | Habile +3, Ferme +0 |
-| Faille | *Préfère avoir raison qu'avoir des amis* | *Je cède pour que ça s'arrête* |
+| Faille | *Préfère avoir raison plutôt qu'avoir des amis* | *Je cède pour que ça s'arrête* |
 | Points de Destin | 3 | 3 |
 
 Les deux Aventuriers traversent la Cour des Serments, à la Concorde

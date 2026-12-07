@@ -215,7 +215,7 @@ Voir la fiche du [quartier](../cite/quartiers/citadelle-de-l-arete.md).
 
 ## Termes de jeu
 
-Les règles sont dans le [Règles de base](../jouer/regles-de-base.md) et dans le
+Les règles sont dans les [Règles de base](../jouer/regles-de-base.md) et dans le
 guide de la [fiche de personnage](../jouer/creer-un-aventurier.md).
 
 | Terme | En une ligne |
@@ -224,7 +224,7 @@ guide de la [fiche de personnage](../jouer/creer-un-aventurier.md).
 | Aspect | Phrase courte qui dit quelque chose de vrai sur un personnage ou une scène |
 | Compel | Complication proposée par le MJ à partir d'un aspect. L'accepter rapporte un point de Destin, la refuser en coûte un |
 | Conséquence | Trace durable d'un coup, écrite comme un aspect |
-| Cran | Unité de mesure : un écart entre deux jets, une case de stress, une position de réputation |
+| Cran | Unité de mesure : un point d'écart entre le jet et la valeur à battre, une case de stress, une position de réputation |
 | Dilemme | Situation sans solution idéale. Le jeu en distingue cinq formes |
 | Invoquer | Dépenser un point de Destin sur un aspect pour gagner +2 ou une relance |
 | Point de Destin | Jeton que l'on dépense pour invoquer et que l'on gagne en acceptant une complication |

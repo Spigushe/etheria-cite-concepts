@@ -1,7 +1,7 @@
 # Confucius
 
 Confucius est un penseur chinois qui a vécu environ cinq siècles
-avant notre ère. Sa pensée a façonné la culture morale de toute une
+avant notre ère. Sa pensée a guidé la culture morale de toute une
 partie du monde pendant plus de deux mille ans.
 
 ## L'idée centrale
@@ -24,5 +24,4 @@ lien direct avec Aristote. La méthode d'Eudémos, qui n'enseigne
 jamais autrement que par l'exemple et ne corrige jamais ses élèves
 par la parole, doit moins à un raisonnement grec qu'à cette
 conviction confucéenne que le caractère se transmet par imitation des
-anciens et par la répétition des bons gestes, pas par un système de
-règles qu'on réciterait.
+anciens et par la répétition des bons gestes.

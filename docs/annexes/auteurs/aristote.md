@@ -1,11 +1,10 @@
 # Aristote
 
 Aristote, philosophe grec du IVe siècle av. J.-C., disciple de Platon
-et maître d'Alexandre, compose avec l'*Éthique à Nicomaque* un traité
-qui reste l'un des fondements de la réflexion morale occidentale. Ce
-n'est ni un catéchisme de maximes ni un système de règles absolues :
-c'est une enquête sur la vie bonne, celle qu'un être humain peut
-espérer en cultivant ses dispositions à bien agir.
+et maître d'Alexandre, écrit avec l'*Éthique à Nicomaque* l'un des
+fondements de la réflexion morale occidentale. C'est une enquête sur
+la vie bonne, celle qu'un être humain peut espérer en cultivant ses
+dispositions à bien agir.
 
 ## Ce qu'il apporte à Éthéria
 
@@ -14,13 +13,12 @@ partie différente de l'Éthique à Nicomaque.
 
 À la Balance d'Orion, c'est le bonheur comme fin en soi (Livre I),
 jamais réduit à un calcul de plaisirs : la prudence pèse les
-conséquences, mais reste subordonnée à la rectitude de la fin, on ne
+conséquences, mais reste subordonnée à la rectitude de la fin. On ne
 sacrifie pas la justice à l'efficacité.
 
-À la Citadelle de l'Arété, la vertu morale se présente comme une
-disposition acquise par l'habitude plutôt que par nature (Livre II),
-un milieu entre deux excès, le courage par exemple entre lâcheté et
-témérité.
+À la Citadelle de l'Arété, la vertu morale est une disposition
+acquise par l'habitude plutôt que par nature (Livre II), un milieu
+entre deux excès, le courage par exemple entre lâcheté et témérité.
 
 Aux Rails de la Décision, Aristote distingue le volontaire de
 l'involontaire (Livre III) et décrit la faiblesse de la volonté
@@ -33,9 +31,8 @@ mérites) et corrective (rétablir l'égalité) se complètent d'une
 équité qui corrige la loi quand elle manque la singularité d'un cas
 (Livre V).
 
-À la Concorde du Pacte, l'amitié civique (*homonoia*) ne réduit
-jamais la cité à un simple contrat rationnel : elle la nourrit d'une
-sociabilité morale.
+À la Concorde du Pacte, Aristote ne réduit jamais la cité à un
+contrat rationnel : il y faut aussi l'amitié civique (*homonoia*).
 
 Au Gouffre d'Absyr, Aristote reconnaît le rôle de la fortune et des
 biens extérieurs dans le bonheur, sans céder au fatalisme : on ne
@@ -43,15 +40,15 @@ maîtrise pas les événements, mais on reste maître de ses
 dispositions.
 
 Au Labyrinthe des Identités enfin, l'identité se comprend comme une
-cohérence d'un agir plutôt qu'une substance figée, et l'éducation, dès
-l'enfance, y joue un rôle décisif.
+cohérence d'un agir plutôt qu'une substance figée, et elle se forme
+dès l'enfance par l'éducation.
 
 ## À retenir pour la table
 
 Aristote refuse les réponses toutes faites : sa prudence (phronèsis)
-consiste justement à juger au cas par cas. C'est un bon modèle pour
-des PNJ qui refusent d'appliquer une règle générale à une situation
-particulière, sans pour autant sombrer dans l'arbitraire.
+consiste à juger au cas par cas. C'est un bon modèle pour des PNJ qui
+refusent d'appliquer une règle générale à une situation particulière,
+sans pour autant sombrer dans l'arbitraire.
 
 > [!MJ] Vigilance sur une citation courante
 > La phrase « Nous sommes ce que nous faisons de manière répétée.

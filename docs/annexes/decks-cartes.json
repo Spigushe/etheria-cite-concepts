@@ -107,7 +107,7 @@
       {
         "famille": "evenement",
         "titre": "L'Offre de Zok",
-        "texte": "Zok propose de « libérer des ressources » pour l'un des vôtres en échange d'un service discret. Il ne précise jamais ce que « libérer » signifie vraiment."
+        "texte": "Zok propose de « libérer des ressources » pour l'un des vôtres en échange d'un service discret. Il ne précise jamais ce que « libérer » signifie."
       },
       {
         "famille": "evenement",
@@ -258,7 +258,7 @@
       {
         "famille": "pacte",
         "titre": "Le Vœu du Jardin des Retours",
-        "texte": "Le signataire enterre symboliquement une colère ou un échec, et s'engage à ne pas la déterrer par vengeance."
+        "texte": "Le signataire enterre symboliquement une colère ou un échec, et s'engage à ne déterrer ni l'une ni l'autre par vengeance."
       },
       {
         "famille": "pacte",
@@ -425,12 +425,12 @@
       {
         "famille": "idee",
         "titre": "Renoncer à Comprendre",
-        "texte": "« Renoncer à comprendre n'est pas renoncer à vivre. »"
+        "texte": "« On peut renoncer à comprendre et continuer à vivre. »"
       },
       {
         "famille": "idee",
         "titre": "Rire de l'Absurde",
-        "texte": "« Rire de l'absurde ne le rend pas moins absurde. »"
+        "texte": "« On peut rire de l'absurde, il reste entier. »"
       },
       {
         "famille": "idee",
