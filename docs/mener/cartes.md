@@ -14,11 +14,11 @@ collectionner ou combiner dans un rituel ou un débat. Certains lieux
 ou personnages en distribuent, d'autres se découvrent en résolvant
 une énigme.
 
-Les cartes de pacte symbolisent un engagement formel pris envers une
-faction, un concept ou un autre joueur. Signées ou validées lors
-d'une scène rituelle, elles peuvent activer des effets concrets.
+Les cartes de pacte sont des engagements formels pris envers une
+faction, un concept ou un autre joueur. On les signe ou on les valide
+lors d'une scène rituelle.
 
-Les cartes de lieu représentent physiquement un portail, une anomalie
+Les cartes de lieu matérialisent un portail, une anomalie
 conceptuelle ou un espace symbolique, utiles comme repères sur une
 carte ou pour marquer l'ouverture ou la fermeture d'un lieu.
 
