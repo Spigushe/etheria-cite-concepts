@@ -83,9 +83,9 @@ choix laisse une trace dans la cité.
 
 **Sécurité de table.** Annonce les thèmes (perte de mémoire, doute
 sur soi, mensonge collectif), présente la Carte-X et les quatre
-signaux de la [sécurité de table](../jouer/securite-de-table.md) : passer sur
-les détails, ralentir, parler hors personnage, demander un silence. Demande si un sujet
-doit être évité.
+signaux de la [sécurité de table](../jouer/securite-de-table.md) :
+passer sur les détails, ralentir, parler hors personnage, demander un
+silence. Demande si un sujet doit être évité.
 
 **Les personnages.** Distribue les prétirés. Chaque joueur lit à voix
 haute son Concept central et sa Faille, puis répond à une question :
@@ -177,7 +177,8 @@ But : la révélation, et un moment de silence.
 
 La surface du Lac ne reflète pas l'image mais l'intention profonde de
 qui s'y penche. Demande à chaque joueur, sans jet : que montre l'eau
-quand ton personnage se penche ? Laisse le silence faire son travail.
+quand ton personnage se penche ? Laisse un silence après chaque
+réponse.
 
 Lire l'intention laissée là où le fragment a été repêché est une
 action Surmonter de difficulté Ardue (+3). C'est le moment d'invoquer

@@ -54,7 +54,7 @@ sécurité.
   [cartes de sécurité](https://spigushe.github.io/etheria-cite-concepts/assets/fiches/cartes-securite.pdf)
   (planches A4 recto verso à découper).
 - De quoi marquer l'heure à la vue de tous : une bougie, un dé qu'on
-  tourne, cinq jetons qu'on retire un par un. Le mandat du Régent
+  tourne, six jetons qu'on retire un par un. Le mandat du Régent
   s'achève au crépuscule, et la table doit le sentir.
 
 {{ fiches_pdf: le-huitieme-fragment }}
@@ -117,8 +117,8 @@ laisse une trace dans la cité.
 sous pression, minorité qu'on presse de se rallier), présente la
 Carte-X et les quatre signaux de
 la [sécurité de table](../jouer/securite-de-table.md) : passer sur les
-détails, ralentir, parler hors personnage, demander un silence. Demande si un sujet doit
-être évité.
+détails, ralentir, parler hors personnage, demander un silence.
+Demande si un sujet doit être évité.
 
 **Les personnages.** Distribue les prétirés. Chaque joueur lit à voix
 haute son Concept central et son Serment, puis répond à une
@@ -186,7 +186,7 @@ charge, le sort la lui a donnée, et il la rend ce soir : au
 crépuscule, un nouveau tirage désigne son successeur, et rien ne dit
 que celui-là reprendra un texte qu'il n'a pas porté. Trois saisons de
 négociation tiennent dans la journée qui reste. Allume la bougie, ou
-pose tes cinq jetons.
+pose tes six jetons.
 
 À ses côtés, le Porte-Parole Silencieux relaie les positions des
 Cercles déjà signataires, sans jamais donner la sienne. Civira et
@@ -358,7 +358,7 @@ selon la manière. C'est le moment d'invoquer *Un texte écrit pour
   voie reste possible, mais il faudra la lui faire accepter devant
   tout le monde.
 
-Retire un jeton de temps. Il doit en rester un.
+Retire un jeton de temps. Il doit en rester au moins un.
 
 ## Scène 5 : le vote à la Halle (30 minutes)
 
@@ -381,10 +381,10 @@ et simple, clause parfaite à l'appui, avec la chaleur ou l'aigreur
 que lui a laissées la scène 2.
 
 **Si le groupe est divisé.** C'est un cas collectif : laisse-le
-débattre, puis demande un vote à voix haute. Retire alors le dernier
-jeton. Rappelle ensuite la carte au centre de la table : *Juré sous
-l'arche*. Chacun a promis de tenir pour sienne une décision prise au
-grand jour.
+débattre, puis demande un vote à voix haute. Retire alors les jetons
+restants. Rappelle ensuite la carte au centre de la table : *Juré
+sous l'arche*. Chacun a promis de tenir pour sienne une décision
+prise au grand jour.
 
 Propose un compel à chaque personnage mis en minorité. S'il se range
 au verdict contre son avis, il gagne un point de Destin. S'il refuse
@@ -422,7 +422,7 @@ Celui qui a rompu le serment de l'arche passe quand même. Seraphia
 lui dit seulement qu'elle le reconnaîtra.
 
 Propose enfin à chaque joueur, s'il le souhaite, de réécrire son
-Serment à la lumière de la journée : c'est
+Serment après ce qu'il vient de vivre : c'est
 l'[évolution](../jouer/evolution.md) de fin
 d'aventure, jouée dans la fiction.
 
