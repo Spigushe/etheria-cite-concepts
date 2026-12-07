@@ -30,8 +30,8 @@ Attaquer. Défendre, détaillé dans la section « Se défendre ».
 
 Chaque joueur commence la séance avec trois points de Destin.
 Dépenser un point pour invoquer un aspect pertinent donne +2 ou une
-relance. Quand le MJ propose une complication liée à un aspect,
-l'accepter rapporte un point ; la refuser en coûte un.
+relance. Quand le MJ propose une complication liée à un aspect
+(un _compel_), l'accepter rapporte un point ; la refuser en coûte un.
 
 Une attaque réussie inflige autant de crans que l'écart entre le jet
 d'attaque et la défense. On les absorbe en cochant une case de stress ou en prenant

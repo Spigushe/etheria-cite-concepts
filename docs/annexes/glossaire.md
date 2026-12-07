@@ -222,7 +222,7 @@ guide de la [fiche de personnage](../jouer/creer-un-aventurier.md).
 | --- | --- |
 | Approche | Une des six façons d'agir : Rigoureux, Habile, Éclatant, Ferme, Vif, Retors |
 | Aspect | Phrase courte qui dit quelque chose de vrai sur un personnage ou une scène |
-| Compel | Complication proposée par le MJ à partir d'un aspect. L'accepter rapporte un point de Destin |
+| Compel | Complication proposée par le MJ à partir d'un aspect. L'accepter rapporte un point de Destin, la refuser en coûte un |
 | Conséquence | Trace durable d'un coup, écrite comme un aspect |
 | Cran | Unité de mesure : un écart entre deux jets, une case de stress, une position de réputation |
 | Dilemme | Situation sans solution idéale. Le jeu en distingue cinq formes |
