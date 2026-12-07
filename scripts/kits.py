@@ -26,7 +26,11 @@ de prétirés et cartes doivent exister, chaque scène doit avoir sa
 section `## <titre> (<duree> minutes…)` dans la page.
 
 Le kit reprend le wiki tel qu'il est au moment du build (voir
-DECOR, JOUEURS, AIDE_MEMOIRE, JOURNAL) :
+JOUEURS, AIDE_MEMOIRE, JOURNAL), sauf « Planter le décor » : ce sont
+des textes plus courts, écrits pour les kits dans templates/kits/
+(un commun, un par quartier), qui déclarent les pages qu'ils résument
+(`sources:`) et sont à relire quand l'une d'elles change. Un nouveau
+quartier demande son texte. Le kit contient :
 couverture et sommaire, Planter le décor, le scénario, l'aide-mémoire,
 la feuille de suivi du MJ, la page joueurs, les fiches des prétirés
 (scripts/fiches.py) avec les règles au dos, les cartes citées
@@ -75,6 +79,10 @@ RACINE = Path(__file__).resolve().parent.parent
 DOCS = RACINE / "docs"
 SCENARIOS = DOCS / "scenarios"
 FEUILLE_CSS = RACINE / "templates" / "kit.css"
+# Textes écrits pour les kits : etheria-en-bref.md, puis un par quartier
+# (<slug>.md). Chacun déclare dans son front matter (`sources:`) les
+# pages du wiki qu'il résume, à relire quand l'une d'elles change.
+TEXTES = RACINE / "templates" / "kits"
 SECURITE_PDF = DOCS / "assets" / "fiches" / "cartes-securite.pdf"
 
 PDF = HTML is not None
@@ -87,8 +95,9 @@ TITRE_RE = re.compile(r"^(#{1,6}) +(.+?) *$", re.MULTILINE)
 # ============================================================
 # Ce que le kit reprend du wiki
 #
-# Chaque extrait est une page de docs/ (avec {quartier} remplacé par
-# le slug du quartier), éventuellement réduite à une section (titre
+# Chaque extrait est une page de docs/, ou de templates/kits/ avec
+# `racine=TEXTES` ({quartier} remplacé par le slug du quartier),
+# éventuellement réduite à une section (titre
 # exact, {nom} remplacé par le nom du quartier) ou à un passage (du
 # paragraphe qui commence par `debut` à celui, exclu, qui commence
 # par `fin`). `titre` remplace le titre de l'extrait ; une chaîne
@@ -103,15 +112,14 @@ class Extrait:
     titre: str | None = None
     debut: str | None = None
     fin: str | None = None
+    racine: Path = DOCS
 
 
+# Le décor est un texte écrit pour les kits, plus court que les pages
+# du wiki qu'il résume.
 DECOR = [
-    Extrait("cite/introduction.md", titre="La cité"),
-    Extrait("cite/societe-des-explorateurs.md"),
-    Extrait("cite/personnages.md", "Les courants qui traversent la cité"),
-    Extrait("cite/personnages.md", "Les Gardiens des Concepts"),
-    Extrait("cite/quartiers/{quartier}.md"),
-    Extrait("campagne/concepts/{quartier}.md"),
+    Extrait("etheria-en-bref.md", racine=TEXTES),
+    Extrait("{quartier}.md", racine=TEXTES),
 ]
 JOUEURS = [
     Extrait("cite/introduction.md", titre=""),
@@ -184,6 +192,13 @@ def _lire_kit(chemin):
         connus = ", ".join(sorted(fiches.JEUX))
         raise _erreur(
             chemin, f"jeu de prétirés inconnu « {pretires} » (connus : {connus})."
+        )
+
+    if not (TEXTES / f"{quartier}.md").is_file():
+        raise _erreur(
+            chemin,
+            f"pas de texte de décor pour « {quartier} » : écrire "
+            f"templates/kits/{quartier}.md (voir etheria-en-bref.md).",
         )
 
     deck = cards.DECKS[quartier]["cards"]
@@ -259,6 +274,19 @@ def _date_edition(chemin):
     return jour.strftime("%d/%m/%Y")
 
 
+def _verifier_textes():
+    """Les pages que chaque texte du décor déclare résumer existent."""
+    for fichier in sorted(TEXTES.glob("*.md")):
+        m = FRONT_MATTER_RE.match(fichier.read_text(encoding="utf-8"))
+        sources = (yaml.safe_load(m.group(1)) or {}).get("sources") if m else None
+        if not isinstance(sources, list) or not sources:
+            raise _erreur(fichier, "front matter sans liste `sources:`.")
+        for source in sources:
+            if not (DOCS / str(source)).is_file():
+                raise _erreur(fichier, f"source introuvable : docs/{source}.")
+
+
+_verifier_textes()
 KITS = _charger_kits()
 DATES = {k.slug: _date_edition(k.source) for k in KITS}
 
@@ -311,10 +339,13 @@ def _passage(texte, debut, fin, chemin):
 def _extrait_markdown(extrait, kit):
     """Markdown d'un extrait, titres ramenés au niveau 2."""
     chemin = extrait.page.format(quartier=kit.quartier)
+    fichier = extrait.racine / chemin
     try:
-        texte = (DOCS / chemin).read_text(encoding="utf-8")
+        texte = fichier.read_text(encoding="utf-8")
     except FileNotFoundError as exc:
-        raise RuntimeError(f"docs/{chemin} introuvable (scripts/kits.py).") from exc
+        raise RuntimeError(
+            f"{fichier.relative_to(RACINE).as_posix()} introuvable (scripts/kits.py)."
+        ) from exc
     texte = BALISE_RE.sub("", _sans_front_matter(texte))
     if extrait.section:
         texte = _section(texte, extrait.section.format(nom=kit.nom_quartier), chemin)
@@ -410,7 +441,12 @@ def _extraits(extraits, kit):
 
 
 def _dans_ce_kit(texte):
-    return _html(f"> [!DANS CE KIT]\n> {texte}\n")
+    """Encadré sans titre : l'étiquette « Dans ce kit » suffit."""
+    return (
+        '<div class="admonition dans-ce-kit"><p>'
+        f'<span class="etiquette">{ETIQUETTES["dans-ce-kit"]}</span>'
+        f"{html.escape(texte)}</p></div>"
+    )
 
 
 def _tableau(entetes, lignes, classe=""):
@@ -448,11 +484,9 @@ def _partie_decor(kit):
     return (
         "<h1>Planter le décor</h1>"
         + _dans_ce_kit(
-            "Ces pages reprennent le wiki tel quel : la cité, les courants et "
-            "les Gardiens, le quartier où se joue la séance, puis le concept "
-            "philosophique qui le sous-tend. Les premières rubriques peuvent "
-            "être lues aux joueurs ; ce qui porte l'étiquette MJ et la fiche "
-            "concept restent derrière l'écran."
+            "Ces pages résument le wiki pour la séance : la cité, puis le "
+            "quartier où elle se joue. Tout peut être lu aux joueurs, sauf "
+            "le concept, qui reste derrière l'écran."
         )
         + _extraits(DECOR, kit)
     )
@@ -938,7 +972,7 @@ def _render_kit_html(kit):
 ENTREES = [
     SCENARIOS,
     DOCS / "cite",
-    DOCS / "campagne" / "concepts",
+    TEXTES,
     DOCS / "presentation.md",
     DOCS / "annexes" / "aide-memoire.md",
     DOCS / "mener" / "consequences.md",
