@@ -19,10 +19,9 @@ réelles de la liberté.
 ## Ce que ça donne en jeu
 
 Ce quartier est agencé avec une symétrie trompeuse. Chaque sentier
-mène à une fontaine, chaque fontaine à une salle de débat. Les lieux
-respirent la rigueur et l'équilibre, mais sous cette apparente
-harmonie, des tensions couvent. Chaque visiteur est invité à se
-positionner sur ce qui est dû à chacun, et pourquoi. Les joueurs
+mène à une fontaine, chaque fontaine à une salle de débat. Tout y
+paraît rigoureux et équilibré, jusqu'au moment de dire ce qui est dû à
+chacun, et pourquoi. Les joueurs
 peuvent devoir répartir des ressources entre plusieurs groupes en
 désaccord, prendre une décision sans connaître leur propre position
 future dans le résultat, ou trancher entre un personnage qui veut ce
@@ -31,14 +30,13 @@ Parfois, un jugement juste viole la loi, et un verdict légal choque
 la morale.
 
 Démis Tal peut incarner Sen à la table sans jamais prononcer le mot
-« capabilité » : aveugle, il juge à la voix, ce qui pousse les
-joueurs à décrire concrètement ce que chaque partie peut, ou ne peut
-pas, réellement faire de ses droits. Lara d'Alve met Rawls en
-mouvement plutôt qu'en principe abstrait : ses relevés de terrain
+« capabilité » : aveugle, il juge à la voix, et les joueurs doivent
+lui décrire ce que chaque partie peut, ou ne peut pas, réellement
+faire de ses droits. Lara d'Alve met Rawls au travail : ses relevés de
+terrain
 transforment le voile d'ignorance en question pratique, quelle
 réforme corriger en premier, avec quelles ressources limitées. La
-Grille de la Balance, enfin, est un excellent dispositif de jeu pour
-faire vivre littéralement l'expérience du voile : personne n'y entre
+Grille de la Balance, enfin, permet de jouer l'expérience du voile : personne n'y entre
 en sachant d'avance de quel côté du jugement il se trouvera.
 
 ## Questions à poser à la table

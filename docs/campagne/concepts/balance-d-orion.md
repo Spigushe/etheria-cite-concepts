@@ -23,11 +23,10 @@ face à la souffrance qu'on pourrait éviter.
 
 ## Ce que ça donne en jeu
 
-Ici, tout est pesé, évalué, mis en relation avec les conséquences
-attendues. Les rues changent selon les effets anticipés de chaque
+Ici, tout est pesé en fonction des conséquences attendues. Les rues changent selon les effets anticipés de chaque
 décision. Des automates enregistrent les actes, des oracles chiffrent
 les souffrances, des balances monumentales pèsent le bonheur
-collectif. La logique du plus grand bien y règne, mais à quel prix ?
+collectif.
 Les joueurs peuvent devoir choisir entre sauver un groupe nombreux ou
 une personne-clé, abandonner une ressource ou un allié pour améliorer
 la situation globale, ou constater qu'une solution parfaitement
@@ -39,12 +38,12 @@ son barème standardisé, un exercice qui tourne vite au malaise dès
 qu'il faut chiffrer la douleur d'un proche. Zok illustre la caricature
 que le quartier fait de l'utilitarisme, un calcul dont on aurait
 retiré tout ce que Singer y met de consentement et de prudence :
-consulté, il ne dissuade jamais, ce qui met les joueurs
-face à une responsabilité qu'ils ne peuvent pas déléguer entièrement
-au calcul. Quant à l'Oracle Paradoxal, il matérialise le prix que
+consulté, il ne dissuade jamais, et les joueurs
+ne peuvent pas se décharger de leur responsabilité sur le
+calcul. Quant à l'Oracle Paradoxal, il matérialise le prix que
 Mill refusait de payer : chaque prédiction obtenue efface une
-possibilité, ce qui rend chaque consultation coûteuse même quand elle
-est juste.
+possibilité, si bien qu'une consultation coûte même quand elle tombe
+juste.
 
 ## Questions à poser à la table
 

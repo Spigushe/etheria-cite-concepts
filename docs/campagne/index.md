@@ -1,14 +1,13 @@
 # Campagne
 
-Chaque quartier propose cinq trames d'aventure, en résonance avec
-son thème philosophique. Chaque trame donne l'accroche, les scènes
+Chaque quartier propose cinq trames d'aventure, liées à son thème
+philosophique. Chaque trame donne l'accroche, les scènes
 clés, la bascule et les dénouements possibles : au MJ de découper les
 scènes et de fixer les oppositions (voir
 [Écrire un scénario](../mener/ecrire-un-scenario.md) et
 [Bâtir une opposition](../mener/oppositions.md)). Les joueurs peuvent
 résoudre l'ensemble des aventures d'un quartier avant de passer au
-suivant, ou progresser librement, en entrecroisant les fils. L'ordre
-et le rythme dépendent entièrement du groupe.
+suivant, ou progresser librement, en entrecroisant les fils.
 
 Pour chaque quartier, deux pages : les trames, précédées des éléments
 de jeu du quartier, et la fiche du concept qu'il met à l'épreuve.
@@ -37,17 +36,15 @@ Autour des quartiers :
 <!-- -->
 
 > [!MJ] Comment utiliser les fiches concept
-> Éthéria n'impose jamais une lecture savante préalable. Les concepts
-> se découvrent par l'expérience, la narration, les choix. Les fiches
-> servent de filet de sécurité pour le MJ, pas de programme à faire
-> réciter aux joueurs. Chacune donne le concept central, les
+> Aucune lecture savante n'est demandée avant de jouer : les concepts
+> se découvrent par les choix qu'on fait. Les fiches aident le MJ à s'y
+> retrouver, inutile d'en faire un programme pour les joueurs. Chacune donne le concept central, les
 > philosophes associés, ce que ça donne en jeu, et des questions à
 > poser à la table.
 
 <!-- -->
 
 > [!MJ] Sur la mise en scène
-> Ces aventures ne se résolvent ni par la force brute, ni par
-> l'accumulation de ressources. Elles interrogent, déstabilisent,
-> transforment. Voir [Mener la partie](../mener/index.md) pour des
+> Ces aventures ne se gagnent ni à la force ni en accumulant des
+> ressources. Voir [Mener la partie](../mener/index.md) pour des
 > conseils concrets de mise en scène et d'improvisation.

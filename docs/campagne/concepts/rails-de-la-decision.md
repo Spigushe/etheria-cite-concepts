@@ -26,7 +26,8 @@ qui ne regarde que les pertes et les bénéfices.
 
 Ce quartier est suspendu au-dessus du vide, traversé par des voies
 multiples. À chaque carrefour, un choix irréversible. Des aiguillages
-figés par la peur, des voix murmurées, des cris figés dans la pierre.
+bloqués par la peur, des voix qui murmurent, des cris pris dans la
+pierre.
 Un événement peut pousser les joueurs à trancher en quelques
 secondes, un PNJ peut leur demander de décider à sa place, un dilemme
 peut opposer un groupe nombreux à un individu irremplaçable. Le même
@@ -38,11 +39,11 @@ aux joueurs ce que devient un Kantien qui ne trouve jamais de règle
 assez universelle pour agir : refuser de choisir devient lui-même un
 choix, et pas le plus confortable. Juma-Kei transforme directement le
 tramway de Foot en scène jouable : elle n'apparaît que si un dilemme a
-été évité trop longtemps, ce qui punit à table l'indécision autant
-que le mauvais choix. Le Collecteur, enfin, permet de rejouer les
+été évité trop longtemps : à table, l'indécision se paie autant que
+le mauvais choix. Le Collecteur, enfin, permet de rejouer les
 variantes de Thomson dans la durée : sa Bibliothèque des Conséquences
-n'efface jamais rien, ce qui donne au MJ un moyen concret de faire
-revenir un choix ancien sous une forme légèrement différente.
+n'efface jamais rien, et le MJ peut s'en servir pour faire revenir un
+choix ancien sous une forme légèrement différente.
 
 ## Questions à poser à la table
 

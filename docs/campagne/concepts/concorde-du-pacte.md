@@ -19,11 +19,10 @@ fondé sur l'équité, derrière un voile d'ignorance.
 
 ## Ce que ça donne en jeu
 
-Ce quartier est ordonné, harmonieux en apparence, mais traversé de
-tensions souterraines. On y débat, on y négocie, on y signe. Les lois
-y sont visibles, parfois gravées dans la pierre. Pourtant, derrière
-chaque édifice légal sommeille une question : sur quoi repose
-l'accord qui fonde cette paix apparente ? Les joueurs peuvent se
+Ce quartier a l'air ordonné et paisible. On y débat, on y négocie, on y signe. Les lois
+y sont visibles, parfois gravées dans la pierre. Une question revient
+pourtant devant chacune : sur quoi repose l'accord qui fonde cette
+paix ? Les joueurs peuvent se
 retrouver à représenter une communauté sans avoir été élus, ou voir
 une faction rompre un accord ancien et mettre en péril l'équilibre
 entre quartiers. Des textes fondateurs peuvent être remis en
@@ -37,8 +36,8 @@ révision, lui rédige depuis des années une clause qui prétend clore
 le débat une fois pour toutes. Faire trancher les joueurs entre les
 deux, ou les mêler à un vote où le Porte-Parole Silencieux ne relaie
 que la voix de sa communauté sans jamais donner son avis personnel,
-met en scène très concrètement la question du consentement sans
-jamais avoir à citer Hobbes, Locke ou Rousseau à voix haute.
+met en scène la question du consentement sans qu'on ait à citer
+Hobbes, Locke ou Rousseau à voix haute.
 
 ## Questions à poser à la table
 
