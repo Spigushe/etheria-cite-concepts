@@ -9,7 +9,7 @@ l'autre pour que la cité se souvienne.
 > [!MJ] Feuilles de suivi provisoires
 > Le journal des altérations et la feuille des réputations, en fin de
 > page, sont des modèles de travail. Ils seront repris et mis en page
-> avant la publication de la refonte.
+> dans une prochaine version.
 
 ## Avant la première séance
 

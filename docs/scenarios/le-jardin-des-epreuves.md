@@ -48,7 +48,7 @@ sécurité.
   l'Incomplétude » et « Le Vœu du Jardin des Retours », lieux « Le
   Chemin des Semblants » et « Le Jardin des Retours », idée « La
   Constance ».
-- Trois jetons que tu gardes cachés dans ta main : le compte de la
+- Quatre jetons que tu gardes cachés dans ta main : le compte de la
   Sentinelle Blanche.
 
 Second jeu :
@@ -75,9 +75,8 @@ un Aventurier peut sauver un camarade en trichant discrètement, ou
 échouer honnêtement en respectant la règle. Il peut aussi révéler
 publiquement la tentation, au prix de ralentir tout le groupe.
 
-La vertu est une disposition, pas un geste : ce qui compte à la
-sortie n'est pas d'avoir réussi, mais ce qu'on a fait quand
-personne ne regardait.
+La vertu est une disposition : à la sortie, on regarde ce que chacun
+a fait quand personne ne le voyait, plus que ses réussites.
 
 Ce que la séance fait jouer : les Failles comme tentations (une
 complication acceptée rapporte un point de Destin), la réussite à
@@ -86,7 +85,7 @@ un coût, et un premier conflit.
 ## Ouverture (15 minutes)
 
 **Sécurité de table.** Annonce les thèmes, présente la Carte-X et
-les trois signaux de la [sécurité de table](../jouer/securite-de-table.md).
+les quatre signaux de la [sécurité de table](../jouer/securite-de-table.md).
 
 **Les personnages.** Chaque joueur lit son Concept central, puis
 remplit son Aspect libre s'il ne l'est pas déjà. Garde les Failles

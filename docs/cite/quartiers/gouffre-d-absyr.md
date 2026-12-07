@@ -10,10 +10,9 @@ Les horloges sont brisées, ou tournent dans des directions
 contraires. Les rares passants errent sans hâte, les yeux levés vers
 un ciel sans étoiles.
 
-L'absurde y règne en maître, non comme un chaos violent, mais comme
-une absence ordonnée de sens. On ne crie pas dans le Gouffre, on
-observe, on s'interroge, on renonce. L'émotion dominante n'est pas la
-peur, mais la fatigue tranquille d'avoir trop cherché. Une paix
+L'absurde y règne en maître, un absurde calme et ordonné. On ne crie
+pas dans le Gouffre : on observe, on s'interroge, on renonce. Ce qui
+domine, c'est la fatigue tranquille d'avoir trop cherché. Une paix
 étrange peut malgré tout s'en dégager, celle d'accepter qu'aucune
 réponse n'y est définitive.
 
@@ -78,9 +77,8 @@ partager de cette compréhension.
 ## Entrer dans le Gouffre
 
 On ne pénètre pas dans le Gouffre d'Absyr en suivant un chemin : on y
-glisse, on y tombe. L'accès s'y fait souvent après une rupture
-intérieure, un effondrement du sens, une expérience existentielle
-intense.
+glisse, on y tombe, souvent après une rupture intérieure, le jour où
+le sens s'effondre.
 
 Le principal passage est la Brèche du Rire, une faille qui ne
 s'ouvre que lorsqu'on rit franchement face à l'absurde. Il existe
@@ -120,13 +118,12 @@ pertinence.
 Le Gouffre d'Absyr est en contradiction radicale avec la Concorde du
 Pacte, dont il rejette l'illusion de cohérence sociale, et avec la
 Balance d'Orion, qu'il juge coupable de nier l'absurde au nom de
-l'efficacité. Il entretient néanmoins une étrange affinité avec le
-Labyrinthe des Identités, dans la reconnaissance partagée d'une
-instabilité fondamentale de l'être.
+l'efficacité. Il se sent pourtant une étrange affinité avec le
+Labyrinthe des Identités : l'un comme l'autre savent que l'être n'a
+rien de stable.
 
 Avec la Citadelle de l'Arété, la tension est de fond : la vertu
 a-t-elle un sens dans un monde sans signification donnée ?
 
-Une phrase, écrite à l'encre invisible sur le mur du Puits, résume
-l'esprit du lieu : *le monde ne demande rien, c'est nous qui avons
+Sur le mur du Puits, quelqu'un a écrit à l'encre invisible : *le monde ne demande rien, c'est nous qui avons
 posé la question.*

@@ -1,8 +1,8 @@
 # Les dilemmes
 
-Le cœur du jeu repose sur des situations sans solution idéale, qui
-obligent les personnages à révéler ce qu'ils privilégient réellement,
-la règle, la conséquence, la vertu, ou le doute. Cinq formes
+Le jeu tient à des situations sans solution idéale, qui obligent les
+personnages à montrer ce qu'ils font passer en premier : la règle, la
+conséquence, la vertu ou le doute. Cinq formes
 reviennent régulièrement.
 
 Le tramway moral est le classique choix entre deux maux chiffrables :
@@ -21,16 +21,13 @@ Le cas collectif force un groupe à trancher ensemble malgré des
 visions opposées, quitte à déboucher sur un vote, un compromis fragile
 ou une séparation temporaire.
 
-Le sphinx moral, enfin, se distingue des quatre autres sur un point
-précis : il n'offre aucune donnée suffisante pour calculer quoi que ce
-soit. Là où le tramway moral pèse deux pertes connues, le sphinx
-moral prive le personnage de toute information fiable. Il doit
-s'engager quand même, sans preuve, sans certitude de bien faire. Le
+Le sphinx moral, enfin, est le seul des cinq qui ne laisse rien à
+calculer. Là où le tramway moral pèse deux pertes connues, lui prive
+le personnage de toute information fiable. Il faut s'engager quand
+même, sans preuve et sans certitude de bien faire. Le
 nom fait référence à la fois au pari de Pascal (agir avant toute
 preuve possible) et à la créature mythologique qui pose une énigme à
-enjeu réel plutôt qu'un simple problème à calculer. C'est le seul des
-cinq types où l'absence totale d'information constitue elle-même la
-nature de l'épreuve.
+enjeu réel plutôt qu'un simple problème à calculer.
 
 Chaque trame de la [campagne](../campagne/index.md) indique son type de
 dilemme. Le choix différé n'apparaît naturellement que si une
@@ -44,5 +41,5 @@ un choix antérieur des joueurs. C'est au MJ de le faire, à partir du
 > personnage (ou le Gardien qui l'interroge) doit accepter que la
 > question posée ne se résout jamais par déduction, seulement par un
 > engagement assumé. Voir aussi la statue de la Vérité, dans
-> [Histoire et mythologie](../cite/histoire.md), qui incarne ce
-> même type de posture face à l'incertitude.
+> [Histoire et mythologie](../cite/histoire.md), qui demande la même
+> attitude devant l'incertitude.

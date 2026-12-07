@@ -2,8 +2,8 @@
 
 Cinq aventures, articulées autour d'une même tension : un accord
 tient-il par sa lettre, ou par l'adhésion réelle de ceux qu'il lie ?
-Civira et Magister Halden reviennent régulièrement, incarnant les deux
-pôles du débat.
+Civira et Magister Halden reviennent régulièrement, aux deux pôles du
+débat.
 
 ## Éléments de jeu
 

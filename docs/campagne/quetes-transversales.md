@@ -1,7 +1,7 @@
 # Quêtes transversales
 
-Ces quatre aventures traversent plusieurs quartiers à la fois,
-remettant en question des logiques qu'on croyait cloisonnées.
+Ces quatre aventures traversent plusieurs quartiers et mettent en
+contact des logiques qu'on croyait cloisonnées.
 
 ## Le Pacte du Paradoxe
 
@@ -11,7 +11,7 @@ remettant en question des logiques qu'on croyait cloisonnées.
 | Scènes clés | Elle demande aux Aventuriers de réunir des fragments de dilemmes irrésolus, vécus dans chacun des sept quartiers existants. Chaque quartier oppose une résistance différente : le Labyrinthe craint de perdre ses contradictions au profit d'un lieu qui les absorbe, la Concorde redoute un précédent politique incontrôlable. |
 | Bascule | Une fois les fragments réunis, le nouveau quartier commence à se former, mais son existence même semble déjà déstabiliser l'équilibre fragile entre les sept quartiers historiques. |
 | Dénouements possibles | Achever la fondation du huitième quartier et assumer ses conséquences sur l'équilibre global, refuser de livrer le dernier fragment et laisser le projet inachevé, ou négocier avec l'entité une forme atténuée, un simple lieu de passage plutôt qu'un quartier à part entière. |
-| Portée | La contradiction n'est pas nécessairement une impasse : elle peut aussi devenir un moteur de pensée, à condition d'accepter qu'Éthéria n'a pas besoin d'un équilibre parfait pour continuer d'exister. |
+| Portée | La contradiction peut devenir un moteur de pensée, à condition d'accepter qu'Éthéria continue d'exister sans équilibre parfait. |
 | Type de dilemme | Cas collectif |
 | Thèmes sensibles | Aucun |
 
@@ -23,7 +23,7 @@ remettant en question des logiques qu'on croyait cloisonnées.
 | Scènes clés | Retrouver chaque fragment suppose de composer avec son porteur : un archiviste du Labyrinthe qui refuse de choisir entre les versions, un juriste de la Concorde qui exige une reconnaissance officielle du fragment qu'il détient, un habitant du Gouffre qui n'y voit qu'une preuve supplémentaire de l'absurdité de toute mémoire. |
 | Bascule | Une fois tous les fragments réunis, il devient évident qu'aucune version ne peut être vraie sans contredire au moins deux autres, et que le grimoire lui-même semble avoir été conçu pour ne jamais offrir de synthèse. |
 | Dénouements possibles | Choisir une version et la déclarer officielle au risque de trahir les autres témoignages, tenter une synthèse qui préserve des fragments de chaque version, ou publier l'ensemble du grimoire tel quel, contradictions incluses. |
-| Portée | Toute mémoire est interprétée ; la réconciliation ne passe peut-être pas par l'unification des faits, mais par l'acceptation assumée de la pluralité des récits. |
+| Portée | Toute mémoire est interprétée. Se réconcilier demande peut-être d'accepter plusieurs récits sans les fondre en un seul. |
 | Type de dilemme | Sphinx moral |
 | Thèmes sensibles | Aucun |
 
@@ -35,7 +35,7 @@ remettant en question des logiques qu'on croyait cloisonnées.
 | Scènes clés | L'enquête des Aventuriers révèle des causes différentes selon les quartiers : un Gardien semble avoir été oublié par ceux qu'il questionnait, un autre paraît avoir été rejeté à la suite d'un choix collectif récent, un troisième donne l'impression d'avoir simplement dépassé le concept qu'il incarnait. |
 | Bascule | Ramener un Gardien à sa fonction d'origine supposerait de restaurer artificiellement une croyance ou une pratique que la population a, de son propre chef, laissé s'éteindre. |
 | Dénouements possibles | Tenter de raviver les anciens Gardiens malgré la perte de sens qu'elle implique, laisser émerger de nouveaux Gardiens correspondant à ce que les habitants croient réellement aujourd'hui, ou accepter que certains quartiers restent, pour un temps, sans surveillance. |
-| Portée | Les idées ne sont pas éternelles : leur pertinence dépend de leur capacité à continuer de féconder une pensée vivante, pas d'un titre ou d'une fonction figée. |
+| Portée | Une idée reste vivante tant qu'elle fait penser ceux qui s'en réclament ; un titre ou une fonction n'y suffisent pas. |
 | Type de dilemme | Choix différé |
 | Thèmes sensibles | Aucun |
 

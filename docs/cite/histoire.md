@@ -35,8 +35,8 @@ unes contre les autres, avec une ferveur qui a fini par tuer la
 tolérance avant même d'avoir tranché quoi que ce soit. C'est dans ce
 vacarme qu'a vécu Théséis, qu'on appelle encore le cartographe
 hésitant. Il fut le premier à tenter de dresser une carte complète
-d'Éthéria, refusant obstinément de choisir un camp, préférant noter
-les passages entre les concepts plutôt que les hiérarchiser. Il
+d'Éthéria. Il refusait obstinément de choisir un camp et notait les
+passages entre les concepts sans chercher à les classer. Il
 répétait qu'il préférait marcher que conclure, et il tenait parole
 jusqu'à l'absurde : on dit qu'il a fini par disparaître dans un
 portail entre deux quartiers, sans jamais réapparaître tout à fait.
@@ -70,8 +70,8 @@ parle d'un miroir immense, qui aurait autrefois contenu la totalité
 des idées humaines avant qu'un débat trop violent ne le brise en sept
 éclats, un par quartier. Chacun garderait une part du pouvoir
 d'origine, mais aucun ne suffirait seul à restaurer ce qui a été
-perdu, ce qui n'empêche pas certains Éthérialistes de croire qu'un
-jour, les sept fragments pourraient être réunis.
+perdu. Certains Éthérialistes n'en croient pas moins qu'un jour, les
+sept fragments pourraient être réunis.
 
 ## La Grande Suspension
 
@@ -113,8 +113,7 @@ de leur temps à se contredire.
 C'est l'ère actuelle. Une génération d'Aventuriers, réunis sous le
 nom de Société des Explorateurs, traverse à nouveau les portails,
 questionne les Gardiens, tente de relier les fragments de savoir
-dispersés pendant les cycles précédents. Ce n'est pas un retour à
-l'unité d'avant la Scission : c'est une traversée volontaire de ce
-qui reste divisé, et c'est précisément ce que les personnages
-joueurs viennent faire, chacun à sa manière, chacun avec ses propres
-raisons d'être entré.
+dispersés pendant les cycles précédents. Personne ne prétend refaire
+l'unité d'avant la Scission. Les Explorateurs traversent ce qui reste
+divisé, et c'est ce que les personnages joueurs viennent faire,
+chacun avec ses raisons d'être entré.

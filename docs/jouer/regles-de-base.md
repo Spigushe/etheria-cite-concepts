@@ -22,7 +22,7 @@ s'opposent lancent chacun, et le plus haut total l'emporte.
 | En dessous | Échec, ou réussite avec un coût sérieux |
 | Égalité | Réussite avec un coût mineur |
 | Au-dessus de 1 ou 2 | Réussite |
-| Au-dessus de 3 ou plus | Réussite avec style : un petit bonus en plus |
+| De 3 ou plus au-dessus | Réussite avec style : un petit bonus en plus |
 
 Quatre actions existent. Surmonter un obstacle. Créer un avantage :
 on pose un aspect sur la scène, avec une invocation gratuite.
@@ -30,8 +30,8 @@ Attaquer. Défendre, détaillé dans la section « Se défendre ».
 
 Chaque joueur commence la séance avec trois points de Destin.
 Dépenser un point pour invoquer un aspect pertinent donne +2 ou une
-relance. Quand le MJ propose une complication liée à un aspect,
-l'accepter rapporte un point ; la refuser en coûte un.
+relance. Quand le MJ propose une complication liée à un aspect
+(un _compel_), l'accepter rapporte un point ; la refuser en coûte un.
 
 Une attaque réussie inflige autant de crans que l'écart entre le jet
 d'attaque et la défense. On les absorbe en cochant une case de stress ou en prenant
@@ -61,7 +61,7 @@ tu compares à la valeur du PNJ.
 | En dessous de la valeur | Tu encaisses autant de crans que l'écart |
 | Égal à la valeur | Tu n'encaisses rien |
 | Au-dessus de 1 ou 2 | Tu n'encaisses rien |
-| Au-dessus de 3 ou plus | Tu n'encaisses rien, et tu gagnes un petit bonus pour la suite |
+| De 3 ou plus au-dessus | Tu n'encaisses rien, et tu gagnes un petit bonus pour la suite |
 
 Tu peux invoquer un aspect après avoir vu les dés, pour +2 ou une
 relance : c'est souvent ce qui ramène un coup dur à une case de

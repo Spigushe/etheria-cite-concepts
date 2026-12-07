@@ -23,13 +23,11 @@ accepter d'obéir à quelqu'un d'autre plutôt que de faire chacun ce
 qu'on veut ? Sa réponse, un peu pessimiste, sert de point de départ à
 Locke et Rousseau, qui répondront chacun différemment. Magister
 Halden, qui rédige depuis des années une « clause parfaite » censée
-clore tous les débats, poursuit à sa manière le même projet que
-Hobbes : trouver la formule qui rendrait l'obéissance collective enfin
-incontestable, quitte à ce que ses pairs continuent de refuser de la
-valider.
+clore tous les débats, poursuit le même projet que Hobbes : trouver
+la formule qui rendrait l'obéissance collective enfin incontestable,
+quitte à ce que ses pairs continuent de refuser de la valider.
 
 Au Labyrinthe des Identités, Hobbes ajoute une variante amusante au
 paradoxe du bateau de Thésée : si on reconstruit un second bateau
 avec toutes les planches d'origine qu'on avait jetées, lequel des
-deux est le vrai bateau ? Cette question complique encore le
-problème de départ.
+deux est le vrai bateau ?

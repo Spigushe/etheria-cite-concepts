@@ -1,11 +1,9 @@
 # Personnages emblématiques
 
-Certaines figures ont traversé les âges d'Éthéria comme des repères
-vivants. Certaines sont liées à un quartier précis, d'autres
-circulent librement entre les concepts. Les croiser n'est jamais
-neutre : elles mettent en scène, à leur manière, les tensions que la
-cité porte en elle, et un Aventurier qui en croise une repart
-rarement tout à fait comme il était venu.
+Certaines figures ont traversé les âges d'Éthéria. Les unes sont
+liées à un quartier précis, les autres circulent librement entre les
+concepts. Chacune porte une des tensions de la cité, et un Aventurier
+qui en croise une repart rarement tout à fait comme il était venu.
 
 ## Figures légendaires
 
@@ -14,9 +12,9 @@ pourtant personne n'est vraiment sûr d'avoir affaire à la même
 personne d'un quartier à l'autre. Premier à avoir tenté de
 cartographier Éthéria en entier, il n'y est jamais parvenu, et il
 semble avoir fini par s'en accommoder. « Je préfère marcher que
-conclure », disait-il, refusant de figer les concepts qu'il
-observait, préférant noter les passages et les correspondances entre
-eux. Sa disparition dans un portail, entre deux quartiers, est
+conclure », disait-il. Il notait les passages et les correspondances
+entre les concepts qu'il observait, sans jamais les figer. Sa
+disparition dans un portail, entre deux quartiers, est
 racontée dans le détail à l'article [Histoire et mythologie](histoire.md).
 Ce qui frappe surtout ceux qui le croisent aujourd'hui au Labyrinthe
 des Identités, c'est qu'il semble à la fois disparu et présent,
@@ -38,19 +36,19 @@ professeur d'éthique, plein de certitudes qu'une série de drames
 personnels a fini par lui arracher une à une. Il se tient depuis des
 années au bord d'un puits qui n'offre jamais de réponse, répétant que
 rien n'est absurde quand on l'assume. Il n'enseigne plus à résoudre
-les problèmes qu'on lui apporte, seulement à les supporter, ce qui
-déconcerte souvent les nouveaux venus qui espéraient trouver en lui
-un maître plutôt qu'un compagnon d'attente.
+les problèmes qu'on lui apporte, seulement à les supporter. Les
+nouveaux venus espéraient un maître ; ils trouvent un compagnon
+d'attente.
 
 Lara d'Alve parcourt les Jardins de l'Équité un bâton de mesure à la
 main, notant les écarts et les tensions qu'elle observe entre les
 habitants. Elle dit que la justice se trace comme un jardin, par la
 patience et la taille, et elle propose ses ajustements par
-aménagement plutôt que par décret, ce qui la rend précieuse aux yeux
-des Arbitres du quartier et suspecte aux yeux de ceux qui préfèrent
-des règles fixes.
+aménagement plutôt que par décret. Les Arbitres du quartier
+l'apprécient pour ça ; ceux qui préfèrent des règles fixes s'en
+méfient.
 
-Eudémos, à la Citadelle de l'Arété, n'enseigne que celui qui peut
+Eudémos, à la Citadelle de l'Arété, n'enseigne que ce qu'il peut
 incarner. Il ne fait jamais la morale et ne donne jamais d'ordre : il
 agit, et c'est ce qu'il fait qui transforme ceux qui l'observent
 assez longtemps. Certains Pratiquants du quartier le suivent depuis
@@ -79,11 +77,9 @@ qu'on n'aura jamais eu l'occasion de choisir soi-même.
 
 ## Les courants qui traversent la cité
 
-Ces groupes ne sont pas des partis politiques. Ce sont des courants
-vivants qui traversent les quartiers et les esprits, avec leurs
-rites, leurs biais et leurs dissidents internes, et un même
-Aventurier peut très bien se sentir proche de deux d'entre eux à la
-fois sans jamais s'en rendre compte.
+Ces groupes n'ont rien de partis organisés. Chacun a ses rites, ses
+biais et ses dissidents, et un même Aventurier peut très bien se
+sentir proche de deux d'entre eux à la fois sans s'en rendre compte.
 
 Les Harmonistes cherchent l'équilibre entre les concepts et refusent
 les oppositions tranchées. Ce sont souvent d'excellents médiateurs,
@@ -107,15 +103,15 @@ aujourd'hui oublié, fonde toute la cité, et elles consacrent leur vie
 d'autre ne juge dignes d'intérêt. Les Éthérialistes, eux, pensent que
 la cité est malléable par la conscience collective, et cherchent à la
 transformer par des rituels de pensée plutôt que par l'action
-directe, ce qui en fait souvent les alliés les plus imprévisibles
-qu'un Aventurier puisse rencontrer.
+directe. Ce sont souvent les alliés les plus imprévisibles qu'un
+Aventurier puisse trouver.
 
 ## Les Gardiens des Concepts
 
-Un Gardien veille sur chaque quartier, non comme une autorité, mais
-comme incarnation vivante de sa cohérence interne. Ils ne punissent
-ni ne récompensent : ils observent, questionnent, et mettent à
-l'épreuve la sincérité de qui s'avance devant eux.
+Un Gardien veille sur chaque quartier et en incarne la cohérence,
+sans y exercer d'autorité. Les Gardiens ne punissent ni ne
+récompensent ; ils mettent à l'épreuve la sincérité de qui s'avance
+devant eux.
 
 Au Labyrinthe des Identités, Ariadnos change constamment de forme et
 ne pose jamais qu'une seule question, toujours la même : qui es-tu,

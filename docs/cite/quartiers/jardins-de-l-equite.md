@@ -11,10 +11,10 @@ jumeaux, et la lumière du jour semble elle-même dosée avec soin.
 
 Le quartier respire la mesure. On ne s'y presse pas, mais on n'y
 stagne pas non plus. Chaque chose semble avoir trouvé sa juste place.
-La justice, ici, n'est ni vengeance ni charité : elle est structure,
-réflexion, responsabilité. Mais sous cette perfection apparente, des
-tensions sommeillent, car rendre justice, c'est parfois trancher dans
-l'égalité, et toute règle, même juste, produit des exclus.
+La justice, ici, n'est ni vengeance ni charité, mais une affaire de
+règles patiemment pesées. Sous cette perfection apparente, pourtant,
+des tensions sommeillent : rendre justice oblige parfois à trancher
+dans l'égalité, et toute règle, même juste, produit des exclus.
 
 ## Architecture et géographie intérieure
 
@@ -34,8 +34,8 @@ pierre noire et blanche, chaque case gravée du nom d'un principe.
 
 Les habitants, nommés les Arbitres ou les Équilibrés, consacrent leur
 vie à l'art difficile de la justice. Ils étudient les précédents, les
-systèmes de répartition, les méthodes de compensation, marqués par la
-recherche de justesse plutôt que d'égalité brute.
+systèmes de répartition, les méthodes de compensation, et cherchent
+la justesse plus que l'égalité brute.
 
 Démis Tal est aveugle depuis toujours, ce qui ne l'a jamais empêché
 de rendre des jugements que les Arbitres citent encore des années
@@ -124,6 +124,5 @@ l'identité est instable ? Avec les Rails de la Décision, la tension
 est de rythme, l'urgence d'une décision contre la lenteur d'un
 jugement équitable.
 
-Une inscription gravée sur le Forum de Justice résume la philosophie
-du lieu : *il n'y a pas de justice naturelle, seulement des décisions
+Le Forum de Justice porte cette inscription : *il n'y a pas de justice naturelle, seulement des décisions
 humaines rendues avec prudence.*

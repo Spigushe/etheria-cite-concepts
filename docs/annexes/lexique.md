@@ -11,12 +11,12 @@ générale et abstraite qui permet de penser des objets, des
 situations ou des relations entre elles.
 
 La déontologie fonde la morale sur le respect de devoirs et de
-règles, indépendamment des conséquences qu'ils produisent, à
-l'opposé du conséquentialisme. La doxa désigne une opinion courante,
-reçue sans examen critique. L'empirisme soutient que toute
-connaissance provient de l'expérience sensible, quand le
-rationalisme place plutôt la raison au-dessus de l'expérience comme
-source principale de connaissance.
+règles, indépendamment des conséquences qu'ils produisent, à l'opposé
+du conséquentialisme. La doxa désigne une opinion courante, reçue
+sans examen critique. L'empirisme soutient que toute connaissance
+provient de l'expérience sensible, quand le rationalisme place la
+raison au-dessus de l'expérience comme source principale de
+connaissance.
 
 L'éthique interroge la manière dont on doit agir, le bien, le juste,
 la vertu. L'existentialisme met au centre la liberté individuelle,
@@ -26,9 +26,9 @@ souvent inatteignable dans la réalité telle qu'elle est.
 
 L'ontologie s'interroge sur ce que signifie « être », sur l'existence
 en tant que telle. Un paradoxe est un énoncé qui contredit
-l'intuition ou semble contradictoire, mais révèle en creux un
-problème conceptuel profond. Un phénomène est ce qui apparaît à la
-conscience, indépendamment de ce qu'est la chose en elle-même.
+l'intuition ou semble contradictoire, mais fait apparaître un
+problème dans les concepts mêmes. Un phénomène est ce qui apparaît à
+la conscience, indépendamment de ce qu'est la chose en elle-même.
 
 Le pragmatisme juge une idée à ses effets pratiques : une idée est
 vraie si elle fonctionne dans le réel. Le relativisme considère que

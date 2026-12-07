@@ -18,8 +18,7 @@ si, et qu'on a préféré l'oublier.
 Sept quartiers structurent la cité, chacun tourné vers une question
 qui ne se laisse pas épuiser : l'identité, le lien entre les gens, le
 calcul du bien, l'absurdité de l'existence, la décision, la justice,
-la vertu. On peut
-les visiter dans l'ordre qu'on veut. Ce qu'on y trouve, en revanche,
+la vertu. On peut les visiter dans l'ordre qu'on veut. Ce qu'on y trouve, en revanche,
 ne dépend jamais tout à fait de soi.
 
 ## Une cité sans acte de naissance
@@ -54,12 +53,10 @@ Société des Explorateurs, ce qui est une façon polie de dire qu'ils
 n'ont toujours pas fini de comprendre ce qu'ils cherchent.
 
 Chaque quartier tient un principe ancien, le dilemme du tramway, le
-bateau de Thésée, une théorie de la justice, et ne se contente pas
-de l'expliquer : il le fait vivre, jusqu'à ce qu'on soit sommé de
-choisir. Il n'y a pas de bonne réponse écrite quelque part. Il n'y a
+bateau de Thésée, une théorie de la justice, et le met en scène
+jusqu'à ce qu'on soit sommé de choisir. Il n'y a pas de bonne réponse écrite quelque part. Il n'y a
 que des conséquences, et une cité qui se souvient de tout ce qu'on a
 choisi d'y devenir.
 
-> On dit qu'à Éthéria, chaque décision renvoie une image. Ce n'est
-> pas seulement la cité qu'on change, en y avançant. C'est autre
-> chose qu'on finit par apercevoir, à force de la traverser.
+> On dit qu'à Éthéria, chaque décision renvoie une image. À force de
+> traverser la cité, on finit par y apercevoir autre chose qu'elle.

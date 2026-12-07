@@ -25,27 +25,25 @@ pense la vertu comme une harmonie entre soi, les autres et le monde.
 ## Ce que ça donne en jeu
 
 Ce quartier domine Éthéria du haut de ses terrasses lumineuses.
-C'est un lieu de formation continue, d'épreuves lentes, de
-confrontations honnêtes. Les visiteurs y sont jugés non pour leurs
-actes isolés, mais pour la cohérence morale de leur parcours. Un
+On s'y forme longtemps, par des épreuves lentes. Les visiteurs y sont
+jugés sur la cohérence morale de leur parcours plus que sur un acte
+isolé. Un
 joueur peut être mis à l'épreuve sur une disposition morale précise,
 courage, justice ou tempérance, et progresser justement parce qu'il
 échoue et apprend à reconnaître sa faiblesse. Un PNJ vertueux peut
 proposer un accompagnement, à condition d'un engagement sincère. Et
 parfois, deux vertus s'opposent frontalement, honnêteté contre
-loyauté par exemple, ce qui force un choix qui ne satisfera jamais
-tout le monde.
+loyauté par exemple, et le choix ne satisfera pas tout le monde.
 
 Eudémos est le moyen le plus direct de faire vivre Aristote et
-Confucius à la fois sans jamais les citer : il ne corrige jamais par
-la parole, seulement par l'exemple, ce qui oblige les joueurs à
-observer plutôt qu'à écouter. Alea d'Ilion permet d'introduire
+Confucius à la fois sans les citer : il ne corrige que par l'exemple,
+et les joueurs doivent l'observer pour apprendre. Alea d'Ilion permet d'introduire
 MacIntyre en mettant en scène le relativisme des pratiques : ce
 qu'elle a appris ailleurs ne s'applique jamais tel quel à la
 Citadelle, elle doit sans cesse le retraduire. La Sentinelle Blanche,
-enfin, offre un mécanisme de jeu très concret pour Thomas d'Aquin :
-elle ne parle qu'après trois manquements à une vertu, ce qui donne au
-MJ un compteur discret plutôt qu'un jugement immédiat.
+enfin, donne une règle de jeu pour Thomas d'Aquin : elle ne parle
+qu'après trois manquements à une vertu, et le MJ n'a qu'à les compter
+en silence.
 
 ## Questions à poser à la table
 

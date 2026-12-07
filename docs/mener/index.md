@@ -1,45 +1,43 @@
 # Mener la partie
 
-Le monde d'Éthéria repose sur une atmosphère symbolique et une
-tension philosophique constante. Le rôle du MJ n'est pas de
-contrôler, mais de faire résonner les idées, d'évoquer plutôt que de
-décrire, d'ouvrir plutôt que de clore.
+À Éthéria, tout est symbole et les idées sont toujours en tension. En
+tant que MJ, tu cherches moins à contrôler la partie qu'à faire
+entendre ces idées : suggère au lieu de tout décrire, et laisse les
+questions ouvertes.
 
 ## Conseils de mise en scène
 
-Soigne les transitions entre quartiers : chaque zone d'Éthéria
-incarne un concept distinct, alors marque le changement quand un
-groupe passe de l'un à l'autre, un éclairage tamisé, une musique
-différente, un vocabulaire qui change. Le monde mental change, la
-perception doit changer aussi.
+Soigne les transitions entre quartiers. Chacun incarne un concept
+différent, alors marque le passage de l'un à l'autre : un éclairage
+tamisé, une autre musique, un vocabulaire qui change.
 
-Incarne les concepts à travers les Gardiens et les lieux : ce ne sont
-pas des entités neutres, mais des porte-voix d'idées vivantes. Fais
+Fais porter les concepts par les Gardiens et les lieux, qui parlent
+chacun pour une idée. Fais
 parler un Gardien par aphorismes ou paraboles plutôt que par de
 longues explications.
 
 Valorise le silence. Lors d'un dilemme ou d'une rencontre marquante,
-laisse le groupe respirer. Le silence n'est pas vide, c'est un espace
-de pensée. Relance ensuite par une question simple : que ferez-vous,
+laisse au groupe le temps de réfléchir, sans combler le vide. Relance
+ensuite par une question simple : que ferez-vous,
 ou qu'est-ce qui importe ici.
 
-Invite au symbolique. Éthéria est une cité de l'abstraction incarnée,
-alors décris ses éléments avec un filtre philosophique : un escalier
+Invite au symbolique. À Éthéria les idées ont une forme, alors décris
+les lieux en conséquence : un escalier
 devient un chemin dialectique, un labyrinthe représente l'errance du
 doute.
 
-Conserve une trace des choix. Les décisions des joueurs façonnent la
+Conserve une trace des choix. Les décisions des joueurs changent la
 cité, alors note les dilemmes, les pactes, les ruptures, et fais
 réapparaître leurs conséquences plus tard, même indirectement. Un
 carnet d'altérations ou une carte annotée aide à s'en souvenir.
 
 Fais circuler la parole. Si un joueur hésite, interroge-le sans
 forcer, par exemple en demandant ce que son personnage pense de ce
-qui vient d'être dit. L'écoute compte autant que l'action.
+qui vient d'être dit.
 
 Offre des objets symboliques. Une carte d'idée, un fragment de
-vérité ou une icône donnés physiquement renforcent la mémorisation et
-l'attachement.
+vérité ou une icône donnés en main propre aident les joueurs à s'en
+souvenir et à y tenir.
 
 ## Improviser sans perdre le fil
 
@@ -59,8 +57,8 @@ comme des clés qui déclenchent des révélations ou changent le
 comportement d'un Gardien.
 
 Associe des thèmes en tension entre quartiers voisins : une
-injustice aux Jardins de l'Équité, une absence de choix aux Rails de
-la Décision, ces dissonances nourrissent le débat.
+injustice aux Jardins de l'Équité, puis une absence de choix aux
+Rails de la Décision. Le contraste lance la discussion.
 
 Pour ne pas te perdre, tiens à jour une carte mentale simple : les
 factions et leurs relations, les réputations et alliances des

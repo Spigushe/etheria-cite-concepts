@@ -1,8 +1,8 @@
 # La Citadelle de l'Arété, aventures
 
-Cinq aventures qui testent moins des actes que des dispositions
-durables. Eudémos et Alea d'Ilion réapparaissent souvent, jamais pour
-juger directement, toujours pour révéler ce que le choix révèle du
+Cinq aventures qui mettent à l'épreuve des dispositions durables plus
+que des actes isolés. Eudémos et Alea d'Ilion y reviennent souvent.
+Aucun des deux ne juge : ils font voir ce qu'un choix dit du
 caractère.
 
 ## Éléments de jeu
@@ -26,7 +26,7 @@ les menaces sont dans la [fiche du quartier](../cite/quartiers/citadelle-de-l-ar
 | Scènes clés | Chaque épreuve met en scène une situation concrète où tricher serait facile et probablement indétectable, un adversaire truqué à affronter, une tentation de raccourci, un besoin réel de patience face à une attente sans fin apparente. |
 | Bascule | Lors de l'épreuve de justice, un Aventurier réalise qu'il peut sauver un camarade en trichant discrètement, ou échouer honnêtement en respectant la règle du jeu. |
 | Dénouements possibles | Tricher pour sauver le camarade et réussir l'épreuve par un moyen détourné, échouer honnêtement et recommencer plus tard, ou révéler publiquement la tentation de tricher, quitte à ralentir tout le groupe. |
-| Portée | La vertu est une disposition stable, pas une action ponctuelle : elle s'éprouve dans la constance face à la tentation, pas dans un seul geste isolé. |
+| Portée | La vertu est une disposition stable : elle s'éprouve dans la durée, face à la tentation. |
 | Type de dilemme | Contradiction interne |
 | Thèmes sensibles | Aucun |
 
@@ -50,7 +50,7 @@ les menaces sont dans la [fiche du quartier](../cite/quartiers/citadelle-de-l-ar
 | Scènes clés | Le miroir livre des verdicts troublants : certains membres réputés vertueux y apparaissent ambigus, tandis qu'un personnage au comportement irréprochable depuis des années y est jugé indigne de confiance. |
 | Bascule | Le comportement observable de cette personne reste exemplaire en tout point, mais le miroir insiste sur son indignité intérieure, sans qu'aucune preuve extérieure ne vienne l'appuyer. |
 | Dénouements possibles | Faire confiance au miroir et écarter la personne jugée indigne, ignorer le verdict et se fier uniquement aux actes observés, ou chercher à comprendre ce que le miroir perçoit réellement avant de trancher. |
-| Portée | La vertu n'est pas qu'apparence mais habitude intérieure, et pourtant la vérité morale d'autrui ne devrait peut-être jamais s'imposer de l'extérieur sans discussion. |
+| Portée | La vertu tient à une habitude intérieure. Pour autant, la vérité morale d'autrui devrait peut-être ne jamais s'imposer de l'extérieur sans discussion. |
 | Type de dilemme | Sphinx moral |
 | Thèmes sensibles | Accusation sans preuve |
 

@@ -13,8 +13,8 @@ Sous cette impression d'harmonie sourd pourtant un malaise. La
 beauté du quartier n'est jamais gratuite, elle est fonctionnelle. La
 douleur n'y est pas absente, mais répartie avec méthode : la
 souffrance d'un seul peut y être tolérée si elle permet d'épargner
-celle de plusieurs. Les passants sont polis, attentifs, mais leur
-regard pèse. Ils jugent, évaluent, comparent.
+celle de plusieurs. Les passants sont polis et attentifs, mais on
+sent qu'ils vous évaluent.
 
 ## Architecture et géographie intérieure
 
@@ -129,5 +129,4 @@ Le Labyrinthe des Identités suscite à la Balance une curiosité
 méthodique plutôt qu'une franche tension : peut-on calculer l'utilité
 d'une personne dont l'identité change sans cesse ?
 
-Une inscription du Point d'Inférence résume la philosophie du lieu :
-*le bien n'est pas dans le cœur, il est dans l'addition.*
+Au Point d'Inférence, on peut lire : *le bien n'est pas dans le cœur, il est dans l'addition.*

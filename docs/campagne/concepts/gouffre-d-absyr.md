@@ -30,25 +30,23 @@ le projet humain vient s'inscrire.
 Ce quartier est instable, brumeux ; le sol s'y dérobe et les
 bâtiments défient la logique. Les habitants semblent répéter des
 gestes sans fin ou poser les mêmes questions à voix basse. On y perd
-le nord, le temps, et parfois l'envie. Pourtant, ceux qui le
-traversent y trouvent une force nouvelle : la capacité d'agir sans
-illusion, avec lucidité. Une mission peut sembler dépourvue de tout
+le nord, le temps, et parfois l'envie. Ceux qui le traversent peuvent
+pourtant en sortir capables d'agir sans illusion. Une mission peut sembler dépourvue de tout
 sens, un événement peut se répéter jusqu'à ce qu'un joueur refuse de
 lui donner une justification de plus, un PNJ peut perdre tout espoir
-et forcer les autres à réagir face au vide. Ce qui compte alors,
-c'est d'agir non par croyance, mais par décision libre.
+et forcer les autres à réagir face au vide. Il reste alors à agir par
+décision libre, sans croyance sur laquelle s'appuyer.
 
 Camüs, au bord du Puits de l'Écho Muet, est la voie d'entrée la plus
-directe vers Camus lui-même : il ne console jamais, mais il reste,
-ce qui suffit souvent à faire comprendre aux joueurs la différence
-entre le désespoir et la révolte lucide. Sœn permet d'aborder
+directe vers Camus lui-même : il ne console jamais, mais il reste.
+Cela suffit souvent à faire sentir aux joueurs la différence entre le
+désespoir et la révolte lucide. Sœn permet d'aborder
 Nietzsche sans discours : ses vers à l'encre invisible n'ont pas de
 sens fixé d'avance, chaque joueur qui les lit y trouve autre chose,
-une façon très concrète de vivre l'idée qu'il faut créer son sens
+une façon de vivre l'idée qu'il faut créer son sens
 plutôt que le recevoir. La Femme au Sable, elle, met Sartre en
 pratique en creux : elle ne propose jamais d'effacer ce qu'on a
-vécu, seulement pourquoi, laissant intacte la liberté d'agir malgré
-tout.
+vécu, seulement pourquoi, et la liberté d'agir reste entière.
 
 ## Questions à poser à la table
 

@@ -1,8 +1,8 @@
 # Les Jardins de l'Équité, aventures
 
-Cinq aventures qui refusent la facilité d'une égalité brute. Démis
-Tal et la Juge Silencieuse reviennent souvent, chacun incarnant une
-façon différente d'écouter avant de trancher.
+Cinq aventures où l'égalité brute ne suffit jamais. Démis Tal et la
+Juge Silencieuse reviennent souvent ; chacun a sa façon d'écouter
+avant de trancher.
 
 ## Éléments de jeu
 

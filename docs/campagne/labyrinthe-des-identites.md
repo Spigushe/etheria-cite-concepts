@@ -12,7 +12,7 @@ question, reformulée : *qui es-tu, maintenant ?*
 - Sortir exige d'abandonner une certitude sur soi. Le Passage du Masque Fendu ne s'ouvre que si le visiteur avoue à voix haute une contradiction intime.
 - Dilemmes types : être jugé pour un acte d'un ancien soi, contester la légitimité de quelqu'un à juger votre identité, la fiabilité douteuse d'un souvenir qu'on voudrait restaurer.
 - Connexions : proche du Gouffre d'Absyr (trouble existentiel partagé, mais rejette son acceptation du non-sens) et de la Citadelle de l'Arété (admirée pour sa constance, jugée rigide) ; tension avec la Concorde du Pacte (une identité instable peine à signer un pacte durable) et avec les Rails de la Décision (une décision reste-t-elle imputable à un soi qui a changé) ; curiosité méthodique de la part de la Balance d'Orion (peut-on calculer l'utilité d'une identité mouvante) ; circonstance atténuante aux yeux des Jardins de l'Équité (juger quelqu'un dont l'identité est instable).
-- Mythe exploitable : le Premier Fragment, une quête pour reconstituer un « moi entier » à partir de fragments dispersés, ce qui est risqué : plusieurs s'y sont perdus.
+- Mythe exploitable : le Premier Fragment, une quête pour reconstituer un « moi entier » à partir de fragments dispersés. Plusieurs s'y sont perdus.
 
 Le concept, ses philosophes et les questions à poser à la table sont
 dans la [fiche concept](concepts/labyrinthe-des-identites.md). Le décor, les habitants et
@@ -79,7 +79,7 @@ les menaces sont dans la [fiche du quartier](../cite/quartiers/labyrinthe-des-id
 | Scènes clés | L'instruction convoque des témoins contradictoires, d'anciens compagnons de route, des archivistes, et Théséis lui-même, qui refuse de trancher et invite plutôt le jury à formuler ses propres critères avant de juger. |
 | Bascule | Le verdict, une fois rendu, aura une conséquence concrète et publique, exil pour l'un des deux prétendants, reconnaissance officielle pour l'autre, que les joueurs devront assumer devant tout le quartier. |
 | Dénouements possibles | Trancher fermement en faveur de l'un des deux critères, proposer un verdict partagé qui reconnaît les deux comme légitimement « Théséis » à des titres différents, ou refuser de juger et renvoyer la question à la cité entière. |
-| Portée | Synthèse des trois critères classiques de l'identité personnelle, psychologique, physique, sociale, mis en scène comme un choix concret à assumer plutôt que comme un débat abstrait. |
+| Portée | Synthèse des trois critères classiques de l'identité personnelle, psychologique, physique, sociale, mis en scène comme un choix à assumer. |
 | Type de dilemme | Cas collectif |
 | Thèmes sensibles | Exil |
 

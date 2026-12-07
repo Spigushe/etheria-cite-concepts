@@ -83,7 +83,7 @@ compte, accepter une complication, tenir un conflit de Conviction.
 ## Ouverture (15 minutes)
 
 **Sécurité de table.** Annonce les thèmes, présente la Carte-X et
-les trois signaux de la [sécurité de table](../jouer/securite-de-table.md).
+les quatre signaux de la [sécurité de table](../jouer/securite-de-table.md).
 Précise qu'aucun personnage joueur ne disparaîtra sans que son
 joueur l'ait choisi.
 

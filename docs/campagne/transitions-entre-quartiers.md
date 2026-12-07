@@ -1,8 +1,7 @@
 # Transitions entre quartiers
 
-Passer d'un quartier à l'autre n'est jamais neutre à Éthéria. Ces
-événements se déclenchent au moment où le groupe franchit
-effectivement un seuil entre deux quartiers. Trois par paire, courts,
+Ces événements se déclenchent au moment où le groupe franchit un
+seuil entre deux quartiers. Trois par paire, courts,
 pensés pour s'insérer entre deux aventures sans les remplacer.
 Tires-en une au hasard à chaque passage, et joue-la en dix minutes.
 
@@ -128,7 +127,7 @@ dans ses statistiques.
 
 Un acte de générosité accompli à la frontière est célébré par la
 Citadelle comme vertueux, mais critiqué par la Balance comme
-inefficace, ravivant leur rivalité de fond.
+inefficace.
 
 ## Balance d'Orion ↔ Gouffre d'Absyr
 
@@ -242,8 +241,8 @@ de respecter en priorité le besoin des plus démunis.
 ### Le Procès du Calcul
 
 Un habitant de la Balance est jugé aux Jardins pour avoir sacrifié un
-individu au nom d'un calcul d'utilité, remettant en cause la
-légitimité même de ce raisonnement à la frontière.
+individu au nom d'un calcul d'utilité. C'est la légitimité de ce
+raisonnement qui se joue.
 
 ### La Fontaine des Mérites Contestée
 
@@ -275,8 +274,8 @@ des Jardins.
 
 > [!MJ] Relation
 > Une identité instable
-> peut-elle signer un pacte durable ? Tension raisonnable plutôt
-> qu'affinité ou conflit franc.
+> peut-elle signer un pacte durable ? Tension raisonnable, sans
+> affinité ni conflit franc.
 
 ### Le Signataire Changé
 
@@ -300,8 +299,8 @@ pris à la Concorde.
 
 > [!MJ] Relation
 > Peut-on calculer l'utilité d'une
-> personne dont l'identité change sans cesse ? Curiosité méthodique
-> plutôt que franche tension.
+> personne dont l'identité change sans cesse ? Curiosité méthodique,
+> sans franche tension.
 
 ### Le Sujet Introuvable
 
@@ -325,8 +324,8 @@ des Rémanents présents.
 
 > [!MJ] Relation
 > Une décision reste-t-elle imputable à
-> quelqu'un dont l'identité a changé depuis ? Tension conceptuelle
-> plutôt qu'hostilité.
+> quelqu'un dont l'identité a changé depuis ? Tension conceptuelle,
+> sans hostilité.
 
 ### Le Choix d'un Autre Soi
 
@@ -350,8 +349,8 @@ conscience de se contredire.
 
 > [!MJ] Relation
 > Peut-on juger équitablement une personne
-> dont l'identité est instable ? Terrain de circonstance atténuante
-> plutôt que conflit.
+> dont l'identité est instable ? Terrain de circonstance atténuante,
+> sans conflit.
 
 ### Le Procès de l'Autre Moi
 
@@ -453,7 +452,7 @@ réflexion atténue ou non sa responsabilité.
 > [!MJ] Relation
 > Bien décider suppose-t-il d'être déjà
 > vertueux, alors que la vertu, elle, se construit lentement par
-> l'habitude ? Tension féconde plutôt qu'hostilité.
+> l'habitude ? Tension féconde, sans hostilité.
 
 ### Le Choix Sans Préparation
 

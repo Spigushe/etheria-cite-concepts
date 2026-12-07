@@ -1,8 +1,6 @@
 # Changelog
 
-Ce wiki évolue au fil de l'écriture, et ce journal garde une trace de
-ce qui change à chaque étape : ce qui s'ajoute, ce qui se corrige, ce
-qui se réécrit.
+Ce journal note ce qui change à chaque version du wiki.
 
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 et les numéros de version suivent la logique du
@@ -37,6 +35,47 @@ pour un correctif de `v0.11.0-silys`).
 - Les cartes et les fiches ne sont plus régénérées à chaque
   rechargement du serveur de dev, seulement quand leurs données ou
   leur script changent.
+- Relecture d'écriture de tout le livre (Ouverture, parties I à V et
+  annexes) pour retirer les tics de rédaction : fausses oppositions,
+  phrases de clôture sans information, formules répétées. Les règles
+  et l'univers ne changent pas, hormis les points listés ici.
+- Les règles de base nomment le _compel_, la complication proposée par
+  le MJ à partir d'un aspect, et le glossaire dit ce que rapporte ou
+  coûte la réponse du joueur.
+- Dans les tableaux de résultats, « Au-dessus de 3 ou plus » devient
+  « De 3 ou plus au-dessus ».
+- Présentation : la section « Ce qui rend l'univers unique » devient
+  « Ce qui distingue l'univers ».
+- Cartes d'idées « Renoncer à Comprendre » et « Rire de l'Absurde »
+  tournées à l'affirmative ; carte « L'Offre de Zok » allégée.
+- Prétirés : la Faille d'Hespérie Vane devient « Préfère avoir raison
+  plutôt qu'avoir des amis », reprise dans l'exemple de partie.
+- La note sur les feuilles de suivi de « Lancer une campagne » les
+  annonce pour une prochaine version.
+- Les fins de ligne du dépôt sont normalisées en LF (`.gitattributes`).
+
+### Corrigé
+
+- La sécurité de table compte quatre signaux en plus de la Carte-X
+  (passer sur les détails, ralentir, parler hors personnage, demander
+  un silence), sur la page des règles comme dans les sept scénarios,
+  qui en annonçaient trois.
+- « Le Dernier Jour du Régent » : six jetons de temps au lieu de cinq.
+  Avec cinq, accepter le compel de Halden n'en laissait aucun pour le
+  vote. Les jetons restants sont retirés au vote.
+- « Le Jardin des Épreuves » : quatre jetons à préparer au lieu de
+  trois pour le compte de la Sentinelle Blanche, le scénario offrant
+  quatre occasions de tricher.
+- Glossaire : un cran se mesure entre le jet et la valeur à battre, et
+  non plus entre deux jets, les PNJ ayant des valeurs fixes.
+- Fiche Foot : le Tramway Fantôme est présenté comme une contestation
+  de la distinction entre agir et s'abstenir, au lieu de l'illustrer.
+- Carte « Le Vœu du Jardin des Retours » : « ne pas la déterrer »
+  oubliait l'échec à côté de la colère.
+- Présentation : les sept questions des thèmes prennent leur point
+  d'interrogation.
+- Exemple de partie et glossaire : le renvoi vers les règles de base
+  est accordé au pluriel.
 
 ## [1.0.0] - 2026-12-01 — Le Premier Souffle
 
@@ -107,7 +146,7 @@ pour un correctif de `v0.11.0-silys`).
   scénarios avec leurs kits (`scenarios/index.md`) et le lexique
   philosophique en page propre (`annexes/lexique.md`).
 
-### Supprimé
+### Retiré
 
 - Les pages d'accueil « Ressources Philo » et « Concepts par
   quartier », remplacées par la vue d'ensemble de la campagne et les
@@ -455,7 +494,7 @@ pour un correctif de `v0.11.0-silys`).
 
 - `mkdocs serve`/`build` en local plantait sous Windows : le plugin
   `to-pdf` est importé dès le chargement de la config (même désactivé
-  par `enabled_if_env`), et son dépendant WeasyPrint requiert des
+  par `enabled_if_env`), et sa dépendance WeasyPrint requiert des
   bibliothèques natives GTK (`gobject`, `pango`...) absentes par
   défaut sur Windows. Nouvelle config `mkdocs.dev.yml` (hérite de
   `mkdocs.yml` sans `to-pdf`) à utiliser en local via

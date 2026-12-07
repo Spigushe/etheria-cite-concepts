@@ -132,5 +132,4 @@ calculer l'utilité d'une identité mouvante, et les Jardins de l'Équité
 y voient surtout une circonstance atténuante : comment juger
 équitablement quelqu'un dont l'identité est instable ?
 
-Un graffiti, sur l'un des murs du quartier, résume l'inquiétude qui
-s'y respire : *suis-je toujours celui qui a commencé cette phrase ?*
+Sur l'un des murs du quartier, quelqu'un a écrit : *suis-je toujours celui qui a commencé cette phrase ?*

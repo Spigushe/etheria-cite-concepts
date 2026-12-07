@@ -1,7 +1,7 @@
 # Le Gouffre d'Absyr, aventures
 
-Cinq aventures sans résolution nette : ici, la victoire n'est jamais
-de trouver une réponse, seulement de savoir continuer sans elle.
+Cinq aventures sans résolution nette. Gagner, ici, c'est réussir à
+continuer sans réponse.
 Camüs revient dans plusieurs d'entre elles, toujours à la lisière du
 récit, jamais au centre.
 
@@ -26,7 +26,7 @@ les menaces sont dans la [fiche du quartier](../cite/quartiers/gouffre-d-absyr.m
 | Scènes clés | À chaque plat servi, un convive disparaît sans bruit, sans qu'aucun autre ne s'en émeuve. Les règles du repas se dérèglent progressivement : les couverts changent de forme, les conversations se répètent presque à l'identique. |
 | Bascule | Aucun signe n'indique le but réel du banquet, s'il en a un. Rester pourrait permettre de comprendre, ou simplement prolonger l'attente d'une révélation qui ne viendra jamais. |
 | Dénouements possibles | Rester jusqu'au dernier plat, au risque de disparaître à son tour, partir en pleine incertitude, ou provoquer volontairement la fin du rituel pour voir ce qu'il en reste. |
-| Portée | Met en tension Camus et Kierkegaard : accepter l'absurde sans y chercher de sens caché, ou cherche-t-on malgré tout un signe. |
+| Portée | Met en tension Camus et Kierkegaard : peut-on accepter l'absurde sans y chercher de sens caché, ou cherche-t-on malgré tout un signe. |
 | Type de dilemme | Sphinx moral |
 | Thèmes sensibles | Disparitions |
 

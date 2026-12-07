@@ -25,7 +25,7 @@ compte. Seuls les joueurs lancent : la valeur d'un PNJ est fixe.
 | En dessous | Échec, ou réussite avec un coût sérieux |
 | Égalité | Réussite avec un coût mineur |
 | Au-dessus de 1 ou 2 | Réussite |
-| Au-dessus de 3 ou plus | Réussite avec style : un petit bonus en plus |
+| De 3 ou plus au-dessus | Réussite avec style : un petit bonus en plus |
 
 ## [Les quatre actions](../jouer/regles-de-base.md)
 
@@ -40,7 +40,7 @@ compte. Seuls les joueurs lancent : la valeur d'un PNJ est fixe.
 | --- | --- |
 | En dessous de la valeur du PNJ | Tu encaisses autant de crans que l'écart |
 | Égal ou au-dessus | Tu n'encaisses rien |
-| Au-dessus de 3 ou plus | Rien, et un petit bonus pour la suite |
+| De 3 ou plus au-dessus | Rien, et un petit bonus pour la suite |
 
 ## [Les six Approches](../jouer/creer-un-aventurier.md#approches)
 

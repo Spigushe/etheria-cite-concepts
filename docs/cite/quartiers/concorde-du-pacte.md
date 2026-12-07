@@ -26,8 +26,8 @@ d'affichage public, des arènes oratoires ouvertes à tous.
 
 Au centre, la Grande Halle de la Convention héberge les débats les
 plus importants, ses murs tapissés de parchemins scellés, traités,
-constitutions, pactes. Le sol y forme une mosaïque mouvante,
-symbolisant la négociation permanente. Plus loin, la Cour des
+constitutions, pactes. Le sol y forme une mosaïque dont les pierres
+changent de place au fil des débats. Plus loin, la Cour des
 Serments accueille ceux qui souhaitent inscrire un engagement dans la
 mémoire collective du quartier.
 
@@ -136,6 +136,5 @@ faut-il aussi des règles ? Le Labyrinthe des Identités, enfin,
 inquiète la Concorde, parce qu'une identité instable peine à signer
 un pacte durable.
 
-Une inscription, gravée au-dessus de la Halle de la Convention,
-résume l'esprit du lieu : *mieux vaut un mauvais accord librement
+Au-dessus de la Halle de la Convention, on a gravé : *mieux vaut un mauvais accord librement
 consenti qu'une vérité imposée.*
