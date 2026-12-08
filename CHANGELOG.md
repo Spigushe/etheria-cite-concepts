@@ -24,6 +24,10 @@ pour un correctif de `v0.11.0-silys`).
   moment du build, aide-mémoire compris, qui suit désormais la règle
   des valeurs fixes. Sans WeasyPrint (Windows), le pré-build produit
   un aperçu HTML du kit à la place du PDF.
+- La partie « Planter le décor » des kits vient de textes écrits pour
+  eux (`templates/kits/`) : un texte commun sur la cité et un par
+  quartier, qui résument la fiche du quartier et sa fiche concept. Le
+  décor passe de cinq ou six pages à deux.
 
 ### Sécurité
 

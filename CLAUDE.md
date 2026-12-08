@@ -30,6 +30,8 @@ pyproject.toml / uv.lock      ← dépendances (uv)
 scripts/                      ← pré-build + extension markdown (voir tableau ci-dessus)
 build/docs/                   ← généré par scripts/prebuild.py, non commité : ne jamais l'éditer
 templates/                    ← back_cover.html.j2 + styles.scss (export PDF) + kit.css (kits des scénarios)
+└── kits/                     ← textes de « Planter le décor » des kits : etheria-en-bref.md + 1 par
+                                 quartier (<slug>.md) ; front matter `sources:` = pages du wiki résumées
 docs/
 ├── index.md                  ← OUVERTURE : le jeu en bref, matériel, comment lire le livre
 ├── presentation.md           ← ton, thèmes (publics), ce que les joueurs incarnent
@@ -112,7 +114,7 @@ Auteurs restants dans `annexes/auteurs/` sans quartier attitré dans les fiches 
 | Écrire du lore d'un quartier | `docs/cite/quartiers/<slug>.md` (copier la structure d'une fiche existante) |
 | Ajouter/modifier une aventure | `docs/campagne/<slug>.md` ; liaisons inter-quartiers → `transitions-entre-quartiers.md` |
 | Cartes à jouer | `docs/annexes/decks-cartes.json` (données) + `scripts/cards.py` (génération) + `docs/annexes/cartes.md` (affichage carrousel) + `docs/mener/cartes.md` (règles) |
-| Kit prêt à jouer d'un scénario | front matter `kit:` de `docs/scenarios/<slug>.md` (champs décrits en tête de `scripts/kits.py`) ; pages du wiki reprises : listes `DECOR`, `JOUEURS`, `AIDE_MEMOIRE`, `JOURNAL` de `scripts/kits.py` ; style `templates/kit.css`. Nouveau scénario : front matter + nav + ligne dans `docs/scenarios/index.md` (lien absolu `assets/scenarios/etheria-kit-<slug>.pdf`) |
+| Kit prêt à jouer d'un scénario | front matter `kit:` de `docs/scenarios/<slug>.md` (champs décrits en tête de `scripts/kits.py`) ; décor : textes de `templates/kits/` ; pages du wiki reprises telles quelles : listes `JOUEURS`, `AIDE_MEMOIRE`, `JOURNAL` de `scripts/kits.py` ; style `templates/kit.css`. Nouveau scénario : front matter + nav + ligne dans `docs/scenarios/index.md` (lien absolu `assets/scenarios/etheria-kit-<slug>.pdf`) |
 | Prétirés (nouveau personnage ou nouveau jeu) | `docs/annexes/pretires.json` (données) ; `scripts/fiches.py` (mise en page) ; balises dans `docs/jouer/pretires.md` et les scénarios |
 | Fiches philo | `docs/campagne/concepts/<slug>.md` ou `docs/annexes/auteurs/<auteur>.md` |
 | Règles du jeu | `docs/jouer/` (règles de base, fiche, réputation, évolution) + `docs/mener/` (dilemmes, conséquences, Gardiens, oppositions) |
@@ -133,3 +135,4 @@ Auteurs restants dans `annexes/auteurs/` sans quartier attitré dans les fiches 
 8. L'export PDF (`to-pdf`) suit l'ordre de la `nav` et exclut le changelog (`exclude_pages`). Toute page ajoutée à la `nav` entre dans le livre PDF.
 9. Les kits des scénarios (`assets/scenarios/etheria-kit-<slug>.pdf`) sont générés au pré-build par `scripts/kits.py`, et seulement là où WeasyPrint fonctionne (CI, Linux) ; sous Windows, le pré-build produit à la place un aperçu `etheria-kit-<slug>.html` (contenu et style, pas la pagination). Le script échoue si le front matter `kit:` ne suit plus la page (titre ou durée d'une scène, carte renommée dans `decks-cartes.json`) ou si une section reprise du wiki change de titre.
 10. Garder `mkdocs<2` dans `pyproject.toml` : MkDocs 2.0 (pré-versions `2.0.devN` depuis août 2026) est une réécriture sans `mkdocs.yml` (il refuse de démarrer s'il en trouve un), sans plugins, hooks, thèmes ni `markdown_extensions`. Material for MkDocs est en fin de vie le 5 mai 2027 ; son successeur est Zensical. Ne pas réinstaller `mkdocs-to-pdf[all]` : cet extra épingle `mkdocs-material==9.7.7`.
+11. Les textes de `templates/kits/` résument des pages du wiki, listées dans leur front matter (`sources:`) : toute modification d'une de ces pages (fiche de quartier, fiche concept, introduction, Société, courants, Gardiens) appelle une relecture du texte correspondant, que le build ne détecte pas. Le script vérifie seulement que les sources existent et que chaque quartier utilisé par un scénario a son texte. Ne rien y écrire qui ne soit dans les sources.
