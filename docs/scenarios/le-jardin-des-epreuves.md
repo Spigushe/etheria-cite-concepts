@@ -315,13 +315,3 @@ refuser.
 | Une Sentinelle Rigide | *Confond la règle avec la vertu* | Ferme +3. Se désarme, ne se combat pas |
 | L'adversaire truqué | *Chaque coup porte un peu trop bien* | Attaque et défense à +3. Trois cases de stress |
 | Un Faux Vertueux | *Le geste sans la disposition* | Aucune opposition. Imite, ne ment pas |
-
-> [!MJ] Ce que ce scénario ajoute à la trame
-> Tout vient du quartier et de la trame d'origine, sauf : le
-> découpage en scènes, l'ordre des épreuves et leur association aux
-> vertus, le Chemin des Semblants employé comme raccourci, le
-> Miroir Flatteur placé à l'épreuve de prudence, la forme de
-> l'épreuve de justice (un juge et deux concurrents), le compte de
-> la Sentinelle Blanche tenu en jetons cachés, la présence
-> d'Eudémos dans le jardin, les traces du tableau de la scène 3 et
-> les profils chiffrés.

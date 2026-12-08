@@ -329,10 +329,3 @@ laisse du temps avant de ranger.
 | Un Aiguilleur Figé | *Le choix qu'il n'a jamais fait* | Attaque la Résolution à +2, une fois. On le libère en tranchant |
 | Les Voix des Rails Jumeaux | *Deux plaidoyers, aucun mensonge* | Pas de jet dans ce scénario : c'est la voix du MJ sous le sablier |
 | Juma-Kei | *Choisit pour qui refuse de choisir* | Ne lance pas les dés. N'apparaît que si personne n'a décidé |
-
-> [!MJ] Ce que ce scénario ajoute à la trame
-> Tout vient du quartier et de la trame d'origine, sauf : le
-> découpage en scènes, le sablier, la vitrine de la manette au
-> Musée, la présence d'un Aiguilleur Figé au poste de la manette, la
-> formulation de la fiche du Collecteur, la règle de sortie devant
-> Clavéria et les profils chiffrés.

@@ -300,11 +300,3 @@ du vécu : vérifie que tout le monde va bien.
 | Zok | *Ne force jamais, ne dissuade jamais* | Ne lance pas les dés. Répond à toute question par une autre offre |
 | L'Oracle Paradoxal | *Peut tout prévoir, sauf la question qu'on osera poser* | Ne lance pas les dés. Se fait payer avant de répondre |
 | Les Maximisants du conseil | *Le bien est dans l'addition* | Rigoureux +2. Écoutent les justifications, carnet en main |
-
-> [!MJ] Ce que ce scénario ajoute à la trame
-> Tout vient du quartier et de la trame d'origine, sauf : le
-> découpage en scènes, la traduction en jeu du prix de l'Oracle (une
-> voix perdue au vote), le chiffre inexpliqué des balances au moment
-> du barème, les traces du tableau de la scène 4 (qui réemploient
-> les menaces du quartier), la question posée devant la Statue de
-> Luhen et les profils chiffrés.

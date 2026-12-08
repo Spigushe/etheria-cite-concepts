@@ -63,6 +63,8 @@ pour un correctif de `v0.11.0-silys`).
   plutôt qu'avoir des amis », reprise dans l'exemple de partie.
 - La note sur les feuilles de suivi de « Lancer une campagne » les
   annonce pour une prochaine version.
+- Les sept scénarios perdent leur encadré final « Ce que ce scénario
+  ajoute à la trame », un inventaire d'écriture sans usage en partie.
 - Les fins de ligne du dépôt sont normalisées en LF (`.gitattributes`).
 
 ### Corrigé

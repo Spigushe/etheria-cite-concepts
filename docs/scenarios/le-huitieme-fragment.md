@@ -328,9 +328,3 @@ bien.
 | Le restaurateur, Rémanent faussaire | *Fier d'une trouvaille qu'il a faite deux fois* ; *Un carnet qu'il ne reconnaît plus* | Aucune opposition. Conviction : 2 cases. Fragile |
 | Chien du Nom | *Flaire la moindre incohérence* | Attaque la Conviction à +2. Ne peut pas être blessé : il part à l'aveu |
 | Ariadnos, Gardien | *Change constamment de forme* ; *Une seule question* | Ne lance pas les dés. N'approuve ni ne blâme |
-
-> [!MJ] Ce que ce scénario ajoute à la trame
-> Lieux et personnages viennent du quartier et de la trame d'origine.
-> Sont propres à cette page : le métier de restaurateur du Rémanent
-> faussaire et son atelier, la présentation publique du soir, le
-> quatrième rapport, les indices matériels et les profils chiffrés.

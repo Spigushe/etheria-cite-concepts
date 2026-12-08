@@ -301,11 +301,3 @@ et que tu n'en gardes pas une en réserve.
 | Les convives de la Confrérie du Vide | *On ne se nomme jamais* ; *Personne ne sait ce qu'on attend* | Aucune opposition. Bienveillants, détachés |
 | Un Délié Absorbant | *Aspire le sens des mots* | Attaque la Conviction à +2, se défend à +2. Deux cases de stress |
 | La Femme au Sable | *Oublier pourquoi, jamais quoi* | Ne lance pas les dés. Répète la nuance avant chaque échange |
-
-> [!MJ] Ce que ce scénario ajoute à la trame
-> Tout vient du quartier et de la trame d'origine, sauf : le
-> découpage en scènes, le nombre de plats, la présence de la Femme
-> au Sable et d'un Délié Absorbant à la table, ce que devient un
-> personnage qui reste (il ressort près du Puits), les traces du
-> tableau de la scène 4 et les profils chiffrés. Le but du banquet
-> reste volontairement non écrit.

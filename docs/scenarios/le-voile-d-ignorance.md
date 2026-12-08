@@ -301,11 +301,3 @@ que chacun réécrirait.
 | Démis Tal | *Entend le déséquilibre dans une voix* | Ne lance pas les dés. Écoute, ne tranche pas |
 | Lara d'Alve | *La justice se trace comme un jardin* | N'apparaît qu'en trace, bâton de mesure à la main |
 | Les Arbitres du Forum | *Toute règle produit des exclus* | Rigoureux +3, Ferme +2. Opposition de la scène 3 |
-
-> [!MJ] Ce que ce scénario ajoute à la trame
-> Tout vient du quartier et de la trame d'origine, sauf : le
-> découpage en scènes, l'accès au Voile par une Chambre de
-> Délibération, l'ordre des trois articles, les cinq places tirées
-> au sort, les traces du tableau de la scène 3 et les profils
-> chiffrés. Les trois cas d'épreuve de la Juge sont les dilemmes
-> types de la fiche du quartier.
