@@ -21,7 +21,7 @@ UV_RUN = ["uv", "run"] + (["--no-sync"] if os.environ.get("CI") else [])
 PY_SOURCES = ["scripts/", "make.py"]
 
 # Ce que lit le pré-build : une modification relance `prebuild` en dev.
-PREBUILD_INPUTS = ["docs", "scripts", "CHANGELOG.md", "mkdocs.yml"]
+PREBUILD_INPUTS = ["docs", "scripts", "templates", "CHANGELOG.md", "mkdocs.yml"]
 
 
 def run(*cmd: str, env: dict[str, str] | None = None) -> None:
