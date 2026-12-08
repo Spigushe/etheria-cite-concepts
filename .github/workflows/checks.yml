@@ -21,6 +21,10 @@ jobs:
     steps:
       - name: Checkout du dépôt
         uses: actions/checkout@v6
+        # Historique complet : les kits des scénarios sont datés du
+        # dernier commit de leur page (scripts/kits.py).
+        with:
+          fetch-depth: 0
 
       - name: Installer uv
         uses: astral-sh/setup-uv@v7
