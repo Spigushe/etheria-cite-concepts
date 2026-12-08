@@ -14,6 +14,8 @@ pour un correctif de `v0.11.0-silys`).
 
 ## [Non publié]
 
+## [1.1.0] - 2026-12-08 — Lara d'Alve
+
 ### Ajouté
 
 - Les kits prêts à jouer des scénarios sont générés au build par
@@ -93,6 +95,9 @@ pour un correctif de `v0.11.0-silys`).
   d'interrogation.
 - Exemple de partie et glossaire : le renvoi vers les règles de base
   est accordé au pluriel.
+- Vue d'ensemble des quartiers : à la Balance d'Orion, « un malaise
+  sourd » devient « un malaise s'installe », la phrase manquant de
+  verbe.
 
 ## [1.0.0] - 2026-12-01 — Le Premier Souffle
 
