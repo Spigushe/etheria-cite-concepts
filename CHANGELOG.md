@@ -14,6 +14,23 @@ pour un correctif de `v0.11.0-silys`).
 
 ## [Non publié]
 
+## [1.1.0] - 2026-12-08 — Lara d'Alve
+
+### Ajouté
+
+- Les kits prêts à jouer des scénarios sont générés au build par
+  `scripts/kits.py`, et non plus committés. Chaque page de scénario
+  décrit son kit dans un front matter YAML (titre, quartier, prétirés,
+  cartes citées, scènes et durées) : ajouter un scénario ne demande
+  pas de toucher au script. Le kit reprend le wiki tel qu'il est au
+  moment du build, aide-mémoire compris, qui suit désormais la règle
+  des valeurs fixes. Sans WeasyPrint (Windows), le pré-build produit
+  un aperçu HTML du kit à la place du PDF.
+- La partie « Planter le décor » des kits vient de textes écrits pour
+  eux (`templates/kits/`) : un texte commun sur la cité et un par
+  quartier, qui résument la fiche du quartier et sa fiche concept. Le
+  décor passe de cinq ou six pages à deux.
+
 ### Sécurité
 
 - Material for MkDocs passe de 9.7.7 à 9.8.2 (version minimale
@@ -52,6 +69,8 @@ pour un correctif de `v0.11.0-silys`).
   plutôt qu'avoir des amis », reprise dans l'exemple de partie.
 - La note sur les feuilles de suivi de « Lancer une campagne » les
   annonce pour une prochaine version.
+- Les sept scénarios perdent leur encadré final « Ce que ce scénario
+  ajoute à la trame », un inventaire d'écriture sans usage en partie.
 - Les fins de ligne du dépôt sont normalisées en LF (`.gitattributes`).
 
 ### Corrigé
@@ -76,6 +95,9 @@ pour un correctif de `v0.11.0-silys`).
   d'interrogation.
 - Exemple de partie et glossaire : le renvoi vers les règles de base
   est accordé au pluriel.
+- Vue d'ensemble des quartiers : à la Balance d'Orion, « un malaise
+  sourd » devient « un malaise s'installe », la phrase manquant de
+  verbe.
 
 ## [1.0.0] - 2026-12-01 — Le Premier Souffle
 

@@ -1,3 +1,35 @@
+---
+# Kit prêt à jouer, généré au pré-build : champs décrits dans scripts/kits.py.
+kit:
+  titre: Le Voile d'Ignorance
+  sous_titre: Scénario en une séance
+  quartier: jardins-de-l-equite
+  pretires: second-jeu
+  cartes:
+    - evenement: La Fontaine des Mérites Juge
+    - evenement: Le Jugement de Démis Tal
+    - pacte: Le Pacte de la Grille de la Balance
+    - pacte: Le Serment du Grand Forum
+    - lieu: Le Grand Forum de Justice
+    - lieu: La Fontaine des Mérites
+    - idee: Besoin et Mérite
+    - idee: La Règle et ses Exclus
+  scenes:
+    - titre: "Ouverture"
+      duree: 15
+    - titre: "Scène 1 : derrière le Voile"
+      duree: 25
+    - titre: "Scène 2 : les devoirs"
+      duree: 30
+    - titre: "Scène 3 : la répartition"
+      duree: 35
+    - titre: "Scène 4 : le Voile se lève"
+      duree: 25
+    - titre: "Sortie : devant Équitania"
+      duree: 15
+    - titre: "Clôture"
+      duree: 10
+---
 # Le Voile d'Ignorance, scénario en une séance
 
 Ce scénario se joue en une séance, aux Jardins de l'Équité. Il
@@ -269,11 +301,3 @@ que chacun réécrirait.
 | Démis Tal | *Entend le déséquilibre dans une voix* | Ne lance pas les dés. Écoute, ne tranche pas |
 | Lara d'Alve | *La justice se trace comme un jardin* | N'apparaît qu'en trace, bâton de mesure à la main |
 | Les Arbitres du Forum | *Toute règle produit des exclus* | Rigoureux +3, Ferme +2. Opposition de la scène 3 |
-
-> [!MJ] Ce que ce scénario ajoute à la trame
-> Tout vient du quartier et de la trame d'origine, sauf : le
-> découpage en scènes, l'accès au Voile par une Chambre de
-> Délibération, l'ordre des trois articles, les cinq places tirées
-> au sort, les traces du tableau de la scène 3 et les profils
-> chiffrés. Les trois cas d'épreuve de la Juge sont les dilemmes
-> types de la fiche du quartier.

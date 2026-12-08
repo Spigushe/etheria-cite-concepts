@@ -21,6 +21,10 @@ jobs:
     steps:
       - name: Checkout du dépôt
         uses: actions/checkout@v6
+        # Historique complet : les kits des scénarios sont datés du
+        # dernier commit de leur page (scripts/kits.py).
+        with:
+          fetch-depth: 0
 
       - name: Installer uv
         uses: astral-sh/setup-uv@v7
@@ -60,3 +64,13 @@ jobs:
       - name: Build strict (avec export PDF)
         run: |
           uv run --no-sync python make.py build-pdf
+
+      # Les kits des scénarios ne sont rendus en PDF que là où WeasyPrint
+      # fonctionne : les conserver permet de les relire avant de fusionner.
+      - name: Conserver les kits des scénarios
+        uses: actions/upload-artifact@v4
+        with:
+          name: kits-scenarios
+          path: site/assets/scenarios/*.pdf
+          if-no-files-found: error
+          retention-days: 30

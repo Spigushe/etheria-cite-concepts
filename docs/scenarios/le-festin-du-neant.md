@@ -1,3 +1,36 @@
+---
+# Kit prêt à jouer, généré au pré-build : champs décrits dans scripts/kits.py.
+kit:
+  titre: Le Festin du Néant
+  sous_titre: Scénario en une séance
+  quartier: gouffre-d-absyr
+  pretires: second-jeu
+  cartes:
+    - evenement: La Question au Puits
+    - evenement: Le Palier des Répétitions
+    - evenement: Un Délié Absorbant s'Approche
+    - evenement: L'Offre de la Femme au Sable
+    - pacte: Le Serment de la Brèche du Rire
+    - pacte: Le Contrat de Camüs
+    - lieu: La Brèche du Rire
+    - lieu: Le Puits de l'Écho Muet
+    - idee: Renoncer à Comprendre
+  scenes:
+    - titre: "Ouverture"
+      duree: 15
+    - titre: "Scène 1 : le Puits de l'Écho Muet"
+      duree: 20
+    - titre: "Scène 2 : le premier plat"
+      duree: 30
+    - titre: "Scène 3 : le repas se dérègle"
+      duree: 40
+    - titre: "Scène 4 : avant le dernier plat"
+      duree: 25
+    - titre: "Sortie : devant Absyr"
+      duree: 15
+    - titre: "Clôture"
+      duree: 10
+---
 # Le Festin du Néant, scénario en une séance
 
 Ce scénario se joue en une séance, au Gouffre d'Absyr. Il développe
@@ -268,11 +301,3 @@ et que tu n'en gardes pas une en réserve.
 | Les convives de la Confrérie du Vide | *On ne se nomme jamais* ; *Personne ne sait ce qu'on attend* | Aucune opposition. Bienveillants, détachés |
 | Un Délié Absorbant | *Aspire le sens des mots* | Attaque la Conviction à +2, se défend à +2. Deux cases de stress |
 | La Femme au Sable | *Oublier pourquoi, jamais quoi* | Ne lance pas les dés. Répète la nuance avant chaque échange |
-
-> [!MJ] Ce que ce scénario ajoute à la trame
-> Tout vient du quartier et de la trame d'origine, sauf : le
-> découpage en scènes, le nombre de plats, la présence de la Femme
-> au Sable et d'un Délié Absorbant à la table, ce que devient un
-> personnage qui reste (il ressort près du Puits), les traces du
-> tableau de la scène 4 et les profils chiffrés. Le but du banquet
-> reste volontairement non écrit.

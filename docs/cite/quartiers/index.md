@@ -37,10 +37,10 @@ Lire la [fiche du quartier](concorde-du-pacte.md).
 
 Tout y semble pesé, optimisé. Le silence est ponctué de mécanismes
 invisibles ; des panneaux affichent en continu des courbes de bien
-commun. Sous cette harmonie apparente, un malaise sourd : la douleur
-n'est pas absente, seulement répartie avec soin. Les Maximisants, qui
-y vivent, tiennent des carnets de conséquences et arbitrent leurs
-choix en assemblée.
+commun. Sous cette harmonie apparente, un malaise s'installe : la
+douleur n'est pas absente, seulement répartie avec soin. Les
+Maximisants, qui y vivent, tiennent des carnets de conséquences et
+arbitrent leurs choix en assemblée.
 
 Lire la [fiche du quartier](balance-d-orion.md).
 

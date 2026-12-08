@@ -1,6 +1,6 @@
 [project]
 name = "etheria-cite-concepts"
-version = "1.0.0"
+version = "1.1.0"
 description = "Wiki de campagne JdR : Ethéria, Cité des Concepts (MkDocs Material)"
 readme = "README.md"
 requires-python = "==3.13.*"
@@ -9,6 +9,7 @@ dependencies = [
     "mkdocs>=1.6,<2",
     "mkdocs-material>=9.8.2,<10",
     "mkdocs-to-pdf>=0.12.1,<1",
+    "pypdf>=6,<7",
     "pypdfium2>=4,<6",
     "pyyaml>=6,<7",
     "reportlab>=5,<6",

@@ -1,3 +1,36 @@
+---
+# Kit prêt à jouer, généré au pré-build : champs décrits dans scripts/kits.py.
+kit:
+  titre: Le Dernier Jour du Régent
+  sous_titre: Scénario d'initiation
+  quartier: concorde-du-pacte
+  pretires: le-huitieme-fragment
+  cartes:
+    - evenement: Le Serment Devant Témoin
+    - evenement: La Clause Parfaite de Halden
+    - evenement: La Voix Sans Pacte
+    - pacte: Le Serment de l'Arche
+    - lieu: Le Parvis des Solitaires
+    - lieu: La Grande Halle de la Convention
+    - idee: La Règle Renégociable
+  scenes:
+    - titre: "Ouverture"
+      duree: 15
+    - titre: "Scène 1 : la Grande Halle de la Convention"
+      duree: 25
+    - titre: "Scène 2 : deux Cercles qu'on écoute"
+      duree: 35
+    - titre: "Scène 3 : la Voix Sans Pacte"
+      duree: 30
+    - titre: "Scène 4 : le Cercle des Greniers"
+      duree: 25
+    - titre: "Scène 5 : le vote à la Halle"
+      duree: 30
+    - titre: "Sortie : l'arche de Seraphia"
+      duree: 15
+    - titre: "Clôture"
+      duree: 10
+---
 # Le Dernier Jour du Régent, scénario d'initiation
 
 Ce scénario fait découvrir Éthéria et son moteur FATE en une séance,
@@ -466,16 +499,3 @@ restée celle des personnages.
 | La Voix Sans Pacte | *Jamais annulé, donc toujours dû* ; *Parle avec les voix de ses signataires* | Attaque la Conviction à +2, se défend à +2. Trois cases de stress. S'apaise aussi devant un nouvel accord |
 | Garance Aubier, doyenne des Greniers | *Sans les Greniers, pas de pain* ; *Plus jamais obéir à un vote qui affame* | Ferme +3, Rigoureux +2. Opposition des scènes 4 et 5. Sincère : elle protège une réserve, pas un rang |
 | Civira | *Chaque loi devrait porter sa date de révision* | Ne lance pas les dés. Ne souffle la troisième voie que si on lui demande son avis |
-
-> [!MJ] Ce que ce scénario ajoute à la trame
-> La Grande Halle et sa mosaïque, le Parvis des Solitaires, les arches
-> de serment, Seraphia, Civira, Halden, le Porte-Parole Silencieux et
-> les Voix Sans Pacte viennent du quartier ; l'Érudit-Régent, les
-> trois refus et les trois dénouements viennent de la trame d'origine.
-> Sont propres à cette page : le nom et les usages des trois Cercles
-> (Gens du Gué, Mains Jointes, Greniers), Garance Aubier, la forme
-> précise de l'exception (une voix de refus sur les réserves) et le
-> premier article du pacte, l'échéance au crépuscule, le vieil accord
-> de partage et sa disette, les tesselles de la mosaïque, la formule
-> de l'arche, la pesée de sortie devant Seraphia et les profils
-> chiffrés.

@@ -7,7 +7,8 @@ dépendaient de l'API de plugins de MkDocs. Ici, aucune dépendance au
 générateur : le site sort de build/docs/, quel que soit l'outil.
 
 Trois étapes :
-1. Les générateurs (scripts/cards.py, scripts/fiches.py) produisent
+1. Les générateurs (scripts/cards.py, scripts/fiches.py,
+   scripts/kits.py) produisent
    leurs fichiers (PDF, PNG). Si ni le générateur ni ses ENTREES n'ont
    changé depuis le dernier passage, les fichiers déjà produits sont
    gardés tels quels.
@@ -33,7 +34,7 @@ from types import ModuleType
 
 import yaml
 
-from scripts import cards, changelog, fiches
+from scripts import cards, changelog, fiches, kits
 
 RACINE = Path(__file__).resolve().parent.parent
 SOURCE = RACINE / "docs"
@@ -42,7 +43,8 @@ EMPREINTES = RACINE / "build" / "empreintes.json"
 
 # Ordre des anciens hooks dans mkdocs.yml : le changelog est injecté
 # avant que les balises des cartes et des fiches soient remplacées.
-MODULES: list[ModuleType] = [changelog, cards, fiches]
+# Les kits des scénarios (scripts/kits.py) réutilisent cartes et fiches.
+MODULES: list[ModuleType] = [changelog, cards, fiches, kits]
 
 
 def _site_url() -> str:
@@ -57,8 +59,13 @@ def _fichiers(chemin: Path) -> list[Path]:
 
 
 def _empreinte(module: ModuleType) -> str:
-    """Empreinte du module et de ses entrées : change si l'un d'eux change."""
+    """Empreinte du module et de ses entrées : change si l'un d'eux change.
+
+    VARIANTE, facultative, couvre ce qui change le résultat sans changer
+    de fichier (pour les kits : PDF ou aperçu HTML, date tirée de git).
+    """
     h = hashlib.sha256()
+    h.update(getattr(module, "VARIANTE", "").encode())
     for chemin in [Path(module.__file__ or ""), *module.ENTREES]:
         for fichier in _fichiers(chemin):
             h.update(fichier.relative_to(RACINE).as_posix().encode())
