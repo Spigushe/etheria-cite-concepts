@@ -1,3 +1,37 @@
+---
+# Kit prêt à jouer, généré au pré-build : champs décrits dans scripts/kits.py.
+kit:
+  titre: La Manette
+  sous_titre: Scénario en une séance
+  quartier: rails-de-la-decision
+  pretires: second-jeu
+  cartes:
+    - evenement: L'Aiguillage Immédiat
+    - evenement: Un Aiguilleur Figé
+    - evenement: Les Voix des Rails Jumeaux
+    - evenement: Le Collecteur Archive Votre Choix
+    - pacte: Le Pacte de la Rampe du Premier Choix
+    - pacte: Le Serment d'Argos l'Indécis
+    - lieu: Le Terminal de la Divergence
+    - lieu: Le Musée des Décisions Injustes
+    - lieu: La Salle des Possibles
+    - idee: L'Aiguillage du Rien
+  scenes:
+    - titre: "Ouverture"
+      duree: 15
+    - titre: "Scène 1 : le Terminal de la Divergence"
+      duree: 25
+    - titre: "Scène 2 : le carrefour d'Argos"
+      duree: 25
+    - titre: "Scène 3 : la manette"
+      duree: 15
+    - titre: "Scène 4 : la Salle des Possibles"
+      duree: 25
+    - titre: "Sortie : devant Clavéria"
+      duree: 15
+    - titre: "Clôture"
+      duree: 10
+---
 # La Manette, scénario en une séance
 
 Ce scénario se joue en une séance, aux Rails de la Décision. Il

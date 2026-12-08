@@ -1,3 +1,36 @@
+---
+# Kit prêt à jouer, généré au pré-build : champs décrits dans scripts/kits.py.
+kit:
+  titre: Le Jardin des Épreuves
+  sous_titre: Scénario en une séance
+  quartier: citadelle-de-l-arete
+  pretires: second-jeu
+  cartes:
+    - evenement: L'Épreuve d'une Sentinelle Rigide
+    - evenement: Le Miroir Flatteur
+    - evenement: Un Faux Vertueux
+    - evenement: La Sentinelle Blanche Intervient
+    - pacte: Le Pacte du Col de l'Incomplétude
+    - pacte: Le Vœu du Jardin des Retours
+    - lieu: Le Chemin des Semblants
+    - lieu: Le Jardin des Retours
+    - idee: La Constance
+  scenes:
+    - titre: "Ouverture"
+      duree: 15
+    - titre: "Scène 1 : le courage"
+      duree: 30
+    - titre: "Scène 2 : la tempérance et la prudence"
+      duree: 35
+    - titre: "Scène 3 : la justice"
+      duree: 30
+    - titre: "Scène 4 : la Sentinelle Blanche"
+      duree: 15
+    - titre: "Sortie : le Jardin des Retours"
+      duree: 15
+    - titre: "Clôture"
+      duree: 10
+---
 # Le Jardin des Épreuves, scénario en une séance
 
 Ce scénario se joue en une séance, à la Citadelle de l'Arété. Il

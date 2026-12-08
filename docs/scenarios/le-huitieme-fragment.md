@@ -1,3 +1,34 @@
+---
+# Kit prêt à jouer, généré au pré-build : champs décrits dans scripts/kits.py.
+kit:
+  titre: Le Huitième Fragment
+  sous_titre: Scénario d'initiation
+  quartier: labyrinthe-des-identites
+  pretires: le-huitieme-fragment
+  cartes:
+    - evenement: Le Nom Contesté
+    - evenement: La Question d'Ariadnos
+    - lieu: Le Lac des Réfractions
+    - lieu: Le Passage du Masque Fendu
+    - idee: Le Récit qui Tient Lieu de Bateau
+  scenes:
+    - titre: "Ouverture"
+      duree: 15
+    - titre: "Scène 1 : le Musée d'Identité Maritime"
+      duree: 25
+    - titre: "Scène 2 : les avis contradictoires"
+      duree: 35
+    - titre: "Scène 3 : le Lac des Réfractions"
+      duree: 30
+    - titre: "Scène 4 : l'atelier du restaurateur"
+      duree: 25
+    - titre: "Scène 5 : le verdict au musée"
+      duree: 30
+    - titre: "Sortie : le Passage du Masque Fendu"
+      duree: 15
+    - titre: "Clôture"
+      duree: 10
+---
 # Le Huitième Fragment, scénario d'initiation
 
 Ce scénario fait découvrir Éthéria et son moteur FATE en une séance,

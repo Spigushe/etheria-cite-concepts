@@ -1,0 +1,436 @@
+/*
+  Kits prêts à jouer des scénarios (scripts/kits.py).
+
+  Feuille commune au PDF (WeasyPrint, média « print ») et à l'aperçu
+  HTML local (navigateur, média « screen »). Les chemins sont relatifs
+  à la racine du site : WeasyPrint reçoit docs/ comme base_url,
+  l'aperçu HTML porte une balise <base>.
+
+  Couleurs de la palette « épuré », comme les fiches (scripts/fiches.py).
+*/
+
+@font-face {
+  font-family: "EB Garamond";
+  font-weight: 400;
+  font-style: normal;
+  src: url("assets/fonts/eb-garamond-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  font-weight: 400;
+  font-style: italic;
+  src: url("assets/fonts/eb-garamond-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  font-weight: 700;
+  font-style: normal;
+  src: url("assets/fonts/eb-garamond-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "EB Garamond";
+  font-weight: 700;
+  font-style: italic;
+  src: url("assets/fonts/eb-garamond-700-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-weight: 500;
+  src: url("assets/fonts/cormorant-garamond-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-weight: 600;
+  src: url("assets/fonts/cormorant-garamond-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-weight: 700;
+  src: url("assets/fonts/cormorant-garamond-700-normal.woff2") format("woff2");
+}
+
+:root {
+  --encre: #1c1a16;
+  --gris: #5a5442;
+  --accent: #7a5c22;
+  --filet: #d9d0b8;
+  --papier: #fdfbf6;
+  --surface: #f3ead9;
+}
+
+/* ---------- Pages ---------- */
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm;
+
+  @top-right {
+    content: string(partie);
+    font: italic 9pt "EB Garamond", serif;
+    color: var(--gris);
+  }
+
+  /* Pieds de page : posés par scripts/kits.py une fois les numéros connus. */
+}
+
+@page couverture {
+  margin: 22mm 20mm;
+
+  @top-right { content: none; }
+}
+
+@page nue {
+  margin: 14mm 14mm;
+
+  @top-right { content: none; }
+}
+
+/* ---------- Texte ---------- */
+
+html {
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 10.5pt;
+  line-height: 1.35;
+  color: var(--encre);
+  hyphens: auto;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 700;
+  color: var(--encre);
+  line-height: 1.1;
+  break-after: avoid;
+}
+
+h1 {
+  string-set: partie content();
+  font-size: 26pt;
+  margin: 0 0 4mm;
+}
+
+h2 {
+  font-size: 17pt;
+  margin: 6mm 0 2mm;
+  color: var(--accent);
+}
+
+h3 {
+  font-size: 13.5pt;
+  margin: 4mm 0 1.5mm;
+}
+
+h4 {
+  font-size: 12pt;
+  margin: 3mm 0 1mm;
+}
+
+h2 img,
+h1 img {
+  height: 1em;
+  width: auto;
+  vertical-align: -0.1em;
+}
+
+p {
+  margin: 0 0 2mm;
+  orphans: 3;
+  widows: 3;
+}
+
+ul,
+ol {
+  margin: 0 0 2mm;
+  padding-left: 5mm;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--filet);
+  margin: 4mm 0;
+}
+
+.surtitre {
+  font: 600 9pt "Cormorant Garamond", serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 1mm;
+}
+
+/* ---------- Tableaux ---------- */
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 2mm 0 4mm;
+  font-size: 9.5pt;
+  break-inside: auto;
+}
+
+tr {
+  break-inside: avoid;
+}
+
+th {
+  text-align: left;
+  font-weight: 700;
+  border-bottom: 1.5px solid var(--encre);
+  padding: 1.2mm 1.5mm;
+}
+
+td {
+  border-bottom: 1px solid var(--filet);
+  padding: 1.2mm 1.5mm;
+  vertical-align: top;
+}
+
+/* ---------- Encadrés (callouts du wiki) ---------- */
+
+.admonition {
+  --couleur: #448aff;
+  border-left: 3px solid var(--couleur);
+  background: color-mix(in srgb, var(--couleur) 7%, var(--surface));
+  padding: 2mm 3mm;
+  margin: 2mm 0 3mm;
+  break-inside: avoid;
+}
+
+.admonition > :last-child {
+  margin-bottom: 0;
+}
+
+.admonition-title {
+  font-weight: 700;
+  margin-bottom: 1mm;
+}
+
+.etiquette {
+  display: inline-block;
+  font: 700 7.5pt "EB Garamond", serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--couleur);
+  padding: 0.2mm 1.5mm;
+  margin-right: 2mm;
+  vertical-align: 0.1em;
+}
+
+.admonition.ville { --couleur: #2e7d32; }
+.admonition.region { --couleur: #00695c; }
+.admonition.donjon { --couleur: #4527a0; }
+.admonition.pnj { --couleur: #1565c0; }
+.admonition.faction { --couleur: #6a1b9a; }
+.admonition.mj { --couleur: #b71c1c; }
+.admonition.regle { --couleur: #37474f; }
+.admonition.nouvelles { --couleur: #ef6c00; }
+.admonition.danger { --couleur: #c62828; }
+.admonition.secret { --couleur: #263238; }
+.admonition.intrigue { --couleur: #ad1457; }
+.admonition.tresor { --couleur: #f9a825; }
+
+/* Ce que le kit ajoute ou adapte par rapport au wiki. */
+.admonition.dans-ce-kit {
+  --couleur: var(--accent);
+  font-size: 9.5pt;
+}
+
+/* Dans le PDF, les parties HTML forment un seul document. */
+@media print {
+  .partie {
+    break-before: page;
+  }
+}
+
+/* ---------- Couverture et sommaire ---------- */
+
+.couverture {
+  page: couverture;
+  text-align: center;
+}
+
+.couverture .surtitre {
+  font-size: 11pt;
+  letter-spacing: 0.3em;
+  margin-top: 4mm;
+}
+
+.couverture img {
+  width: 62mm;
+  height: auto;
+  margin: 10mm auto 6mm;
+  display: block;
+}
+
+.couverture h1 {
+  string-set: none;
+  font-size: 40pt;
+  margin: 0;
+}
+
+.couverture .sous-titre {
+  font: italic 15pt "EB Garamond", serif;
+  color: var(--gris);
+  margin: 2mm 0 6mm;
+}
+
+.couverture .quartier {
+  font: 600 11pt "Cormorant Garamond", serif;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 10mm;
+}
+
+.couverture table {
+  text-align: left;
+  font-size: 10pt;
+}
+
+.couverture th {
+  width: 32%;
+  border-bottom: 1px solid var(--filet);
+}
+
+.couverture .edition {
+  font: italic 9pt "EB Garamond", serif;
+  color: var(--gris);
+  margin-top: 8mm;
+}
+
+.sommaire {
+  break-before: page;
+}
+
+.sommaire .colonnes-3 td:first-child {
+  white-space: nowrap;
+  width: 12%;
+}
+
+.sommaire td:last-child {
+  width: 26%;
+}
+
+.sommaire .detail {
+  display: block;
+  font-size: 8.5pt;
+  color: var(--gris);
+}
+
+/* ---------- Feuille de suivi ---------- */
+
+.formulaire td {
+  height: 7mm;
+}
+
+.formulaire .case {
+  width: 6mm;
+  text-align: center;
+}
+
+.formulaire .points {
+  white-space: nowrap;
+  letter-spacing: 0.1em;
+}
+
+/* ---------- Aide-mémoire et règles au dos des fiches ---------- */
+
+.deux-colonnes {
+  columns: 2;
+  column-gap: 7mm;
+}
+
+.deux-colonnes h2 {
+  break-after: avoid;
+  margin-top: 3mm;
+}
+
+.deux-colonnes table {
+  break-inside: avoid;
+}
+
+.verso {
+  page: nue;
+  font-size: 8.6pt;
+  line-height: 1.25;
+}
+
+.verso h1 {
+  string-set: none;
+  font-size: 20pt;
+  margin-bottom: 2mm;
+}
+
+.verso h2 {
+  font-size: 12pt;
+  margin: 2mm 0 1mm;
+}
+
+.verso table {
+  font-size: 8pt;
+  margin: 1mm 0 2mm;
+}
+
+.verso th,
+.verso td {
+  padding: 0.6mm 1mm;
+}
+
+/* ---------- Aperçu HTML (navigateur, sans WeasyPrint) ---------- */
+
+@media screen {
+  body {
+    background: #e8e4da;
+    padding: 8mm 0;
+  }
+
+  .avertissement,
+  .partie,
+  .page-image {
+    background: var(--papier);
+    max-width: 178mm;
+    margin: 0 auto 8mm;
+    padding: 16mm;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  }
+
+  .page-image {
+    padding: 0;
+    max-width: 210mm;
+  }
+
+  .page-image img {
+    width: 100%;
+    display: block;
+  }
+
+  .avertissement {
+    border-left: 4px solid #b71c1c;
+  }
+
+  .sommaire {
+    margin-top: 12mm;
+  }
+}

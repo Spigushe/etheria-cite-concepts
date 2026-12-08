@@ -1,3 +1,36 @@
+---
+# Kit prêt à jouer, généré au pré-build : champs décrits dans scripts/kits.py.
+kit:
+  titre: Le Dernier Jour du Régent
+  sous_titre: Scénario d'initiation
+  quartier: concorde-du-pacte
+  pretires: le-huitieme-fragment
+  cartes:
+    - evenement: Le Serment Devant Témoin
+    - evenement: La Clause Parfaite de Halden
+    - evenement: La Voix Sans Pacte
+    - pacte: Le Serment de l'Arche
+    - lieu: Le Parvis des Solitaires
+    - lieu: La Grande Halle de la Convention
+    - idee: La Règle Renégociable
+  scenes:
+    - titre: "Ouverture"
+      duree: 15
+    - titre: "Scène 1 : la Grande Halle de la Convention"
+      duree: 25
+    - titre: "Scène 2 : deux Cercles qu'on écoute"
+      duree: 35
+    - titre: "Scène 3 : la Voix Sans Pacte"
+      duree: 30
+    - titre: "Scène 4 : le Cercle des Greniers"
+      duree: 25
+    - titre: "Scène 5 : le vote à la Halle"
+      duree: 30
+    - titre: "Sortie : l'arche de Seraphia"
+      duree: 15
+    - titre: "Clôture"
+      duree: 10
+---
 # Le Dernier Jour du Régent, scénario d'initiation
 
 Ce scénario fait découvrir Éthéria et son moteur FATE en une séance,

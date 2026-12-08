@@ -14,7 +14,7 @@ Wiki de campagne JdR perso : **Ethéria, Cité des Concepts** — un univers où
 | Générateur | MkDocs + Material (fr), 3 palettes (épuré / parchemin / nocturne), polices auto-hébergées (`font: false`) |
 | Config prod | `mkdocs.yml` (référence CI, inclut plugin `to-pdf` → `pdf/etheria-jdr.pdf`) |
 | Config dev | `mkdocs.dev.yml` (hérite de prod **sans** `to-pdf` — WeasyPrint/GTK absent sous Windows). Lancer avec `uv run python -m mkdocs serve -f mkdocs.dev.yml` (le `python -m` est requis pour importer `scripts/obsidian_callouts.py`) |
-| Pré-build | `scripts/prebuild.py` (lancé par `make.py dev`, `build`, `build-pdf`) recopie `docs/` dans `build/docs/` (non commité, `docs_dir` de `mkdocs.yml`), en remplaçant les balises `{{ … }}` et en ajoutant les fichiers générés ; plus aucun `hooks:` MkDocs. Modules appelés, chacun avec `generer_fichiers()` et `remplacer_balises()` : `scripts/changelog.py` (injecte `{{ changelog }}` depuis `CHANGELOG.md` dans `docs/changelog.md`) · `scripts/cards.py` (génère PNG recto + PDF recto-verso des cartes au build, rien de committé) · `scripts/fiches.py` (remplit les fiches PDF A4 des prétirés au build depuis `pretires.json`, rien de committé ; balises `{{ pretires: <jeu> }}` et `{{ fiches_pdf: <jeu> }}`) |
+| Pré-build | `scripts/prebuild.py` (lancé par `make.py dev`, `build`, `build-pdf`) recopie `docs/` dans `build/docs/` (non commité, `docs_dir` de `mkdocs.yml`), en remplaçant les balises `{{ … }}` et en ajoutant les fichiers générés ; plus aucun `hooks:` MkDocs. Modules appelés, chacun avec `generer_fichiers()` et `remplacer_balises()` : `scripts/changelog.py` (injecte `{{ changelog }}` depuis `CHANGELOG.md` dans `docs/changelog.md`) · `scripts/cards.py` (génère PNG recto + PDF recto-verso des cartes au build, rien de committé) · `scripts/fiches.py` (remplit les fiches PDF A4 des prétirés au build depuis `pretires.json`, rien de committé ; balises `{{ pretires: <jeu> }}` et `{{ fiches_pdf: <jeu> }}`) · `scripts/kits.py` (assemble le kit PDF de chaque scénario à front matter `kit:`, rien de committé ; WeasyPrint pour les pages de texte, `fiches.py` et `cards.py` pour fiches et cartes, `pypdf` pour l'assemblage ; sans WeasyPrint, aperçu HTML `etheria-kit-<slug>.html` à la place) |
 | Extension MD locale | `scripts/obsidian_callouts.py` : syntaxe `> [!TYPE] Titre`. Types : VILLE, PNJ, FACTION, REGLE, NOUVELLES, DANGER, SECRET, INTRIGUE, TRESOR, **MJ** (hors-fiction meneur). CSS : `docs/assets/stylesheets/callouts.css` |
 | Dépendances | **uv** : `pyproject.toml` (+ groupe `dev` : ruff, ty, stubs), `uv.lock`. Python 3.13 imposé par `requires-python = "==3.13.*"`. `uv sync` pour installer, `uv add` pour ajouter |
 | CI/CD | `.github/workflows/checks.yml` (push sur `main`, `proj-*` (chantiers) et `fix-*` (correctifs), PR, et appelé par deploy) : ruff, ty, cspell, markdownlint, build strict avec export PDF (même build qu'au déploiement). `.github/workflows/deploy.yml` — déclenché sur push de **tag `v*`**, après `checks`, `setup-uv` + `uv sync --locked --no-dev`, `ENABLE_PDF_EXPORT=1`, déploie sur Pages |
@@ -29,7 +29,7 @@ mkdocs.yml / mkdocs.dev.yml   ← nav complète dans mkdocs.yml (clé `nav:`), e
 pyproject.toml / uv.lock      ← dépendances (uv)
 scripts/                      ← pré-build + extension markdown (voir tableau ci-dessus)
 build/docs/                   ← généré par scripts/prebuild.py, non commité : ne jamais l'éditer
-templates/                    ← back_cover.html.j2 + styles.scss (export PDF)
+templates/                    ← back_cover.html.j2 + styles.scss (export PDF) + kit.css (kits des scénarios)
 docs/
 ├── index.md                  ← OUVERTURE : le jeu en bref, matériel, comment lire le livre
 ├── presentation.md           ← ton, thèmes (publics), ce que les joueurs incarnent
@@ -69,7 +69,8 @@ docs/
 │   └── transitions-entre-quartiers.md (473 lignes : 3 scènes par paire de quartiers)
 ├── scenarios/                ← V. SCÉNARIOS : index (tableau + kits) + 7 scénarios en scènes
 │                                (le-huitieme-fragment.md et le-dernier-jour-du-regent.md
-│                                sont les deux initiations)
+│                                sont les deux initiations) ; front matter `kit:` en tête de
+│                                chaque scénario (titre, quartier, prétirés, cartes, scènes)
 ├── annexes/
 │   ├── aide-memoire.md       ← les règles en tableaux (renvoie aux pages de règles)
 │   ├── glossaire.md          ← noms propres par quartier + termes de jeu
@@ -83,9 +84,6 @@ docs/
 └── assets/
     ├── blasons/ et icons/    ← 7 PNG numérotés 1..7 (ordre canonique, cf. tableau)
     ├── fonts/                ← Cormorant Garamond, EB Garamond, Roboto Mono (woff2)
-    ├── scenarios/            ← kits prêts à jouer, 1 PDF committé par scénario
-    │                            (etheria-kit-<slug du scénario>.pdf), liés en URL absolue
-    │                            depuis les scénarios et scenarios/index.md
     ├── javascripts/carrousel.js
     └── stylesheets/          ← callouts.css + extra.css
 ```
@@ -114,6 +112,7 @@ Auteurs restants dans `annexes/auteurs/` sans quartier attitré dans les fiches 
 | Écrire du lore d'un quartier | `docs/cite/quartiers/<slug>.md` (copier la structure d'une fiche existante) |
 | Ajouter/modifier une aventure | `docs/campagne/<slug>.md` ; liaisons inter-quartiers → `transitions-entre-quartiers.md` |
 | Cartes à jouer | `docs/annexes/decks-cartes.json` (données) + `scripts/cards.py` (génération) + `docs/annexes/cartes.md` (affichage carrousel) + `docs/mener/cartes.md` (règles) |
+| Kit prêt à jouer d'un scénario | front matter `kit:` de `docs/scenarios/<slug>.md` (champs décrits en tête de `scripts/kits.py`) ; pages du wiki reprises : listes `DECOR`, `JOUEURS`, `AIDE_MEMOIRE`, `JOURNAL` de `scripts/kits.py` ; style `templates/kit.css`. Nouveau scénario : front matter + nav + ligne dans `docs/scenarios/index.md` (lien absolu `assets/scenarios/etheria-kit-<slug>.pdf`) |
 | Prétirés (nouveau personnage ou nouveau jeu) | `docs/annexes/pretires.json` (données) ; `scripts/fiches.py` (mise en page) ; balises dans `docs/jouer/pretires.md` et les scénarios |
 | Fiches philo | `docs/campagne/concepts/<slug>.md` ou `docs/annexes/auteurs/<auteur>.md` |
 | Règles du jeu | `docs/jouer/` (règles de base, fiche, réputation, évolution) + `docs/mener/` (dilemmes, conséquences, Gardiens, oppositions) |
@@ -127,10 +126,10 @@ Auteurs restants dans `annexes/auteurs/` sans quartier attitré dans les fiches 
 1. `mkdocs serve` seul échoue : utiliser `uv run python make.py dev` (PYTHONPATH + pas de WeasyPrint en local).
 2. Le build CI est en `--strict` : tout lien interne cassé fait échouer le déploiement (cause du hotfix 0.10.3 : lien mort vers `monde/pitch.md` après renommage Pitch → Présentation en 0.10.2).
 3. `docs/changelog.md` ne se modifie jamais à la main : c'est `CHANGELOG.md` racine qui fait foi.
-4. Les cartes et les fiches ne sont pas committées : le pré-build les régénère quand leur JSON, leurs entrées (`ENTREES`) ou leur script changent (empreintes dans `build/empreintes.json`). Le site se construit depuis `build/docs/` : éditer `docs/`, jamais `build/docs/` (écrasé au pré-build suivant).
+4. Les cartes, les fiches et les kits des scénarios ne sont pas committés : le pré-build les régénère quand leur JSON, leurs entrées (`ENTREES`) ou leur script changent (empreintes dans `build/empreintes.json`). Le site se construit depuis `build/docs/` : éditer `docs/`, jamais `build/docs/` (écrasé au pré-build suivant).
 5. Un lien relatif vers un fichier à télécharger (PDF, etc.) passe le build strict local (sans PDF), mais fait échouer l'export PDF en CI (`checks.yml` et déploiement) : `mkdocs-to-pdf` le prend pour une ancre interne. Utiliser une URL absolue (`site_url`), comme le font `cards.py` et `fiches.py` (cause du correctif 0.11.1).
 6. Une liste imbriquée s'indente de **quatre** espaces (règle `MD007`) : avec deux, Python-Markdown l'affiche à plat, au niveau de la liste parente.
 7. `scripts/cards.py` écrit en dur le chemin relatif des images de cartes (`../assets/cartes/…`), valable pour une page à un seul niveau sous `docs/` (aujourd'hui `docs/annexes/cartes.md`). Si les balises `{{ cartes: … }}` changent de page ou de profondeur, adapter ce chemin, sinon le build strict échoue.
 8. L'export PDF (`to-pdf`) suit l'ordre de la `nav` et exclut le changelog (`exclude_pages`). Toute page ajoutée à la `nav` entre dans le livre PDF.
-9. Les sept kits PDF (`docs/assets/scenarios/`) sont committés, sans script de génération dans le dépôt. Leur aide-mémoire date d'avant la règle des valeurs fixes (« au jet d'un adversaire », « l'écart entre les deux jets ») : à corriger avant le prochain tag (décision de Martin).
+9. Les kits des scénarios (`assets/scenarios/etheria-kit-<slug>.pdf`) sont générés au pré-build par `scripts/kits.py`, et seulement là où WeasyPrint fonctionne (CI, Linux) ; sous Windows, le pré-build produit à la place un aperçu `etheria-kit-<slug>.html` (contenu et style, pas la pagination). Le script échoue si le front matter `kit:` ne suit plus la page (titre ou durée d'une scène, carte renommée dans `decks-cartes.json`) ou si une section reprise du wiki change de titre.
 10. Garder `mkdocs<2` dans `pyproject.toml` : MkDocs 2.0 (pré-versions `2.0.devN` depuis août 2026) est une réécriture sans `mkdocs.yml` (il refuse de démarrer s'il en trouve un), sans plugins, hooks, thèmes ni `markdown_extensions`. Material for MkDocs est en fin de vie le 5 mai 2027 ; son successeur est Zensical. Ne pas réinstaller `mkdocs-to-pdf[all]` : cet extra épingle `mkdocs-material==9.7.7`.
