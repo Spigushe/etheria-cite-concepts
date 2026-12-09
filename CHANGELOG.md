@@ -14,6 +14,22 @@ pour un correctif de `v0.11.0-silys`).
 
 ## [Non publié]
 
+### Ajouté
+
+- La face MJ de l'écran du meneur : quatre volets A4 portrait, générés
+  au build par `scripts/ecran.py` (`assets/ecran/etheria-ecran-mj.pdf`,
+  rien de committé). Volet 1 et volet 4 : pour chaque quartier, son
+  Gardien, ses passages, ses menaces, des PNJ chiffrés et les traces
+  de son scénario ; le volet 4 s'ouvre sur le sphinx moral. Volet 2 :
+  jets, actions, défense, stress et oppositions. Volet 3 : Destin,
+  réputation, traces, Gardiens, dilemmes et cartes. Le texte des
+  volets est écrit dans `templates/ecran/`, en Markdown, avec les
+  pages du wiki qu'il résume ; le build échoue si un volet dépasse sa
+  page. Le lien est dans le matériel de l'accueil et en tête de la
+  partie III. Le verso, côté joueurs, viendra ensuite.
+- Police IBM Plex Sans Condensed (SIL OFL), auto-hébergée, pour
+  l'écran.
+
 ### Modifié
 
 - « Se défendre » tranche ses trois points en suspens. À égalité, le

@@ -24,6 +24,8 @@ heures.
 - Les cartes de [sécurité de table](jouer/securite-de-table.md).
 - Pour le MJ, un d6, pour la table des coûts mineurs (voir les
   [règles de base](jouer/regles-de-base.md)).
+- Pour le MJ, l'[écran du meneur](https://spigushe.github.io/etheria-cite-concepts/assets/ecran/etheria-ecran-mj.pdf), quatre volets A4 à
+  imprimer.
 - Pour le MJ, un [scénario](scenarios/index.md). Chacun a son kit à
   imprimer, qui réunit tout ce qui précède sauf les dés et les
   jetons.
