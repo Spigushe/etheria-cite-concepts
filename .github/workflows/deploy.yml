@@ -47,6 +47,15 @@ jobs:
         run: |
           uv sync --locked --no-dev
 
+      # Frise du verso paysage de l'écran, imprimée par le job checks de
+      # ce même déploiement : scripts/ecran.py la reprend, son empreinte
+      # correspondant aux sources, sans avoir besoin de Playwright.
+      - name: Récupérer la frise de l'écran
+        uses: actions/download-artifact@v4
+        with:
+          name: frise-paysage
+          path: build
+
       - name: Configurer GitHub Pages
         uses: actions/configure-pages@v5
 

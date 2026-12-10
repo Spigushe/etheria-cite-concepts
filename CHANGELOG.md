@@ -31,12 +31,11 @@ pour un correctif de `v0.11.0-silys`).
   texte des volets est écrit une fois, dans `templates/ecran/`, en
   Markdown, avec les pages du wiki qu'il résume et la répartition en
   colonnes de chaque format ; le build échoue si un volet dépasse sa
-  page. Les fonds sont dans `templates/ecran/fonds/` ; la frise y est
-  gardée en SVG, et imprimée en PDF par `scripts/frise_paysage.js`.
-  Le workflow `checks.yml` (pull requests et déploiements) régénère
-  ce PDF et le compare à celui du dépôt (`make.py frise`) : un SVG
-  modifié sans son PDF fait échouer la CI, qui conserve alors la frise
-  régénérée en artefact.
+  page. Les fonds sont dans `templates/ecran/fonds/` ; la frise n'y
+  est gardée qu'en SVG, et Chromium l'imprime en PDF au pré-build
+  (`scripts/frise_paysage.js`, Node et Playwright requis), rien de
+  committé. En CI, le workflow `checks.yml` l'imprime et la conserve
+  en artefact ; le déploiement reprend cette frise.
   Les liens sont dans le matériel de l'accueil et en tête de la
   partie III.
 - Police IBM Plex Sans Condensed (SIL OFL), auto-hébergée, pour
