@@ -18,6 +18,10 @@ Le logo, les blasons et les icônes des quartiers sont des images
 provisoires, générées avec ChatGPT. Elles seront refaites par un
 artiste avant toute publication.
 
+Les fonds de l'écran du meneur, côté joueurs, sont eux aussi
+provisoires : la frise de l'écran paysage a été dessinée avec Claude,
+le paysage de l'écran portrait a été généré en dehors du projet.
+
 ## Fate
 
 Éthéria utilise Fate Accelerated, dont la licence impose la mention
