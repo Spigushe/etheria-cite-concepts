@@ -33,6 +33,10 @@ pour un correctif de `v0.11.0-silys`).
   colonnes de chaque format ; le build échoue si un volet dépasse sa
   page. Les fonds sont dans `templates/ecran/fonds/` ; la frise y est
   gardée en SVG, et imprimée en PDF par `scripts/frise_paysage.js`.
+  Le workflow `checks.yml` (pull requests et déploiements) régénère
+  ce PDF et le compare à celui du dépôt (`make.py frise`) : un SVG
+  modifié sans son PDF fait échouer la CI, qui conserve alors la frise
+  régénérée en artefact.
   Les liens sont dans le matériel de l'accueil et en tête de la
   partie III.
 - Police IBM Plex Sans Condensed (SIL OFL), auto-hébergée, pour
