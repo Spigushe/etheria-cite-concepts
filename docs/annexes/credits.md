@@ -20,7 +20,8 @@ artiste avant toute publication.
 
 Les fonds de l'écran du meneur, côté joueurs, sont eux aussi
 provisoires : la frise de l'écran paysage a été dessinée avec Claude,
-le paysage de l'écran portrait a été généré en dehors du projet.
+le paysage de l'écran portrait a été généré avec un outil de
+conception en ligne.
 
 ## Fate
 
