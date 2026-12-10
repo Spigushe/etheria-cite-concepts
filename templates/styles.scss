@@ -22,6 +22,59 @@
   }
 }
 
+// En-têtes de page. Page paire (gauche) : le titre de 2e niveau en cours
+// (7.4 Sources et auteurs). Page impaire (droite) : le titre de 3e niveau
+// en cours (7.4.2 Aristote). Un titre de 1er ou 2e niveau remet le 3e niveau
+// à vide : la page impaire où commence une partie ou un chapitre n'affiche
+// rien, au lieu du sous-titre du chapitre précédent. Une page blanche n'a
+// pas d'en-tête. La couverture (`@page :first`) et la 4e de couverture
+// gardent les leurs vides.
+h1 {
+  string-set: titre3 "";
+}
+
+h2 {
+  string-set: titre2 content(), titre3 "";
+}
+
+h3 {
+  string-set: titre3 content();
+}
+
+@page :left {
+  @top-left {
+    font-size: 8pt;
+    content: string(titre2);
+  }
+
+  @top-right {
+    content: normal;
+  }
+}
+
+@page :right {
+  @top-right {
+    font-size: 8pt;
+    content: string(titre3);
+  }
+}
+
+@page :blank {
+  @top-left {
+    content: normal;
+  }
+
+  @top-right {
+    content: normal;
+  }
+}
+
+@page back_cover {
+  @top-left {
+    content: normal;
+  }
+}
+
 article#doc-back_cover {
   background-color: #ffffff;
 
