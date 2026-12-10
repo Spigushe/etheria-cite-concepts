@@ -74,3 +74,13 @@ jobs:
           path: site/assets/scenarios/*.pdf
           if-no-files-found: error
           retention-days: 30
+
+      # Le livre aussi : sa mise en page (sauts de page, titres) ne se
+      # vérifie que sur le PDF rendu par la CI.
+      - name: Conserver le livre PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: livre-pdf
+          path: site/pdf/etheria-jdr.pdf
+          if-no-files-found: error
+          retention-days: 30
