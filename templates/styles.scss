@@ -103,3 +103,44 @@ section section + section {
   break-before: auto;
   page-break-before: auto;
 }
+
+// Tailles du livre. Material imprime le corps du texte à 0.68rem : il ne
+// change pas. Tout le reste est au moins aussi grand. Les titres, en
+// Cormorant Garamond (petit œil), grossissent d'un cran par niveau, en `em`
+// du corps de texte : 2e niveau (7.4), 3e (7.4.2), 4e (sans numéro).
+// Les encadrés, en EB Garamond, et les tableaux passaient sous le corps du
+// texte (0.64rem).
+.md-typeset {
+  h2 {
+    font-size: 1.75em;
+  }
+
+  h3 {
+    font-size: 1.5em;
+  }
+
+  h4 {
+    font-size: 1.3em;
+  }
+
+  h5,
+  h6 {
+    font-size: 1.2em;
+    color: inherit;
+    text-transform: none;
+  }
+
+  .admonition,
+  details {
+    font-size: 0.9rem;
+  }
+
+  .admonition-title,
+  summary {
+    font-size: 1.05em;
+  }
+
+  table:not([class]) {
+    font-size: 0.68rem;
+  }
+}
