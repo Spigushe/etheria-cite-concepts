@@ -94,12 +94,13 @@ article#doc-back_cover {
     }
   }
 }
-// Sauts de page. mkdocs-to-pdf fait de chaque page du livre une <section>
-// et force un saut avant chacune (`section + section`). Une page rangée dans
-// une sous-partie de la nav (titre de 3e niveau : 2.6.2, 5.3.1, 7.4.2...)
-// est une section imbriquée dans une autre : elle suit le texte qui précède
-// au lieu d'ouvrir une page neuve. Parties et chapitres gardent leur saut.
-section section + section {
+// Sauts de page. mkdocs-to-pdf fait de chaque partie du livre un <article>
+// et de chaque page une <section>, et force un saut avant chacune
+// (`article, section + section`). Seules les parties (1., 2. I. La cité...)
+// ouvrent une page neuve : chapitres (2.2) et pages de sous-partie (2.6.2)
+// suivent le texte qui les précède, au lieu de laisser une page à moitié
+// vide derrière les sections courtes.
+section + section {
   break-before: auto;
   page-break-before: auto;
 }
@@ -160,4 +161,29 @@ article#doc-cover h1,
 article#doc-toc > h1 {
   font-family: "Spectral", Georgia, serif;
   font-weight: 700;
+}
+
+// Exceptions aux enchaînements : ce qui doit pouvoir s'imprimer à part
+// garde sa page neuve. Le plugin donne à chaque section un id : l'URL de
+// la page (`scenarios/la-manette/:`), ou pour une sous-partie de la nav
+// le chemin de ses titres encodés en base32. `JFLC4ICDMFWXAYLHNZSQ` est
+// « IV. Campagne » : renommer cette partie dans mkdocs.yml oblige à
+// recalculer la valeur (base64.b32encode du titre, sans les « = »).
+//
+// Les sept scénarios (6.2 à 6.8).
+article > section + section[id^="scenarios/"],
+// Les sept quartiers de la campagne (5.3 à 5.9), trames et concept.
+article > section + section[id^="JFLC4ICDMFWXAYLHNZSQ/"] {
+  break-before: page;
+  page-break-before: always;
+}
+
+// Blason d'un quartier (`![Blason du quartier](…)`, sous le titre de chaque
+// fiche et de la vue d'ensemble) : il ne finit jamais une page. En bloc, son
+// interdiction de coupure s'applique à la fin du paragraphe qui le contient,
+// et le titre, le blason et le début du texte restent ensemble.
+.md-typeset img[alt="Blason du quartier"] {
+  display: block;
+  break-after: avoid;
+  page-break-after: avoid;
 }
