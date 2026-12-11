@@ -94,12 +94,13 @@ article#doc-back_cover {
     }
   }
 }
-// Sauts de page. mkdocs-to-pdf fait de chaque page du livre une <section>
-// et force un saut avant chacune (`section + section`). Une page rangée dans
-// une sous-partie de la nav (titre de 3e niveau : 2.6.2, 5.3.1, 7.4.2...)
-// est une section imbriquée dans une autre : elle suit le texte qui précède
-// au lieu d'ouvrir une page neuve. Parties et chapitres gardent leur saut.
-section section + section {
+// Sauts de page. mkdocs-to-pdf fait de chaque partie du livre un <article>
+// et de chaque page une <section>, et force un saut avant chacune
+// (`article, section + section`). Seules les parties (1., 2. I. La cité...)
+// ouvrent une page neuve : chapitres (2.2) et pages de sous-partie (2.6.2)
+// suivent le texte qui les précède, au lieu de laisser une page à moitié
+// vide derrière les sections courtes.
+section + section {
   break-before: auto;
   page-break-before: auto;
 }
