@@ -1,11 +1,19 @@
 ---
 # Volet de la face MJ de l'écran du meneur (`scripts/ecran.py`). Il
 # résume les pages ci-dessous : le relire quand l'une d'elles change.
-# `disposition` : `quartiers` (grille de deux sur deux, un bloc par
-# titre `##`) ou `colonnes` (deux colonnes, séparées par la ligne
-# `<!-- colonne -->`).
+# `disposition` : `quartiers` (un bloc par titre `##`, en grille de
+# deux sur deux en portrait, sur une ligne en paysage) ou `colonnes`
+# (sections `##` réparties par format dans `colonnes:`).
 bandeau: "Seuls les joueurs lancent"
 disposition: colonnes
+colonnes:
+  portrait:
+    - ["Le jet", "Les quatre actions", "Se défendre", "Encaisser"]
+    - ["Les oppositions", "En cinq étapes", "Ce que l'attaquant laisse voir", "Coût mineur en défense"]
+  paysage:
+    - ["Le jet", "Coût mineur en défense"]
+    - ["Les quatre actions", "Se défendre", "Encaisser"]
+    - ["Les oppositions", "En cinq étapes", "Ce que l'attaquant laisse voir"]
 # cspell:disable
 sources:
   - jouer/regles-de-base.md
@@ -73,8 +81,6 @@ Deux pistes : **Résolution** (physique, pratique) et **Conviction** (mentale, p
 | Crise existentielle | 6 crans · fin de l'aventure suivante |
 
 **Hors jeu** : l'attaquant décide de ce qui arrive. **Concéder**, avant le jet : le joueur garde la main sur sa sortie.
-
-<!-- colonne -->
 
 ## Les oppositions
 

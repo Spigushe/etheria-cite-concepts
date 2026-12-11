@@ -1,42 +1,61 @@
 """
-Pré-build : met en page la face MJ de l'écran du meneur, sans rien
+Pré-build : met en page l'écran du meneur, recto verso, sans rien
 committer dans le dépôt. Appelé par scripts/prebuild.py.
 
-La face MJ compte quatre volets A4 portrait, un par page, écrits dans
-templates/ecran/volet-<n>.md. Chaque volet commence par un front
-matter YAML :
+L'écran existe en deux formats, chacun en un PDF de huit pages A4 à
+imprimer en recto verso :
+- portrait : face MJ en portrait ; au verso, les quatre parties du
+  paysage vertical templates/ecran/fonds/portrait-<a…d>.jpg ;
+- paysage : face MJ en paysage ; au verso, la frise
+  templates/ecran/fonds/frise-paysage.pdf, imprimée par Chromium depuis
+  sa source frise-paysage.svg (voir scripts/frise_paysage.js : WeasyPrint
+  ne sait pas la dessiner).
+Le verso se lit de gauche à droite côté joueurs, donc à l'envers de la
+face MJ : le volet 1 porte au dos la partie D, le volet 4 la partie A.
+
+La face MJ compte quatre volets, un par page, écrits une seule fois
+pour les deux formats dans templates/ecran/volet-<n>.md. Chaque volet
+commence par un front matter YAML :
 
     ---
-    bandeau: Seuls les joueurs lancent   # à droite du titre
-    disposition: colonnes                # ou quartiers
-    sources:                             # pages du wiki résumées
+    bandeau: "Seuls les joueurs lancent"   # à droite du titre
+    disposition: colonnes                  # ou quartiers
+    colonnes:                              # disposition colonnes seulement
+      portrait:                            # sections `##`, par colonne
+        - ["Le jet", "Les quatre actions"]
+        - ["Les oppositions"]
+      paysage:
+        - ["Le jet"]
+        - ["Les quatre actions"]
+        - ["Les oppositions"]
+    sources:                               # pages du wiki résumées
       - jouer/regles-de-base.md
     ---
 
     # Jets, actions, oppositions        <- titre du volet
 
 Deux dispositions :
-- `quartiers` : une grille de deux sur deux. Chaque titre `##` ouvre
-  un bloc (« IV · Le Gouffre d'Absyr » : le numéro passe en petit
-  au-dessus du nom), chaque titre `###` une rubrique. Une rubrique
-  suivie de `{ .encadre }` est encadrée.
-- `colonnes` : deux colonnes, séparées par la ligne `<!-- colonne -->` ;
-  titres `##`, paragraphes et tableaux à la suite. La première colonne
-  d'un tableau est en gras.
+- `quartiers` : quatre blocs, en grille de deux sur deux en portrait,
+  sur une ligne en paysage. Chaque titre `##` ouvre un bloc (« IV · Le
+  Gouffre d'Absyr » : le numéro passe en petit devant le nom), chaque
+  titre `###` une rubrique. Une rubrique suivie de `{ .encadre }` est
+  encadrée.
+- `colonnes` : sections ouvertes par un titre `##` (paragraphes et
+  tableaux), réparties en colonnes par format dans `colonnes:` ;
+  chaque section y figure une fois. La première colonne d'un tableau
+  est en gras.
 
 Comme les textes des kits (templates/kits/), les volets résument des
 pages du wiki, listées dans `sources:` : à relire quand l'une d'elles
 change. Le script vérifie seulement que ces pages existent, et que
-chaque volet tient sur sa page.
+chaque volet tient sur sa page dans les deux formats.
 
 Produit :
-- avec WeasyPrint (CI, Linux) : assets/ecran/etheria-ecran-mj.pdf ;
-- sans WeasyPrint (Windows sans GTK) : assets/ecran/etheria-ecran-mj.html,
-  aperçu à ouvrir dans le navigateur (`make.py dev`). Le contenu et le
-  style sont ceux du PDF ; le débordement d'un volet n'y est pas
-  vérifié.
-
-Le verso, côté joueurs, n'est pas encore généré.
+- avec WeasyPrint (CI, Linux) : assets/ecran/etheria-ecran-<format>.pdf ;
+- sans WeasyPrint (Windows sans GTK) : assets/ecran/etheria-ecran-
+  <format>.html, aperçu de la face MJ à ouvrir dans le navigateur
+  (`make.py dev`). Le contenu et le style sont ceux du PDF ; ni le
+  verso ni le débordement d'un volet n'y sont vérifiés.
 """
 
 import html
@@ -47,7 +66,7 @@ from pathlib import Path
 
 import markdown
 import yaml
-from pypdf import PdfReader
+from pypdf import PdfReader, PdfWriter
 
 try:
     from weasyprint import CSS, HTML  # type: ignore[import-untyped]
@@ -60,16 +79,26 @@ except (ImportError, OSError):  # OSError : GTK absent (Windows)
 RACINE = Path(__file__).resolve().parent.parent
 DOCS = RACINE / "docs"
 VOLETS = RACINE / "templates" / "ecran"
+FONDS = VOLETS / "fonds"
 FEUILLE_CSS = RACINE / "templates" / "ecran.css"
-SORTIE = "assets/ecran/etheria-ecran-mj"
+SORTIE = "assets/ecran/etheria-ecran-{format}"
 PIED = "Éthéria, Cité des Concepts · écran du MJ"
-HAUTEUR_A4 = 297 / 25.4 * 96  # en px CSS, unité des ancres de WeasyPrint
+PX_PAR_MM = 96 / 25.4  # px CSS, unité des ancres de WeasyPrint
+
+
+@dataclass(frozen=True)
+class Format:
+    nom: str
+    hauteur_mm: int  # hauteur de la page A4 dans ce format
+    nb_colonnes: int  # disposition `colonnes`
+
+
+FORMATS = [Format("portrait", 297, 2), Format("paysage", 210, 3)]
 
 PDF = HTML is not None
 
 FRONT_MATTER_RE = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 TITRE_RE = re.compile(r"\A\s*# +(.+?) *\n")
-COLONNE_RE = re.compile(r"^<!-- *colonne *-->\s*$", re.MULTILINE)
 BLOC_RE = re.compile(r"^## +(.+?) *$", re.MULTILINE)
 RUBRIQUE_RE = re.compile(r"^### +(.+?) *$", re.MULTILINE)
 ENCADRE_RE = re.compile(r"\s*\{\s*\.encadre\s*\}$")
@@ -88,6 +117,7 @@ class Volet:
     bandeau: str
     disposition: str
     corps: str
+    colonnes: dict[str, list[list[str]]]
 
 
 def _lire_volet(chemin):
@@ -105,6 +135,20 @@ def _lire_volet(chemin):
     disposition = data.get("disposition")
     if disposition not in ("quartiers", "colonnes"):
         raise _erreur(chemin, "`disposition` vaut `quartiers` ou `colonnes`.")
+    colonnes = data.get("colonnes") or {}
+    if disposition == "colonnes":
+        for fmt in FORMATS:
+            liste = colonnes.get(fmt.nom)
+            if not (
+                isinstance(liste, list)
+                and len(liste) == fmt.nb_colonnes
+                and all(isinstance(c, list) for c in liste)
+            ):
+                raise _erreur(
+                    chemin,
+                    f"`colonnes: {fmt.nom}:` doit lister {fmt.nb_colonnes} "
+                    "colonnes de titres de sections.",
+                )
     reste = texte[m.end() :]
     t = TITRE_RE.match(reste)
     if not t:
@@ -115,6 +159,7 @@ def _lire_volet(chemin):
         bandeau=str(data.get("bandeau") or ""),
         disposition=disposition,
         corps=reste[t.end() :],
+        colonnes=colonnes,
     )
 
 
@@ -174,20 +219,35 @@ def _quartiers(volet):
     return "".join(colonnes)
 
 
-def _colonnes(volet):
-    morceaux = COLONNE_RE.split(volet.corps)
-    if len(morceaux) != 2:
+def _colonnes(volet, fmt):
+    try:
+        sections = dict(_decouper(volet.corps, BLOC_RE))
+    except ValueError as exc:
+        raise _erreur(volet.chemin, f"texte hors d'une section `##` : {exc}") from None
+    repartition = volet.colonnes[fmt.nom]
+    places = [titre for colonne in repartition for titre in colonne]
+    if sorted(places) != sorted(sections):
+        manque = sorted(set(sections) - set(places))
+        inconnu = sorted(set(places) - set(sections))
         raise _erreur(
-            volet.chemin, "deux colonnes attendues, séparées par `<!-- colonne -->`."
+            volet.chemin,
+            f"`colonnes: {fmt.nom}:` doit placer chaque section `##` une fois "
+            f"(absentes : {manque} ; inconnues ou en double : "
+            f"{inconnu or [p for p in places if places.count(p) > 1]}).",
         )
-    return "".join(f'<div class="col">{_md(m)}</div>' for m in morceaux)
+    return "".join(
+        '<div class="col">'
+        + "".join(_md(f"## {titre}\n{sections[titre]}") for titre in colonne)
+        + "</div>"
+        for colonne in repartition
+    )
 
 
-def _volet_html(volet, n, total):
+def _volet_html(volet, n, total, fmt):
     if volet.disposition == "quartiers":
         colonnes = f'<div class="colonnes quartiers">{_quartiers(volet)}</div>'
     else:
-        colonnes = f'<div class="colonnes regles">{_colonnes(volet)}</div>'
+        colonnes = f'<div class="colonnes regles">{_colonnes(volet, fmt)}</div>'
     return (
         f'<section class="volet" id="volet-{n}">'
         f'<div class="entete"><h1>{E(volet.titre)}</h1>'
@@ -198,15 +258,16 @@ def _volet_html(volet, n, total):
     )
 
 
-def _corps():
+def _corps(fmt):
     total = len(VOLETS_LUS)
-    return "".join(_volet_html(v, n, total) for n, v in enumerate(VOLETS_LUS, 1))
+    return "".join(_volet_html(v, n, total, fmt) for n, v in enumerate(VOLETS_LUS, 1))
 
 
-def _document(corps, tete=""):
+def _document(fmt, corps, tete="", classes=""):
     return (
-        '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">'
-        f"{tete}<title>Éthéria : écran du MJ, face MJ</title></head>"
+        f'<!DOCTYPE html><html lang="fr" class="{fmt.nom} {classes}">'
+        f'<head><meta charset="utf-8">{tete}'
+        f"<title>Éthéria : écran du MJ ({fmt.nom})</title></head>"
         f"<body>{corps}</body></html>"
     )
 
@@ -216,55 +277,103 @@ def _document(corps, tete=""):
 # ============================================================
 
 
-def _render_pdf():
-    assert CSS is not None and HTML is not None and FontConfiguration is not None
-    # Sans FontConfiguration, WeasyPrint ignore les @font-face.
-    polices = FontConfiguration()
-    feuille = CSS(
-        filename=str(FEUILLE_CSS), base_url=str(DOCS) + "/", font_config=polices
+_STYLE = None
+
+
+def _style():
+    """Feuille et polices, chargées une fois pour tous les rendus."""
+    global _STYLE
+    if _STYLE is None:
+        assert CSS is not None and FontConfiguration is not None
+        # Sans FontConfiguration, WeasyPrint ignore les @font-face.
+        polices = FontConfiguration()
+        feuille = CSS(
+            filename=str(FEUILLE_CSS), base_url=str(DOCS) + "/", font_config=polices
+        )
+        _STYLE = (feuille, polices)
+    return _STYLE
+
+
+def _rendre(page):
+    assert HTML is not None
+    feuille, polices = _style()
+    return HTML(string=page, base_url=str(DOCS) + "/").render(
+        stylesheets=[feuille], font_config=polices
     )
 
-    def rendre(mesure=False):
-        assert HTML is not None
-        page = _document(_corps())
-        if mesure:
-            page = page.replace("<html ", '<html class="mesure" ', 1)
-        return HTML(string=page, base_url=str(DOCS) + "/").render(
-            stylesheets=[feuille], font_config=polices
-        )
 
-    # Un volet trop long ne passe pas sur une seconde page : il déborde
-    # sous le pied de page. On le met donc d'abord en page à sa hauteur
-    # naturelle, sur une page très haute (classe .mesure), pour lire sa
-    # hauteur dans son ancre : (x1, y1, x2, y2).
-    pages = rendre(mesure=True).pages
+def _verifier_hauteurs(fmt):
+    """Un volet trop long ne passe pas sur une seconde page : il déborde
+    sous le pied de page. On le met donc d'abord en page à sa hauteur
+    naturelle, sur une page très haute (classe .mesure), pour lire sa
+    hauteur dans son ancre : (x1, y1, x2, y2)."""
+    pages = _rendre(_document(fmt, _corps(fmt), classes="mesure")).pages
+    limite = fmt.hauteur_mm * PX_PAR_MM
     for n, volet in enumerate(VOLETS_LUS, 1):
         ancre = next(
             p.anchors[f"volet-{n}"] for p in pages if f"volet-{n}" in p.anchors
         )
         hauteur = ancre[3] - ancre[1]
-        if hauteur > HAUTEUR_A4 + 0.5:
+        if hauteur > limite + 0.5:
             raise _erreur(
                 volet.chemin,
-                f"le volet dépasse sa page de {hauteur - HAUTEUR_A4:.0f} px : "
-                "raccourcir le texte, ou baisser la taille du texte (.volet) "
-                "dans templates/ecran.css.",
+                f"en {fmt.nom}, le volet dépasse sa page de "
+                f"{hauteur - limite:.0f} px : raccourcir le texte, ou baisser "
+                "la taille du texte (.volet) dans templates/ecran.css.",
             )
-    pdf = rendre().write_pdf()
-    assert len(PdfReader(io.BytesIO(pdf)).pages) == len(VOLETS_LUS)
-    return pdf
 
 
-def _render_html():
+def _verso_pages(fmt):
+    """Pages du verso, de gauche à droite côté joueurs (A à D)."""
+    if fmt.nom == "paysage":
+        return list(PdfReader(FONDS / "frise-paysage.pdf").pages)
+    images = "".join(
+        f'<section class="fond"><img src="{(FONDS / f"portrait-{p}.jpg").as_uri()}" '
+        f'alt=""></section>'
+        for p in "abcd"
+    )
+    pdf = _rendre(_document(fmt, images)).write_pdf()
+    return list(PdfReader(io.BytesIO(pdf)).pages)
+
+
+def _render_pdf(fmt):
+    _verifier_hauteurs(fmt)
+    recto = PdfReader(io.BytesIO(_rendre(_document(fmt, _corps(fmt))).write_pdf()))
+    verso = _verso_pages(fmt)
+    if len(recto.pages) != len(VOLETS_LUS) or len(verso) != len(VOLETS_LUS):
+        raise RuntimeError(
+            f"écran {fmt.nom} : {len(recto.pages)} pages de face MJ et "
+            f"{len(verso)} de verso, {len(VOLETS_LUS)} attendues de chaque."
+        )
+    sortie = PdfWriter()
+    # Le volet 1 porte au dos la dernière partie du verso : vu des
+    # joueurs, l'écran se lit dans l'autre sens.
+    for page, dos in zip(recto.pages, reversed(verso), strict=True):
+        sortie.add_page(page)
+        sortie.add_page(dos)
+    sortie.add_metadata(
+        {
+            "/Title": f"Éthéria : écran du MJ ({fmt.nom}, recto verso)",
+            "/Author": "Éthéria, Cité des Concepts",
+        }
+    )
+    tampon = io.BytesIO()
+    sortie.write(tampon)
+    return tampon.getvalue()
+
+
+def _render_html(fmt):
     avertissement = (
         '<div class="avertissement"><p><strong>Aperçu local, sans '
-        "WeasyPrint.</strong> Contenu et style de l'écran ; le PDF, et la "
-        "vérification qu'un volet tient sur sa page, ne sont produits qu'en "
-        "CI (ou sous Linux).</p></div>"
+        "WeasyPrint.</strong> Contenu et style de la face MJ ; le PDF recto "
+        "verso, et la vérification qu'un volet tient sur sa page, ne sont "
+        "produits qu'en CI (ou sous Linux).</p></div>"
     )
     feuille = FEUILLE_CSS.read_text(encoding="utf-8")
     page = _document(
-        avertissement + _corps(), f'<base href="../../"><style>{feuille}</style>'
+        fmt,
+        avertissement + _corps(fmt),
+        f'<base href="../../"><style>{feuille}</style>',
     )
     return page.encode("utf-8")
 
@@ -275,18 +384,25 @@ def _render_html():
 
 # Fichiers dont dépend generer_fichiers(), en plus de ce module : si
 # aucun n'a changé, scripts/prebuild.py réutilise l'écran déjà généré.
-ENTREES = [VOLETS, FEUILLE_CSS, DOCS / "assets" / "fonts"]
+ENTREES = [VOLETS, FEUILLE_CSS, DOCS / "assets" / "fonts"]  # VOLETS : fonds compris
 
 # Ce qui change le résultat sans changer un fichier : PDF ou aperçu HTML.
 VARIANTE = "pdf" if PDF else "html"
 
 
 def generer_fichiers() -> dict[str, bytes]:
-    """Face MJ de l'écran, indexée par chemin relatif au dossier docs."""
+    """L'écran dans chaque format, indexé par chemin relatif au dossier docs."""
     if PDF:
-        return {f"{SORTIE}.pdf": _render_pdf()}
-    print(f"  ecran : WeasyPrint indisponible, aperçu HTML seulement ({SORTIE}.html).")
-    return {f"{SORTIE}.html": _render_html()}
+        return {
+            SORTIE.format(format=fmt.nom) + ".pdf": _render_pdf(fmt) for fmt in FORMATS
+        }
+    print(
+        "  ecran : WeasyPrint indisponible, aperçus HTML seulement "
+        "(assets/ecran/etheria-ecran-<format>.html)."
+    )
+    return {
+        SORTIE.format(format=fmt.nom) + ".html": _render_html(fmt) for fmt in FORMATS
+    }
 
 
 def remplacer_balises(markdown: str, src_uri: str, site_url: str) -> str:

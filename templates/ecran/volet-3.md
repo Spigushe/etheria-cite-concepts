@@ -1,11 +1,19 @@
 ---
 # Volet de la face MJ de l'écran du meneur (`scripts/ecran.py`). Il
 # résume les pages ci-dessous : le relire quand l'une d'elles change.
-# `disposition` : `quartiers` (grille de deux sur deux, un bloc par
-# titre `##`) ou `colonnes` (deux colonnes, séparées par la ligne
-# `<!-- colonne -->`).
+# `disposition` : `quartiers` (un bloc par titre `##`, en grille de
+# deux sur deux en portrait, sur une ligne en paysage) ou `colonnes`
+# (sections `##` réparties par format dans `colonnes:`).
 bandeau: "Fin de séance : réputation et journal"
 disposition: colonnes
+colonnes:
+  portrait:
+    - ["Points de Destin", "Réputation", "Les traces"]
+    - ["Le jugement des Gardiens", "Les cinq dilemmes", "Les cartes à table"]
+  paysage:
+    - ["Points de Destin", "Réputation"]
+    - ["Le jugement des Gardiens", "Les traces"]
+    - ["Les cinq dilemmes", "Les cartes à table"]
 # cspell:disable
 sources:
   - jouer/regles-de-base.md
@@ -51,8 +59,6 @@ Pour chaque dilemme tranché, note au journal des altérations : le quartier, le
 | Locale | Un PNJ change d'attitude, un lieu se ferme, un objet se tait | Dès la séance suivante |
 | Quartier | Un portail change de condition, une faction gagne ou perd | Dans les trois séances |
 | Cité | Un Gardien se tait, un quartier se scelle | Une fois par campagne |
-
-<!-- colonne -->
 
 ## Le jugement des Gardiens
 
