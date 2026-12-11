@@ -19,17 +19,25 @@ pour un correctif de `v0.11.0-silys`).
 - Crédits : une section « Polices » nomme les quatre polices du jeu,
   leurs ayants droit et leur licence, avec un lien vers le texte
   complet.
-- La face MJ de l'écran du meneur : quatre volets A4 portrait, générés
-  au build par `scripts/ecran.py` (`assets/ecran/etheria-ecran-mj.pdf`,
-  rien de committé). Volet 1 et volet 4 : pour chaque quartier, son
-  Gardien, ses passages, ses menaces, des PNJ chiffrés et les traces
-  de son scénario ; le volet 4 s'ouvre sur le sphinx moral. Volet 2 :
-  jets, actions, défense, stress et oppositions. Volet 3 : Destin,
-  réputation, traces, Gardiens, dilemmes et cartes. Le texte des
-  volets est écrit dans `templates/ecran/`, en Markdown, avec les
-  pages du wiki qu'il résume ; le build échoue si un volet dépasse sa
-  page. Le lien est dans le matériel de l'accueil et en tête de la
-  partie III. Le verso, côté joueurs, viendra ensuite.
+- L'écran du meneur, en deux formats générés au build par
+  `scripts/ecran.py`, rien de committé :
+  `assets/ecran/etheria-ecran-portrait.pdf` et
+  `assets/ecran/etheria-ecran-paysage.pdf`, huit pages A4 chacun, à
+  imprimer en recto verso. Face MJ, quatre volets. Volet 1 et
+  volet 4 : pour chaque quartier, son Gardien, ses passages, ses
+  menaces, des PNJ chiffrés et les traces de son scénario ; le
+  volet 4 s'ouvre sur le sphinx moral. Volet 2 : jets, actions,
+  défense, stress et oppositions. Volet 3 : Destin, réputation,
+  traces, Gardiens, dilemmes et cartes. Côté joueurs, un paysage de
+  la cité en quatre parties : un paysage vertical pour l'écran
+  portrait, une frise des sept quartiers pour l'écran paysage. Le
+  texte des volets est écrit une fois, dans `templates/ecran/`, en
+  Markdown, avec les pages du wiki qu'il résume et la répartition en
+  colonnes de chaque format ; le build échoue si un volet dépasse sa
+  page. Les fonds sont dans `templates/ecran/fonds/` ; la frise y est
+  gardée en SVG, et imprimée en PDF par `scripts/frise_paysage.js`.
+  Les liens sont dans le matériel de l'accueil et en tête de la
+  partie III.
 - Police IBM Plex Sans Condensed (SIL OFL), auto-hébergée, pour
   l'écran.
 

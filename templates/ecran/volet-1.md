@@ -1,9 +1,9 @@
 ---
 # Volet de la face MJ de l'écran du meneur (`scripts/ecran.py`). Il
 # résume les pages ci-dessous : le relire quand l'une d'elles change.
-# `disposition` : `quartiers` (grille de deux sur deux, un bloc par
-# titre `##`) ou `colonnes` (deux colonnes, séparées par la ligne
-# `<!-- colonne -->`).
+# `disposition` : `quartiers` (un bloc par titre `##`, en grille de
+# deux sur deux en portrait, sur une ligne en paysage) ou `colonnes`
+# (sections `##` réparties par format dans `colonnes:`).
 bandeau: "Gardiens · passages · menaces · PNJ · traces"
 disposition: quartiers
 # cspell:disable
