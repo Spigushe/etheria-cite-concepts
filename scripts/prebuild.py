@@ -34,7 +34,7 @@ from types import ModuleType
 
 import yaml
 
-from scripts import cards, changelog, fiches, kits
+from scripts import cards, changelog, ecran, fiches, kits
 
 RACINE = Path(__file__).resolve().parent.parent
 SOURCE = RACINE / "docs"
@@ -44,7 +44,7 @@ EMPREINTES = RACINE / "build" / "empreintes.json"
 # Ordre des anciens hooks dans mkdocs.yml : le changelog est injecté
 # avant que les balises des cartes et des fiches soient remplacées.
 # Les kits des scénarios (scripts/kits.py) réutilisent cartes et fiches.
-MODULES: list[ModuleType] = [changelog, cards, fiches, kits]
+MODULES: list[ModuleType] = [changelog, cards, fiches, kits, ecran]
 
 
 def _site_url() -> str:

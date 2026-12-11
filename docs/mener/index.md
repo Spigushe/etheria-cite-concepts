@@ -79,6 +79,12 @@ campagne.
 - [Les cartes à table](cartes.md) : ce que fait chaque famille de cartes.
 - [Secrets de la cité](secrets.md) : ce que les joueurs ne doivent pas lire avant de l'avoir joué.
 
+L'[écran du meneur](https://spigushe.github.io/etheria-cite-concepts/assets/ecran/etheria-ecran-mj.pdf) rassemble sur quatre volets A4 à
+imprimer ce qu'il faut garder sous les yeux en jeu : jets, défense,
+oppositions, Destin, réputation, dilemmes, cartes, et pour chaque
+quartier son Gardien, ses passages, ses menaces, ses PNJ et les traces
+de son scénario.
+
 Les règles que toute la table partage sont en partie II, à commencer
 par les [règles de base](../jouer/regles-de-base.md) et la
 [sécurité de table](../jouer/securite-de-table.md).
