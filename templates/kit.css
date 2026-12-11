@@ -99,6 +99,9 @@ html {
   line-height: 1.35;
   color: var(--encre);
   hyphens: auto;
+  /* Atkinson Hyperlegible n'a pas le trait d'union U+2010 que WeasyPrint
+     met par défaut à la césure : sans cette ligne, il sort en DejaVu. */
+  hyphenate-character: "-";
 }
 
 body {

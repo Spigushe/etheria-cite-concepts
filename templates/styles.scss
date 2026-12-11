@@ -152,3 +152,12 @@ html,
 body {
   font-family: "Atkinson Hyperlegible", sans-serif;
 }
+
+// Le titre de la couverture et celui de la table des matières sont hors de
+// `.md-typeset` : sans cette règle, ils prennent le Roboto du plugin (absent
+// en CI, remplacé par DejaVu).
+article#doc-cover h1,
+article#doc-toc > h1 {
+  font-family: "Spectral", Georgia, serif;
+  font-weight: 700;
+}
