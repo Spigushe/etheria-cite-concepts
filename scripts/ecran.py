@@ -7,9 +7,12 @@ imprimer en recto verso :
 - portrait : face MJ en portrait ; au verso, les quatre parties du
   paysage vertical templates/ecran/fonds/portrait-<a…d>.jpg ;
 - paysage : face MJ en paysage ; au verso, la frise
-  templates/ecran/fonds/frise-paysage.pdf, imprimée par Chromium depuis
-  sa source frise-paysage.svg (voir scripts/frise_paysage.js : WeasyPrint
-  ne sait pas la dessiner).
+  templates/ecran/fonds/frise-paysage.svg, que WeasyPrint ne sait pas
+  dessiner : Chromium l'imprime en PDF (scripts/frise_paysage.js, lancé
+  ici, Node et Playwright requis), dans build/frise-paysage.pdf, rien de
+  committé. Une empreinte de ses sources (build/frise-paysage.sha256)
+  évite de la réimprimer tant qu'elles ne changent pas ; la CI la passe
+  ainsi du workflow checks au déploiement.
 Le verso se lit de gauche à droite côté joueurs, donc à l'envers de la
 face MJ : le volet 1 porte au dos la partie D, le volet 4 la partie A.
 
@@ -58,9 +61,12 @@ Produit :
   verso ni le débordement d'un volet n'y sont vérifiés.
 """
 
+import hashlib
 import html
 import io
 import re
+import shutil
+import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -81,6 +87,11 @@ DOCS = RACINE / "docs"
 VOLETS = RACINE / "templates" / "ecran"
 FONDS = VOLETS / "fonds"
 FEUILLE_CSS = RACINE / "templates" / "ecran.css"
+POLICES = DOCS / "assets" / "fonts"
+FRISE_SVG = FONDS / "frise-paysage.svg"
+FRISE_JS = RACINE / "scripts" / "frise_paysage.js"
+FRISE = RACINE / "build" / "frise-paysage.pdf"
+FRISE_EMPREINTE = FRISE.with_suffix(".sha256")
 SORTIE = "assets/ecran/etheria-ecran-{format}"
 PIED = "Éthéria, Cité des Concepts · écran du MJ"
 PX_PAR_MM = 96 / 25.4  # px CSS, unité des ancres de WeasyPrint
@@ -323,10 +334,53 @@ def _verifier_hauteurs(fmt):
             )
 
 
+def _empreinte_frise():
+    """Empreinte de ce qui fait la frise : SVG, script d'impression, polices."""
+    h = hashlib.sha256()
+    for chemin in [FRISE_SVG, FRISE_JS, *sorted(POLICES.glob("*.woff2"))]:
+        h.update(chemin.relative_to(RACINE).as_posix().encode())
+        h.update(chemin.read_bytes())
+    return h.hexdigest()
+
+
+def _frise():
+    """La frise en PDF, réimprimée par Chromium si ses sources ont changé."""
+    empreinte = _empreinte_frise()
+    if (
+        FRISE.exists()
+        and FRISE_EMPREINTE.exists()
+        and FRISE_EMPREINTE.read_text(encoding="utf-8").strip() == empreinte
+    ):
+        return FRISE
+    node = shutil.which("node")
+    if node is None:
+        raise RuntimeError(
+            "écran paysage : Node introuvable, impossible d'imprimer la frise "
+            "(scripts/frise_paysage.js demande Node et Playwright)."
+        )
+    FRISE.parent.mkdir(exist_ok=True)
+    FRISE_EMPREINTE.unlink(missing_ok=True)
+    print("  ecran : impression de la frise du verso paysage (Chromium)…")
+    resultat = subprocess.run(
+        [node, str(FRISE_JS), str(FRISE)],
+        cwd=RACINE,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if resultat.returncode:
+        raise RuntimeError(
+            "écran paysage : l'impression de la frise a échoué "
+            f"(scripts/frise_paysage.js) :\n{resultat.stderr.strip()}"
+        )
+    FRISE_EMPREINTE.write_text(empreinte + "\n", encoding="utf-8")
+    return FRISE
+
+
 def _verso_pages(fmt):
     """Pages du verso, de gauche à droite côté joueurs (A à D)."""
     if fmt.nom == "paysage":
-        return list(PdfReader(FONDS / "frise-paysage.pdf").pages)
+        return list(PdfReader(_frise()).pages)
     images = "".join(
         f'<section class="fond"><img src="{(FONDS / f"portrait-{p}.jpg").as_uri()}" '
         f'alt=""></section>'
@@ -384,7 +438,7 @@ def _render_html(fmt):
 
 # Fichiers dont dépend generer_fichiers(), en plus de ce module : si
 # aucun n'a changé, scripts/prebuild.py réutilise l'écran déjà généré.
-ENTREES = [VOLETS, FEUILLE_CSS, DOCS / "assets" / "fonts"]  # VOLETS : fonds compris
+ENTREES = [VOLETS, FEUILLE_CSS, POLICES, FRISE_JS]  # VOLETS : fonds compris
 
 # Ce qui change le résultat sans changer un fichier : PDF ou aperçu HTML.
 VARIANTE = "pdf" if PDF else "html"
