@@ -16,6 +16,10 @@ Roboto Mono (code) : roboto-mono-*.woff2
   Copyright 2015 The Roboto Mono Project Authors
   https://github.com/googlefonts/robotomono
 
+IBM Plex Sans Condensed (écran du MJ) : ibm-plex-sans-condensed-*.woff2
+  Copyright 2019 IBM Corp.
+  https://github.com/IBM/plex
+
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL
