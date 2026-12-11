@@ -8,8 +8,13 @@
 //
 //     node scripts/frise_paysage.js
 //
-// Demande Playwright et son Chromium (`npm install playwright` puis
-// `npx playwright install chromium`).
+// Avec un chemin en argument, le PDF est écrit là plutôt qu'à côté du
+// SVG : c'est ce que fait `make.py frise` (et la CI) pour vérifier que
+// le PDF commité suit bien le SVG.
+//
+// Demande Playwright et son Chromium, dans la version qu'épingle la CI
+// (`.github/workflows/checks.yml`) : `npm install playwright@1.63.0`
+// puis `npx playwright install chromium`.
 
 const fs = require("fs");
 const path = require("path");
@@ -20,6 +25,7 @@ const fonds = path.join(racine, "templates", "ecran", "fonds");
 const polices = path.join(racine, "docs", "assets", "fonts");
 const LARGEUR = 1123; // une page A4 paysage, en px CSS
 const PAGES = 4;
+const sortie = process.argv[2] ? path.resolve(process.argv[2]) : path.join(fonds, "frise-paysage.pdf");
 
 const source = fs.readFileSync(path.join(fonds, "frise-paysage.svg"), "utf8");
 
@@ -86,7 +92,7 @@ svg{display:block;break-after:page}svg:last-child{break-after:auto}
   await page.setContent(document_(svg), { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
   await page.pdf({
-    path: path.join(fonds, "frise-paysage.pdf"),
+    path: sortie,
     width: "297mm",
     height: "210mm",
     printBackground: true,

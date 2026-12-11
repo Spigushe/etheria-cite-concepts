@@ -98,6 +98,17 @@ def build_pdf() -> None:
     )  # fmt: skip
 
 
+def frise() -> None:
+    """Régénère la frise du verso paysage et la compare au PDF commité.
+
+    Demande Node et Playwright (Chromium) : voir scripts/frise_paysage.js.
+    """
+    regeneree = "build/frise-paysage.pdf"
+    (ROOT / "build").mkdir(exist_ok=True)
+    run("node", "scripts/frise_paysage.js", regeneree)
+    run(*UV_RUN, "python", "-m", "scripts.frise", regeneree)
+
+
 def lint() -> None:
     """Ruff : lint et contrôle du formatage."""
     run(*UV_RUN, "ruff", "check", *PY_SOURCES)
@@ -155,6 +166,7 @@ TASKS: dict[str, Callable[[], None]] = {
     "dev": dev,
     "build": build,
     "build-pdf": build_pdf,
+    "frise": frise,
     "lint": lint,
     "fmt": fmt,
     "types": types,
