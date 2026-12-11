@@ -162,3 +162,18 @@ article#doc-toc > h1 {
   font-family: "Spectral", Georgia, serif;
   font-weight: 700;
 }
+
+// Exceptions aux enchaînements : ce qui doit pouvoir s'imprimer à part
+// garde sa page neuve. Le plugin donne à chaque section un id : l'URL de
+// la page (`scenarios/la-manette/:`), ou pour une sous-partie de la nav
+// le chemin de ses titres encodés en base32. `JFLC4ICDMFWXAYLHNZSQ` est
+// « IV. Campagne » : renommer cette partie dans mkdocs.yml oblige à
+// recalculer la valeur (base64.b32encode du titre, sans les « = »).
+//
+// Les sept scénarios (6.2 à 6.8).
+article > section + section[id^="scenarios/"],
+// Les sept quartiers de la campagne (5.3 à 5.9), trames et concept.
+article > section + section[id^="JFLC4ICDMFWXAYLHNZSQ/"] {
+  break-before: page;
+  page-break-before: always;
+}
