@@ -14,7 +14,6 @@
   padding: 0.6rem 1rem;
   margin: 1rem 0;
   background-color: color-mix(in srgb, var(--callout-color, #448aff) 8%, var(--etheria-callout-surface, #f3ead9)) !important;
-  font-family: "EB Garamond", Georgia, serif;
   color: var(--md-default-fg-color) !important;
 }
 

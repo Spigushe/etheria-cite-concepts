@@ -22,10 +22,13 @@ from pathlib import Path
 from typing import TypedDict
 
 import pypdfium2 as pdfium  # type: ignore[import-untyped]
+from fontTools.ttLib import TTFont as FichierPolice
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.lib.utils import ImageReader
+from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.pdfmetrics import stringWidth
+from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
 CARD_W = 63 * mm
@@ -38,6 +41,14 @@ MARGIN_X = (PAGE_W - COLS * CARD_W) / 2
 MARGIN_Y = (PAGE_H - ROWS * CARD_H) / 2
 
 ASSETS_DIR = Path(__file__).resolve().parent.parent / "docs" / "assets"
+DOSSIER_POLICES = ASSETS_DIR / "fonts"
+
+# Police du site (docs/assets/stylesheets/extra.css).
+TEXTE, GRAS = "Carte-Texte", "Carte-Gras"
+POLICES = {
+    TEXTE: "atkinson-hyperlegible-400-normal.woff2",
+    GRAS: "atkinson-hyperlegible-700-normal.woff2",
+}
 
 # Couleurs reprises de docs/assets/stylesheets/callouts.css.
 COLORS = {
@@ -129,8 +140,35 @@ def _load_decks() -> dict[str, Deck]:
 DECKS: dict[str, Deck] = _load_decks()
 
 
+def _enregistrer_polices():
+    """reportlab ne lit pas le woff2 : les polices du site sont
+    décompressées en mémoire, comme dans scripts/fiches.py."""
+    for nom, fichier in POLICES.items():
+        if nom in pdfmetrics.getRegisteredFontNames():
+            continue
+        police = FichierPolice(DOSSIER_POLICES / fichier)
+        police.flavor = None
+        tampon = io.BytesIO()
+        police.save(tampon)
+        tampon.seek(0)
+        pdfmetrics.registerFont(TTFont(nom, tampon))
+
+
+def _mots(text):
+    """Mots à placer, la ponctuation haute collée à son voisin : un
+    « » » ou un « : » ne commence jamais une ligne, un « « » ne la
+    termine jamais."""
+    words = []
+    for word in text.split(" "):
+        if words and (word in {"»", ":", ";", "!", "?"} or words[-1] == "«"):
+            words[-1] += " " + word
+        else:
+            words.append(word)
+    return words
+
+
 def _wrap_text(text, font_name, font_size, max_width):
-    words = text.split(" ")
+    words = _mots(text)
     lines = []
     current = ""
     for word in words:
@@ -153,6 +191,7 @@ def _draw_cut_marks(c, x, y):
 
 
 def _draw_front(c, x, y, family, blason, cut_marks=True):
+    _enregistrer_polices()
     color = COLORS[family]
 
     c.setFillColorRGB(1, 1, 1)
@@ -161,13 +200,13 @@ def _draw_front(c, x, y, family, blason, cut_marks=True):
     c.setFillColorRGB(*color)
     c.rect(x, y + CARD_H - 6 * mm, CARD_W, 6 * mm, fill=1, stroke=0)
     c.setFillColorRGB(1, 1, 1)
-    c.setFont("Helvetica-Bold", 7)
+    c.setFont(GRAS, 7)
     c.drawCentredString(x + CARD_W / 2, y + CARD_H - 4.2 * mm, FAMILY_LABELS[family])
 
     c.setFillColorRGB(*color)
     c.rect(x, y, CARD_W, 10 * mm, fill=1, stroke=0)
     c.setFillColorRGB(1, 1, 1)
-    c.setFont("Helvetica-Bold", 8)
+    c.setFont(GRAS, 8)
     c.drawCentredString(x + CARD_W / 2, y + 4.2 * mm, FAMILY_LABELS[family])
 
     img_size = 48 * mm
@@ -188,6 +227,7 @@ def _draw_front(c, x, y, family, blason, cut_marks=True):
 
 
 def _draw_back(c, x, y, family, title, text, quartier, cut_marks=True):
+    _enregistrer_polices()
     color = COLORS[family]
     pad = 4 * mm
 
@@ -197,7 +237,7 @@ def _draw_back(c, x, y, family, title, text, quartier, cut_marks=True):
     c.setFillColorRGB(*color)
     c.rect(x, y + CARD_H - 8 * mm, CARD_W, 8 * mm, fill=1, stroke=0)
     c.setFillColorRGB(1, 1, 1)
-    c.setFont("Helvetica-Bold", 6.5)
+    c.setFont(GRAS, 6.5)
     c.drawCentredString(
         x + CARD_W / 2, y + CARD_H - 5.2 * mm, f"{FAMILY_LABELS[family]} — {quartier}"
     )
@@ -205,11 +245,11 @@ def _draw_back(c, x, y, family, title, text, quartier, cut_marks=True):
     c.setFillColorRGB(*color)
     c.rect(x, y, CARD_W, 6 * mm, fill=1, stroke=0)
     c.setFillColorRGB(1, 1, 1)
-    c.setFont("Helvetica-Bold", 7)
+    c.setFont(GRAS, 7)
     c.drawCentredString(x + CARD_W / 2, y + 2.2 * mm, FAMILY_LABELS[family])
 
-    title_lines = _wrap_text(title, "Helvetica-Bold", 9.5, CARD_W - 2 * pad)
-    body_lines = _wrap_text(text, "Helvetica", 8.5, CARD_W - 2 * pad)
+    title_lines = _wrap_text(title, GRAS, 9.5, CARD_W - 2 * pad)
+    body_lines = _wrap_text(text, TEXTE, 8.5, CARD_W - 2 * pad)
 
     title_line_h = 11
     body_line_h = 10.5
@@ -222,7 +262,7 @@ def _draw_back(c, x, y, family, title, text, quartier, cut_marks=True):
     ty = zone_bottom + (zone_h + content_h) / 2
 
     c.setFillColorRGB(*color)
-    c.setFont("Helvetica-Bold", 9.5)
+    c.setFont(GRAS, 9.5)
     for line in title_lines:
         c.drawCentredString(x + CARD_W / 2, y + ty, line)
         ty -= title_line_h
@@ -230,7 +270,7 @@ def _draw_back(c, x, y, family, title, text, quartier, cut_marks=True):
     ty -= gap
 
     c.setFillColorRGB(0.15, 0.15, 0.15)
-    c.setFont("Helvetica", 8.5)
+    c.setFont(TEXTE, 8.5)
     for line in body_lines:
         c.drawCentredString(x + CARD_W / 2, y + ty, line)
         ty -= body_line_h
@@ -343,7 +383,11 @@ def render_card_back_png(deck, family, title, text, dpi=150):
 # Fichiers dont dépend generer_fichiers(), en plus de ce module : si
 # aucun n'a changé, scripts/prebuild.py réutilise les cartes déjà
 # générées.
-ENTREES = [DECKS_JSON_PATH, ASSETS_DIR / "blasons"]
+ENTREES = [
+    DECKS_JSON_PATH,
+    ASSETS_DIR / "blasons",
+    *(DOSSIER_POLICES / f for f in POLICES.values()),
+]
 
 
 def generer_fichiers() -> dict[str, bytes]:

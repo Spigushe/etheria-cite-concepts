@@ -53,10 +53,10 @@ PAPIER = (0xFD / 255, 0xFB / 255, 0xF6 / 255)
 
 TITRE, TEXTE, ITALIQUE, GRAS = "Fiche-Titre", "Fiche-Texte", "Fiche-Ital", "Fiche-Gras"
 POLICES = {
-    TITRE: "cormorant-garamond-700-normal.woff2",
-    TEXTE: "eb-garamond-400-normal.woff2",
-    ITALIQUE: "eb-garamond-400-italic.woff2",
-    GRAS: "eb-garamond-700-normal.woff2",
+    TITRE: "spectral-700-normal.woff2",
+    TEXTE: "atkinson-hyperlegible-400-normal.woff2",
+    ITALIQUE: "atkinson-hyperlegible-400-italic.woff2",
+    GRAS: "atkinson-hyperlegible-700-normal.woff2",
 }
 
 # Ordre et libellés de docs/jouer/creer-un-aventurier.md.
@@ -289,9 +289,9 @@ def _dessiner_aspects(f, p, y):
     lignes = [(lib, p["aspects"][cle]) for cle, lib in ASPECTS]
     lignes.append(("Aspect libre", p["aspects"].get("libre", "")))
     for libelle, valeur in lignes:
-        f.capitales(GAUCHE, y + 22, libelle, 12, GRIS)
+        f.capitales(GAUCHE, y + 22, libelle, 11, GRIS)
         if valeur:
-            y = f.paragraphe(GAUCHE + 150, y + 22, valeur, 540, ITALIQUE, 17) - 10
+            y = f.paragraphe(GAUCHE + 150, y + 22, valeur, 540, ITALIQUE, 16) - 10
         else:
             f.trait(GAUCHE + 150, DROITE, y + 26)
             y += 34
@@ -325,17 +325,17 @@ def _dessiner_approches(f, p, x, y, largeur):
 def _dessiner_stunts_et_stress(f, p, x, y, largeur):
     y = f.titre(x, y, "Stunts", largeur)
     for n in range(3):
-        f.texte(x, y + 20, f"{n + 1}.", GRAS, 16)
+        f.texte(x, y + 20, f"{n + 1}.", GRAS, 15)
         if n < len(p["stunts"]):
             stunt = p["stunts"][n]
             nom = f"{stunt['nom']} :"
-            f.texte(x + 24, y + 20, nom, GRAS, 16)
+            f.texte(x + 24, y + 20, nom, GRAS, 15)
             # L'effet commence sur la ligne du nom, à sa suite.
-            retrait = stringWidth(nom + " ", GRAS, 16)
-            lignes = _lignes(stunt["effet"], TEXTE, 16, largeur - 24, retrait)
+            retrait = stringWidth(nom + " ", GRAS, 15)
+            lignes = _lignes(stunt["effet"], TEXTE, 15, largeur - 24, retrait)
             for i, ligne in enumerate(lignes):
                 decalage = retrait if i == 0 else 0
-                f.texte(x + 24 + decalage, y + 20, ligne)
+                f.texte(x + 24 + decalage, y + 20, ligne, taille=15)
                 y += 21
             y += 9
         else:
@@ -418,8 +418,8 @@ def _dessiner_fiche(c, pied, p):
 
     f.capitales(GAUCHE, 191, "Origine", 12, GRIS)
     f.capitales(GAUCHE + 468, 191, "Discipline", 12, GRIS)
-    f.texte(GAUCHE + 468, 214, _maj(p["discipline"]), TEXTE, 17)
-    y = f.paragraphe(GAUCHE, 214, _maj(p["origine"]), 440, TEXTE, 17)
+    f.texte(GAUCHE + 468, 214, _maj(p["discipline"]), TEXTE, 16)
+    y = f.paragraphe(GAUCHE, 214, _maj(p["origine"]), 440, TEXTE, 16)
 
     y = _dessiner_aspects(f, p, y + 2)
 

@@ -106,10 +106,10 @@ section section + section {
 
 // Tailles du livre. Material imprime le corps du texte à 0.68rem : il ne
 // change pas. Tout le reste est au moins aussi grand. Les titres, en
-// Cormorant Garamond (petit œil), grossissent d'un cran par niveau, en `em`
-// du corps de texte : 2e niveau (7.4), 3e (7.4.2), 4e (sans numéro).
-// Les encadrés, en EB Garamond, et les tableaux passaient sous le corps du
-// texte (0.64rem).
+// Spectral, grossissent d'un cran par niveau, en `em` du corps de texte :
+// 2e niveau (7.4), 3e (7.4.2), 4e (sans numéro).
+// Les encadrés et les tableaux passaient sous le corps du texte (0.64rem) :
+// les encadrés le dépassent un peu, les tableaux l'égalent.
 .md-typeset {
   h2 {
     font-size: 1.75em;
@@ -132,7 +132,7 @@ section section + section {
 
   .admonition,
   details {
-    font-size: 0.9rem;
+    font-size: 0.75rem;
   }
 
   .admonition-title,
@@ -143,4 +143,12 @@ section section + section {
   table:not([class]) {
     font-size: 0.68rem;
   }
+}
+
+// Police du texte : Atkinson Hyperlegible, comme le site (extra.css).
+// mkdocs-to-pdf impose Roboto au corps du livre ; les titres gardent la
+// police que leur donne extra.css.
+html,
+body {
+  font-family: "Atkinson Hyperlegible", sans-serif;
 }

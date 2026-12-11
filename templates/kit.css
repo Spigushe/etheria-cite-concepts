@@ -10,49 +10,49 @@
 */
 
 @font-face {
-  font-family: "EB Garamond";
+  font-family: "Atkinson Hyperlegible";
   font-weight: 400;
   font-style: normal;
-  src: url("assets/fonts/eb-garamond-400-normal.woff2") format("woff2");
+  src: url("assets/fonts/atkinson-hyperlegible-400-normal.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "EB Garamond";
+  font-family: "Atkinson Hyperlegible";
   font-weight: 400;
   font-style: italic;
-  src: url("assets/fonts/eb-garamond-400-italic.woff2") format("woff2");
+  src: url("assets/fonts/atkinson-hyperlegible-400-italic.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "EB Garamond";
+  font-family: "Atkinson Hyperlegible";
   font-weight: 700;
   font-style: normal;
-  src: url("assets/fonts/eb-garamond-700-normal.woff2") format("woff2");
+  src: url("assets/fonts/atkinson-hyperlegible-700-normal.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "EB Garamond";
+  font-family: "Atkinson Hyperlegible";
   font-weight: 700;
   font-style: italic;
-  src: url("assets/fonts/eb-garamond-700-italic.woff2") format("woff2");
+  src: url("assets/fonts/atkinson-hyperlegible-700-italic.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Cormorant Garamond";
+  font-family: "Spectral";
   font-weight: 500;
-  src: url("assets/fonts/cormorant-garamond-500-normal.woff2") format("woff2");
+  src: url("assets/fonts/spectral-500-normal.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Cormorant Garamond";
+  font-family: "Spectral";
   font-weight: 600;
-  src: url("assets/fonts/cormorant-garamond-600-normal.woff2") format("woff2");
+  src: url("assets/fonts/spectral-600-normal.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Cormorant Garamond";
+  font-family: "Spectral";
   font-weight: 700;
-  src: url("assets/fonts/cormorant-garamond-700-normal.woff2") format("woff2");
+  src: url("assets/fonts/spectral-700-normal.woff2") format("woff2");
 }
 
 :root {
@@ -72,7 +72,7 @@
 
   @top-right {
     content: string(partie);
-    font: italic 9pt "EB Garamond", serif;
+    font: italic 9pt "Atkinson Hyperlegible", sans-serif;
     color: var(--gris);
   }
 
@@ -94,7 +94,7 @@
 /* ---------- Texte ---------- */
 
 html {
-  font-family: "EB Garamond", Georgia, serif;
+  font-family: "Atkinson Hyperlegible", sans-serif;
   font-size: 10.5pt;
   line-height: 1.35;
   color: var(--encre);
@@ -109,7 +109,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: "Spectral", Georgia, serif;
   font-weight: 700;
   color: var(--encre);
   line-height: 1.1;
@@ -173,7 +173,7 @@ hr {
 }
 
 .surtitre {
-  font: 600 9pt "Cormorant Garamond", serif;
+  font: 600 9pt "Spectral", Georgia, serif;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--accent);
@@ -229,7 +229,7 @@ td {
 
 .etiquette {
   display: inline-block;
-  font: 700 7.5pt "EB Garamond", serif;
+  font: 700 7.5pt "Atkinson Hyperlegible", sans-serif;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #fff;
@@ -292,13 +292,13 @@ td {
 }
 
 .couverture .sous-titre {
-  font: italic 15pt "EB Garamond", serif;
+  font: italic 15pt "Atkinson Hyperlegible", sans-serif;
   color: var(--gris);
   margin: 2mm 0 6mm;
 }
 
 .couverture .quartier {
-  font: 600 11pt "Cormorant Garamond", serif;
+  font: 600 11pt "Spectral", Georgia, serif;
   letter-spacing: 0.25em;
   text-transform: uppercase;
   margin-bottom: 10mm;
@@ -315,7 +315,7 @@ td {
 }
 
 .couverture .edition {
-  font: italic 9pt "EB Garamond", serif;
+  font: italic 9pt "Atkinson Hyperlegible", sans-serif;
   color: var(--gris);
   margin-top: 8mm;
 }
