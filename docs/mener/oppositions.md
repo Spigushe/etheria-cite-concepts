@@ -44,7 +44,7 @@ Choisis d'abord le profil, les chiffres suivent.
 
 | Profil | Qui | Chiffres | Exemple dans les scénarios |
 | --- | --- | --- | --- |
-| Figure | Un Gardien, un personnage emblématique, quelqu'un qu'on consulte | Aucun. Il ne lance pas les dés | Ariadnos, Théséis, Camüs, Zok |
+| Figure | Un Gardien, un personnage emblématique, quelqu'un qu'on consulte | Aucun. Il ne lance pas les dés | Ariadnos, Théséis, Zok |
 | Opposant | Quelqu'un qui veut autre chose que le groupe, et qui a ses raisons | Une Approche à +2 ou +3, parfois une seconde un cran en dessous | Les archivistes du musée : Ferme +3, Retors +2 |
 | Menace | Une créature ou une présence de la section Menaces d'un quartier | Attaque à +2, défense à +2, deux ou trois cases de stress, et une sortie sans combat | La Voix Sans Pacte, un Délié Absorbant |
 | Fragile | Quelqu'un que le groupe peut briser sans le vouloir | Aucune opposition. Deux cases de Conviction | Le restaurateur du Huitième Fragment |

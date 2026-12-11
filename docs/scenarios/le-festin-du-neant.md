@@ -297,7 +297,7 @@ et que tu n'en gardes pas une en réserve.
 | PNJ | Aspects | En jeu |
 | --- | --- | --- |
 | Absyr, Gardien | *Regarder le vide en face* | Ne lance pas les dés. Ne demande rien d'autre |
-| Camüs | *Rien n'est absurde quand on l'assume* ; *Des notes jamais envoyées* | Ne lance pas les dés. Reste à la lisière : il n'entre pas dans la salle |
+| Camüs | *Rien n'est absurde quand on l'assume* ; *Des notes jamais envoyées* | Ferme +3, Rigoureux +2, contre qui veut lui faire dire ce qu'il tait. Reste à la lisière : il n'entre pas dans la salle |
 | Les convives de la Confrérie du Vide | *On ne se nomme jamais* ; *Personne ne sait ce qu'on attend* | Aucune opposition. Bienveillants, détachés |
 | Un Délié Absorbant | *Aspire le sens des mots* | Attaque la Conviction à +2, se défend à +2. Deux cases de stress |
 | La Femme au Sable | *Oublier pourquoi, jamais quoi* | Ne lance pas les dés. Répète la nuance avant chaque échange |
