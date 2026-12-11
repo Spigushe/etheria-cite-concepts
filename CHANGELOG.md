@@ -27,9 +27,11 @@ pour un correctif de `v0.11.0-silys`).
   dessinée pour la lisibilité par le Braille Institute, et Spectral
   pour les titres. Elles remplacent EB Garamond et Cormorant Garamond,
   retirées du dépôt.
-- Livre PDF : une page rangée dans une sous-partie (titre de 3e niveau,
-  comme 2.6.2 ou 7.4.2) suit le texte qui la précède au lieu d'ouvrir
-  une nouvelle page. Le livre compte une quinzaine de pages de moins.
+- Livre PDF : seules les parties, les sept scénarios et les sept
+  quartiers de la campagne ouvrent une nouvelle page. Les autres
+  chapitres et les pages de sous-partie (2.2, 2.6.2, 7.4.2…) suivent le
+  texte qui les précède. Le livre passe de 202 à 174 pages, et les pages
+  à moitié vides derrière les sections courtes disparaissent.
 - Livre PDF : les titres de niveaux 2 à 4 sont agrandis. Les encadrés
   et les tableaux, plus petits que le texte, sont désormais au moins
   aussi grands que lui.
@@ -51,6 +53,8 @@ pour un correctif de `v0.11.0-silys`).
   que le texte.
 - Livre PDF : le titre de la couverture et celui de la table des
   matières sortaient dans une police de remplacement.
+- Livre PDF : le blason d'un quartier ne reste plus seul en bas de
+  page, séparé du texte de sa fiche.
 - Le fichier des licences des polices contient le texte complet de la
   licence SIL Open Font License, qui doit accompagner les fichiers.
 

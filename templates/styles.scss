@@ -177,3 +177,13 @@ article > section + section[id^="JFLC4ICDMFWXAYLHNZSQ/"] {
   break-before: page;
   page-break-before: always;
 }
+
+// Blason d'un quartier (`![Blason du quartier](…)`, sous le titre de chaque
+// fiche et de la vue d'ensemble) : il ne finit jamais une page. En bloc, son
+// interdiction de coupure s'applique à la fin du paragraphe qui le contient,
+// et le titre, le blason et le début du texte restent ensemble.
+.md-typeset img[alt="Blason du quartier"] {
+  display: block;
+  break-after: avoid;
+  page-break-after: avoid;
+}
