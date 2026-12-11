@@ -1,0 +1,395 @@
+/*
+  Écran du meneur (scripts/ecran.py) : face MJ en quatre volets A4,
+  un par page, en portrait (classe .portrait sur <html>) ou en paysage
+  (.paysage), et verso portrait en images pleine page (.fond).
+
+  Feuille commune au PDF (WeasyPrint, média « print ») et à l'aperçu
+  HTML local (navigateur, média « screen »). Les chemins sont relatifs
+  à la racine du site : WeasyPrint reçoit docs/ comme base_url,
+  l'aperçu HTML porte une balise <base>.
+
+  Un volet occupe exactement une page. Trop long, il déborderait
+  sous son pied de page sans passer à la page suivante :
+  scripts/ecran.py le met donc d'abord en page à sa hauteur naturelle,
+  sur une page très haute (classe .mesure), et refuse le résultat s'il
+  dépasse la hauteur d'une page A4.
+  Pour gagner de la place, raccourcir le texte du volet
+  (templates/ecran/) ou baisser la taille du texte (.volet).
+*/
+
+@font-face {
+  font-family: "IBM Plex Sans Condensed";
+  font-weight: 400;
+  font-style: normal;
+  src: url("assets/fonts/ibm-plex-sans-condensed-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Condensed";
+  font-weight: 400;
+  font-style: italic;
+  src: url("assets/fonts/ibm-plex-sans-condensed-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Condensed";
+  font-weight: 500;
+  font-style: normal;
+  src: url("assets/fonts/ibm-plex-sans-condensed-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Condensed";
+  font-weight: 600;
+  font-style: normal;
+  src: url("assets/fonts/ibm-plex-sans-condensed-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Spectral";
+  font-weight: 700;
+  src: url("assets/fonts/spectral-700-normal.woff2") format("woff2");
+}
+
+:root {
+  --encre: #1d1b18;
+  --gris: #55504a;
+  --gris-clair: #6a645c;
+  --note: #3f3b36;
+  --indigo: #2c2f6b;
+  --filet: #cfc7b8;
+  --filet-clair: #d8d1c3;
+  --papier: #fbf8f1;
+  --surface: #f3efe4;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@page portrait {
+  size: A4 portrait;
+}
+
+@page paysage {
+  size: A4 landscape;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--papier);
+}
+
+/* ---------- Volet ---------- */
+
+.volet {
+  box-sizing: border-box;
+  padding: 34px 40px 30px;
+  background: var(--papier);
+  color: var(--encre);
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  font-size: 12px;
+  line-height: 1.27;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  break-after: page;
+}
+
+.volet:last-child {
+  break-after: auto;
+}
+
+.portrait .volet {
+  page: portrait;
+  width: 210mm;
+  height: 297mm;
+}
+
+.paysage .volet {
+  page: paysage;
+  width: 297mm;
+  height: 210mm;
+}
+
+/* Mesure (voir plus haut) : en flex, WeasyPrint donne une hauteur
+   nulle à la grille ; en bloc, elle compte. Les marges remplacent
+   l'écart (gap) du flex. */
+@page mesure-portrait {
+  size: 210mm 1000mm;
+}
+
+@page mesure-paysage {
+  size: 297mm 1000mm;
+}
+
+.mesure .volet {
+  display: block;
+  height: auto;
+}
+
+.mesure.portrait .volet {
+  page: mesure-portrait;
+}
+
+.mesure.paysage .volet {
+  page: mesure-paysage;
+}
+
+.mesure .colonnes {
+  margin: 10px 0;
+}
+
+.volet p {
+  margin: 0;
+}
+
+strong {
+  font-weight: 600;
+}
+
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1.5px solid var(--encre);
+  padding-bottom: 5px;
+}
+
+.entete h1 {
+  margin: 0;
+  font-family: "Spectral", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.75em;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.entete span {
+  font-size: 0.92em;
+  color: var(--gris);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pied {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85em;
+  color: var(--gris-clair);
+  border-top: 1px solid var(--filet);
+  padding-top: 3px;
+}
+
+/* ---------- Colonnes ---------- */
+
+.colonnes {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.quartiers .col {
+  align-self: start;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+/* Portrait : quartiers en grille de deux sur deux, règles sur deux
+   colonnes. La première rangée de quartiers prend la place libre : la
+   seconde finit au pied de page, comme avec `align-content:
+   space-between`, que WeasyPrint applique mal ici. */
+.portrait .quartiers {
+  grid-template-rows: 1fr auto;
+  row-gap: 14px;
+}
+
+.mesure.portrait .quartiers {
+  grid-template-rows: auto auto;
+}
+
+.portrait .col:nth-child(even) {
+  border-left: 1px solid var(--filet);
+  padding-left: 15px;
+  margin-left: -8px;
+}
+
+.portrait .quartiers .col:nth-child(n + 3) {
+  border-top: 1px solid var(--filet);
+  padding-top: 12px;
+}
+
+/* Paysage : quartiers sur une ligne de quatre, règles sur trois
+   colonnes. */
+.paysage .quartiers {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.paysage .regles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.paysage .col {
+  gap: 7px;
+}
+
+.paysage .col + .col {
+  border-left: 1px solid var(--filet);
+  padding-left: 15px;
+  margin-left: -8px;
+}
+
+/* ---------- Volets « quartiers » ---------- */
+
+.quartiers h2 {
+  margin: 0;
+  font-family: "Spectral", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.42em;
+  line-height: 1.02;
+  color: var(--indigo);
+}
+
+.quartiers h2 small {
+  margin-right: 7px;
+  vertical-align: 2px;
+  font-family: "IBM Plex Sans Condensed", sans-serif;
+  font-weight: 500;
+  font-size: 0.56em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+
+.paysage .quartiers h2 small {
+  display: block;
+  margin: 0 0 2px;
+  vertical-align: baseline;
+}
+
+.quartiers h3 {
+  margin: 0 0 2px;
+  padding-bottom: 1px;
+  border-bottom: 1px solid var(--filet);
+  font-size: 0.82em;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--indigo);
+}
+
+.quartiers .bloc p {
+  margin: 0;
+}
+
+.encadre {
+  border: 1px solid var(--indigo);
+  padding: 6px 8px;
+  background: var(--surface);
+}
+
+/* ---------- Volets « colonnes » ---------- */
+
+/* Une liste numérotée reste un paragraphe : « 1. … 2. … ». */
+.regles ol {
+  margin: 0;
+  padding: 0;
+  list-style-position: inside;
+  font-size: 0.93em;
+  color: var(--note);
+}
+
+.regles h2 {
+  margin: 0;
+  font-family: "Spectral", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.3em;
+  line-height: 1.05;
+  color: var(--indigo);
+}
+
+/* Un titre et le texte qui le suit forment un bloc, sans écart. */
+.regles h2 + p {
+  margin-top: -5px;
+}
+
+.regles p {
+  font-size: 0.93em;
+  color: var(--note);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.86em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gris);
+  border-bottom: 1px solid var(--encre);
+  padding: 1px 4px 1px 0;
+}
+
+td {
+  border-bottom: 1px solid var(--filet-clair);
+  padding: 2px 5px 2px 0;
+  vertical-align: top;
+}
+
+td:first-child {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+/* ---------- Verso portrait : une image par page ---------- */
+
+.fond {
+  page: portrait;
+  width: 210mm;
+  height: 297mm;
+  break-after: page;
+}
+
+.fond:last-child {
+  break-after: auto;
+}
+
+.fond img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Aperçu HTML (navigateur) ---------- */
+
+@media screen {
+  body {
+    background: #d8d4cc;
+    padding: 16px 0;
+  }
+
+  .volet {
+    margin: 0 auto 16px;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 25%);
+  }
+
+  .avertissement {
+    max-width: 210mm;
+    margin: 0 auto 16px;
+    font-family: sans-serif;
+  }
+}

@@ -16,9 +16,33 @@ pour un correctif de `v0.11.0-silys`).
 
 ### Ajouté
 
-- Crédits : une section « Polices » nomme les trois polices du jeu,
+- Crédits : une section « Polices » nomme les quatre polices du jeu,
   leurs ayants droit et leur licence, avec un lien vers le texte
   complet.
+- L'écran du meneur, en deux formats générés au build par
+  `scripts/ecran.py`, rien de committé :
+  `assets/ecran/etheria-ecran-portrait.pdf` et
+  `assets/ecran/etheria-ecran-paysage.pdf`, huit pages A4 chacun, à
+  imprimer en recto verso. Face MJ, quatre volets. Volet 1 et
+  volet 4 : pour chaque quartier, son Gardien, ses passages, ses
+  menaces, des PNJ chiffrés et les traces de son scénario ; le
+  volet 4 s'ouvre sur le sphinx moral. Volet 2 : jets, actions,
+  défense, stress et oppositions. Volet 3 : Destin, réputation,
+  traces, Gardiens, dilemmes et cartes. Côté joueurs, un paysage de
+  la cité en quatre parties : un paysage vertical pour l'écran
+  portrait, une frise des sept quartiers pour l'écran paysage. Le
+  texte des volets est écrit une fois, dans `templates/ecran/`, en
+  Markdown, avec les pages du wiki qu'il résume et la répartition en
+  colonnes de chaque format ; le build échoue si un volet dépasse sa
+  page. Les fonds sont dans `templates/ecran/fonds/` ; la frise n'y
+  est gardée qu'en SVG, et Chromium l'imprime en PDF au pré-build
+  (`scripts/frise_paysage.js`, Node et Playwright requis), rien de
+  committé. En CI, le workflow `checks.yml` l'imprime et la conserve
+  en artefact ; le déploiement reprend cette frise.
+  Les liens sont dans le matériel de l'accueil et en tête de la
+  partie III.
+- Police IBM Plex Sans Condensed (SIL OFL), auto-hébergée, pour
+  l'écran.
 
 ### Modifié
 
@@ -44,6 +68,17 @@ pour un correctif de `v0.11.0-silys`).
   de 12 à 11, pour tenir sur la page avec les nouvelles polices.
 - Les vérifications de la CI conservent le livre PDF en artefact, comme
   les kits.
+- « Se défendre » tranche ses trois points en suspens. À égalité, le
+  défenseur n'encaisse rien mais paie un coût mineur, comme pour tout
+  jet à égalité. À 3 ou plus au-dessus, il apprend un aspect de
+  l'attaquant ou un indice sur la façon de s'en défaire, au choix du
+  MJ. Chacune des six Approches a son exemple de défense. Deux
+  tables s'ajoutent : les coûts mineurs, à tirer au d6, et des
+  exemples de ce que l'attaquant laisse voir. L'aide-mémoire suit, et
+  le matériel de l'accueil compte un d6 pour le MJ.
+- Camüs (Le Festin du Néant) reçoit des valeurs de résistance :
+  Ferme +3 et Rigoureux +2. Il n'est plus cité comme exemple de figure
+  dans « Bâtir une opposition ».
 
 ### Corrigé
 

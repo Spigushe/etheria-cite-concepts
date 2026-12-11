@@ -18,10 +18,15 @@ Le logo, les blasons et les icônes des quartiers sont des images
 provisoires, générées avec ChatGPT. Elles seront refaites par un
 artiste avant toute publication.
 
+Les fonds de l'écran du meneur, côté joueurs, sont eux aussi
+provisoires : la frise de l'écran paysage a été dessinée avec Claude,
+le paysage de l'écran portrait a été généré avec un outil de
+conception en ligne.
+
 ## Polices
 
-Le site, le livre, les kits, les fiches et les cartes utilisent trois
-polices libres, toutes sous [SIL Open Font License,
+Le site, le livre, les kits, les fiches, les cartes et l'écran du MJ
+utilisent quatre polices libres, toutes sous [SIL Open Font License,
 version 1.1](https://openfontlicense.org/) :
 
 <!-- cspell:disable -->
@@ -30,6 +35,7 @@ version 1.1](https://openfontlicense.org/) :
 | [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) | Texte | © 2020 Braille Institute of America, Inc. |
 | [Spectral](https://github.com/productiontype/Spectral) | Titres | © 2017 The Spectral Project Authors |
 | [Roboto Mono](https://github.com/googlefonts/robotomono) | Code | © 2015 The Roboto Mono Project Authors |
+| [IBM Plex Sans Condensed](https://github.com/IBM/plex) | Écran du MJ | © 2019 IBM Corp. |
 <!-- cspell:enable -->
 
 Le texte complet de la licence accompagne les fichiers des polices :

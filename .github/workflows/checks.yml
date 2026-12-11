@@ -58,10 +58,21 @@ jobs:
         run: |
           uv run --no-sync python make.py mdlint
 
+      # La frise du verso paysage (écran du MJ) est imprimée au pré-build
+      # par Chromium depuis son SVG (scripts/frise_paysage.js, lancé par
+      # scripts/ecran.py) : rien n'est commité. Playwright est installé
+      # hors du dépôt, en version figée, et trouvé par Node via NODE_PATH.
+      - name: Installer Playwright (frise de l'écran)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/playwright" --no-save --no-fund --no-audit playwright@1.63.0
+          "$RUNNER_TEMP/playwright/node_modules/.bin/playwright" install --with-deps chromium
+
       # Même build qu'au déploiement (config prod, export PDF compris) :
       # mkdocs-to-pdf revérifie les liens du document fusionné et refuse
       # ce que le build sans PDF laisse passer.
       - name: Build strict (avec export PDF)
+        env:
+          NODE_PATH: ${{ runner.temp }}/playwright/node_modules
         run: |
           uv run --no-sync python make.py build-pdf
 
@@ -82,5 +93,18 @@ jobs:
         with:
           name: livre-pdf
           path: site/pdf/etheria-jdr.pdf
+          if-no-files-found: error
+          retention-days: 30
+
+      # La frise imprimée ici, avec l'empreinte de ses sources : le
+      # déploiement (deploy.yml) la reprend au lieu de réinstaller
+      # Playwright, et scripts/ecran.py la réutilise telle quelle.
+      - name: Conserver la frise de l'écran
+        uses: actions/upload-artifact@v4
+        with:
+          name: frise-paysage
+          path: |
+            build/frise-paysage.pdf
+            build/frise-paysage.sha256
           if-no-files-found: error
           retention-days: 30
