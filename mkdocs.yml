@@ -55,6 +55,7 @@ plugins:
       exclude_pages:
         - "changelog/"
       output_path: pdf/etheria-jdr.pdf
+      toc_title: Table des matières
       back_cover: true
 
 extra_css:

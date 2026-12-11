@@ -14,6 +14,46 @@ pour un correctif de `v0.11.0-silys`).
 
 ## [Non publié]
 
+### Ajouté
+
+- Crédits : une section « Polices » nomme les trois polices du jeu,
+  leurs ayants droit et leur licence, avec un lien vers le texte
+  complet.
+
+### Modifié
+
+- Nouvelles polices partout (site, livre PDF, kits, fiches des
+  prétirés, cartes) : Atkinson Hyperlegible pour le texte, police
+  dessinée pour la lisibilité par le Braille Institute, et Spectral
+  pour les titres. Elles remplacent EB Garamond et Cormorant Garamond,
+  retirées du dépôt.
+- Livre PDF : une page rangée dans une sous-partie (titre de 3e niveau,
+  comme 2.6.2 ou 7.4.2) suit le texte qui la précède au lieu d'ouvrir
+  une nouvelle page. Le livre compte une quinzaine de pages de moins.
+- Livre PDF : les titres de niveaux 2 à 4 sont agrandis. Les encadrés
+  et les tableaux, plus petits que le texte, sont désormais au moins
+  aussi grands que lui.
+- Livre PDF : l'en-tête d'une page paire donne le titre de 2e niveau en
+  cours, celui d'une page impaire le titre de 3e niveau. Une page
+  blanche n'a pas d'en-tête.
+- Livre PDF : la table des matières s'intitule « Table des matières ».
+- Fiches des prétirés : les aspects, l'origine, la discipline et les
+  stunts perdent un point de taille, et les intitulés d'aspects passent
+  de 12 à 11, pour tenir sur la page avec les nouvelles polices.
+- Les vérifications de la CI conservent le livre PDF en artefact, comme
+  les kits.
+
+### Corrigé
+
+- Cartes : la ponctuation haute (« » », « : », « ? »…) ne commence
+  plus une ligne, et « « » ne la termine plus.
+- Kits : le trait d'union de césure ne sort plus dans une autre police
+  que le texte.
+- Livre PDF : le titre de la couverture et celui de la table des
+  matières sortaient dans une police de remplacement.
+- Le fichier des licences des polices contient le texte complet de la
+  licence SIL Open Font License, qui doit accompagner les fichiers.
+
 ## [1.1.0] - 2026-12-08 — Lara d'Alve
 
 ### Ajouté

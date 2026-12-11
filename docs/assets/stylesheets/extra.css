@@ -11,7 +11,8 @@
       - stylesheets/callouts.css
       - stylesheets/extra.css
 
-  Titres en Cormorant Garamond, corps en EB Garamond, code en Roboto
+  Titres en Spectral, tout le reste en Atkinson Hyperlegible (police
+  conçue pour la lisibilité par le Braille Institute), code en Roboto
   Mono. Les trois sont auto-hébergées dans docs/assets/fonts/ (fichiers
   .woff2, sous-ensemble latin, licence SIL OFL 1.1 : voir le fichier
   LICENSE.txt du dossier) : plus aucun appel à Google Fonts, ni au
@@ -21,54 +22,54 @@
 */
 
 @font-face {
-  font-family: "EB Garamond";
+  font-family: "Atkinson Hyperlegible";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("../fonts/eb-garamond-400-normal.woff2") format("woff2");
+  src: url("../fonts/atkinson-hyperlegible-400-normal.woff2") format("woff2");
 }
 @font-face {
-  font-family: "EB Garamond";
+  font-family: "Atkinson Hyperlegible";
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url("../fonts/eb-garamond-400-italic.woff2") format("woff2");
+  src: url("../fonts/atkinson-hyperlegible-400-italic.woff2") format("woff2");
 }
 @font-face {
-  font-family: "EB Garamond";
+  font-family: "Atkinson Hyperlegible";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("../fonts/eb-garamond-700-normal.woff2") format("woff2");
+  src: url("../fonts/atkinson-hyperlegible-700-normal.woff2") format("woff2");
 }
 @font-face {
-  font-family: "EB Garamond";
+  font-family: "Atkinson Hyperlegible";
   font-style: italic;
   font-weight: 700;
   font-display: swap;
-  src: url("../fonts/eb-garamond-700-italic.woff2") format("woff2");
+  src: url("../fonts/atkinson-hyperlegible-700-italic.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Cormorant Garamond";
+  font-family: "Spectral";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("../fonts/cormorant-garamond-500-normal.woff2") format("woff2");
+  src: url("../fonts/spectral-500-normal.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Cormorant Garamond";
+  font-family: "Spectral";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("../fonts/cormorant-garamond-600-normal.woff2") format("woff2");
+  src: url("../fonts/spectral-600-normal.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Cormorant Garamond";
+  font-family: "Spectral";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("../fonts/cormorant-garamond-700-normal.woff2") format("woff2");
+  src: url("../fonts/spectral-700-normal.woff2") format("woff2");
 }
 
 @font-face {
@@ -101,7 +102,7 @@
 }
 
 :root {
-  --md-text-font: "EB Garamond";
+  --md-text-font: "Atkinson Hyperlegible";
   --md-code-font: "Roboto Mono";
 }
 
@@ -221,7 +222,7 @@ body {
 }
 .md-header__title,
 .md-tabs__link {
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: "Spectral", Georgia, serif;
 }
 .md-tabs__link--active {
   color: var(--md-accent-fg-color);
@@ -252,7 +253,7 @@ body {
 .md-typeset h4,
 .md-typeset h5,
 .md-typeset h6 {
-  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  font-family: "Spectral", Georgia, serif;
   font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--md-default-fg-color);

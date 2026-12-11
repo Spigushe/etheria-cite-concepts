@@ -85,7 +85,7 @@ docs/
 │   └── pretires.json         ← données des prétirés, 1 clé par jeu (scripts/fiches.py)
 └── assets/
     ├── blasons/ et icons/    ← 7 PNG numérotés 1..7 (ordre canonique, cf. tableau)
-    ├── fonts/                ← Cormorant Garamond, EB Garamond, Roboto Mono (woff2)
+    ├── fonts/                ← Atkinson Hyperlegible (texte), Spectral (titres), Roboto Mono (woff2)
     ├── javascripts/carrousel.js
     └── stylesheets/          ← callouts.css + extra.css
 ```
