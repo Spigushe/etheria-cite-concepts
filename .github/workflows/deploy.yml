@@ -48,7 +48,7 @@ jobs:
           uv sync --locked --no-dev
 
       - name: Configurer GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Construire le site MkDocs
         run: |
@@ -72,7 +72,7 @@ jobs:
           )
 
       - name: Publier l'artefact GitHub Pages
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
@@ -92,7 +92,7 @@ jobs:
             --clobber
 
       - name: Publier les artefacts du build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: documentation-${{ github.ref_name }}
           path: dist/
@@ -107,4 +107,4 @@ jobs:
     steps:
       - name: Déployer sur GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

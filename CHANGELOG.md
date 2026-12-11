@@ -44,6 +44,9 @@ pour un correctif de `v0.11.0-silys`).
   de 12 à 11, pour tenir sur la page avec les nouvelles polices.
 - Les vérifications de la CI conservent le livre PDF en artefact, comme
   les kits.
+- CI : les actions GitHub encore sous Node 20, que GitHub retire de ses
+  runners, passent à leur version sous Node 24 (`upload-artifact` v7,
+  `configure-pages` v6, `upload-pages-artifact` v5, `deploy-pages` v5).
 
 ### Corrigé
 
