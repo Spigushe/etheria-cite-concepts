@@ -44,6 +44,17 @@ pour un correctif de `v0.11.0-silys`).
   de 12 à 11, pour tenir sur la page avec les nouvelles polices.
 - Les vérifications de la CI conservent le livre PDF en artefact, comme
   les kits.
+- « Se défendre » tranche ses trois points en suspens. À égalité, le
+  défenseur n'encaisse rien mais paie un coût mineur, comme pour tout
+  jet à égalité. À 3 ou plus au-dessus, il apprend un aspect de
+  l'attaquant ou un indice sur la façon de s'en défaire, au choix du
+  MJ. Chacune des six Approches a son exemple de défense. Deux
+  tables s'ajoutent : les coûts mineurs, à tirer au d6, et des
+  exemples de ce que l'attaquant laisse voir. L'aide-mémoire suit, et
+  le matériel de l'accueil compte un d6 pour le MJ.
+- Camüs (Le Festin du Néant) reçoit des valeurs de résistance :
+  Ferme +3 et Rigoureux +2. Il n'est plus cité comme exemple de figure
+  dans « Bâtir une opposition ».
 
 ### Corrigé
 

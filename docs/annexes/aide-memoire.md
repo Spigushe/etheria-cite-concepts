@@ -39,8 +39,18 @@ compte. Seuls les joueurs lancent : la valeur d'un PNJ est fixe.
 | Ton jet de défense | Effet |
 | --- | --- |
 | En dessous de la valeur du PNJ | Tu encaisses autant de crans que l'écart |
-| Égal ou au-dessus | Tu n'encaisses rien |
-| De 3 ou plus au-dessus | Rien, et un petit bonus pour la suite |
+| Égal | Rien, mais un coût mineur : tu recules, tu concèdes un point |
+| Au-dessus de 1 ou 2 | Tu n'encaisses rien |
+| De 3 ou plus au-dessus | Rien, et tu apprends un aspect du PNJ ou un indice sur sa sortie |
+
+| d6 | Coût mineur, à égalité |
+| --- | --- |
+| 1 | Tu recules |
+| 2 | Tu concèdes un point |
+| 3 | On t'a vu : un PNJ change un peu d'attitude |
+| 4 | Un objet, une note ou une preuve change de main |
+| 5 | Un aspect passager sur toi, invocable une fois par le MJ |
+| 6 | Un allié recule ou se tait à ta place |
 
 ## [Les six Approches](../jouer/creer-un-aventurier.md#approches)
 

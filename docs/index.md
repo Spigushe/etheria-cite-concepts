@@ -22,6 +22,8 @@ heures.
 - Une [Fiche d'Aventurier](jouer/creer-un-aventurier.md) par joueur,
   à remplir, ou un [prétiré](jouer/pretires.md).
 - Les cartes de [sécurité de table](jouer/securite-de-table.md).
+- Pour le MJ, un d6, pour la table des coûts mineurs (voir les
+  [règles de base](jouer/regles-de-base.md)).
 - Pour le MJ, un [scénario](scenarios/index.md). Chacun a son kit à
   imprimer, qui réunit tout ce qui précède sauf les dés et les
   jetons.
