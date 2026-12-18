@@ -79,6 +79,22 @@ campagne.
 - [Les cartes à table](cartes.md) : ce que fait chaque famille de cartes.
 - [Secrets de la cité](secrets.md) : ce que les joueurs ne doivent pas lire avant de l'avoir joué.
 
+L'écran du meneur rassemble sur quatre volets A4 ce qu'il faut garder
+sous les yeux en jeu : jets, défense, oppositions, Destin, réputation,
+dilemmes, cartes, et pour chaque quartier son Gardien, ses passages,
+ses menaces, ses PNJ et les traces de son scénario. Côté joueurs, les
+quatre volets forment un seul paysage de la cité. Il existe en deux
+formats, chacun en un PDF de huit pages à imprimer en recto verso :
+
+- [en portrait](https://spigushe.github.io/etheria-cite-concepts/assets/ecran/etheria-ecran-portrait.pdf) : retourner sur le
+  bord long ;
+- [en paysage](https://spigushe.github.io/etheria-cite-concepts/assets/ecran/etheria-ecran-paysage.pdf) : retourner sur le
+  bord court.
+
+Pose les volets de gauche à droite dans l'ordre de leurs numéros :
+le paysage se lit alors dans l'ordre côté joueurs. L'écran couvre les
+sept scénarios publiés.
+
 Les règles que toute la table partage sont en partie II, à commencer
 par les [règles de base](../jouer/regles-de-base.md) et la
 [sécurité de table](../jouer/securite-de-table.md).
