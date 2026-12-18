@@ -79,6 +79,9 @@ pour un correctif de `v0.11.0-silys`).
   tables s'ajoutent : les coûts mineurs, à tirer au d6, et des
   exemples de ce que l'attaquant laisse voir. L'aide-mémoire suit, et
   le matériel de l'accueil compte un d6 pour le MJ.
+- Kits : les règles au dos des fiches passent de 8,4 à 8,3 pt, et
+  leurs tableaux de 7,8 à 7,7 pt, pour tenir sur une page avec la table
+  des coûts mineurs.
 - Camüs (Le Festin du Néant) reçoit des valeurs de résistance :
   Ferme +3 et Rigoureux +2. Il n'est plus cité comme exemple de figure
   dans « Bâtir une opposition ».
