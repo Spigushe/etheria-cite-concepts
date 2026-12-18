@@ -67,7 +67,7 @@ pour un correctif de `v0.11.0-silys`).
   stunts perdent un point de taille, et les intitulés d'aspects passent
   de 12 à 11, pour tenir sur la page avec les nouvelles polices.
 - Les vérifications de la CI conservent le livre PDF en artefact, comme
-  les kits.
+  les kits, ainsi que les deux écrans du MJ, portrait et paysage.
 - CI : les actions GitHub encore sous Node 20, que GitHub ne fournira
   plus, passent à leur version sous Node 24 (`upload-artifact` v7,
   `configure-pages` v6, `upload-pages-artifact` v5, `deploy-pages` v5).

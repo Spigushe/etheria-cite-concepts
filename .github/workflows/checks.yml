@@ -96,11 +96,21 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      # L'écran du MJ, en portrait et en paysage : face MJ et versos
+      # (fonds côté joueurs) rendus par la CI, à relire avant de fusionner.
+      - name: Conserver les écrans du MJ
+        uses: actions/upload-artifact@v7
+        with:
+          name: ecrans-mj
+          path: site/assets/ecran/*.pdf
+          if-no-files-found: error
+          retention-days: 30
+
       # La frise imprimée ici, avec l'empreinte de ses sources : le
       # déploiement (deploy.yml) la reprend au lieu de réinstaller
       # Playwright, et scripts/ecran.py la réutilise telle quelle.
       - name: Conserver la frise de l'écran
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: frise-paysage
           path: |
