@@ -68,7 +68,7 @@ jobs:
       # Les kits des scénarios ne sont rendus en PDF que là où WeasyPrint
       # fonctionne : les conserver permet de les relire avant de fusionner.
       - name: Conserver les kits des scénarios
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: kits-scenarios
           path: site/assets/scenarios/*.pdf
@@ -78,7 +78,7 @@ jobs:
       # Le livre aussi : sa mise en page (sauts de page, titres) ne se
       # vérifie que sur le PDF rendu par la CI.
       - name: Conserver le livre PDF
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: livre-pdf
           path: site/pdf/etheria-jdr.pdf
